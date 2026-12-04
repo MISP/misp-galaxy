@@ -604,6 +604,14 @@ Category: *actor* - source: *MISP Project* - total: *135* elements
 
 [[HTML](https://www.misp-galaxy.org/producer)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/producer.json)]
 
+## R3SPOND
+
+[R3SPOND](https://www.misp-galaxy.org/r3spond) - R3SPOND is an incident response framework for coordinating technical and organizational measures from preparation through follow-up.
+
+Category: *incident-response* - source: *https://sva-cybersecurity.github.io/R3SPOND/* - total: *111* elements
+
+[[HTML](https://www.misp-galaxy.org/r3spond)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/r3spond.json)]
+
 ## Ransomware
 
 [Ransomware](https://www.misp-galaxy.org/ransomware) - Ransomware galaxy based on different sources and maintained by the MISP Project.
