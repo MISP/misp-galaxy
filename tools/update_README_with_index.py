@@ -23,18 +23,31 @@ for f in os.listdir(pathClusters):
     if '.json' in f and f not in files_to_ignore:
         galaxies_fnames.append(f)
 
+# Galaxies shipped without a cluster file (e.g. the STIX galaxies, filled by MISP at import time)
+for f in os.listdir(pathGalaxies):
+    if '.json' in f and f not in files_to_ignore and f not in galaxies_fnames:
+        galaxies_fnames.append(f)
+
 galaxies_fnames.sort()
 output = []
 
 # generate the index
 for f in galaxies_fnames:
     print(f)
-    with open(os.path.join(pathClusters, f), encoding='utf-8') as fr:
-        cluster = json.load(fr)
     with open(os.path.join(pathGalaxies, f)) as fr:
         galaxy = json.load(fr)
     if galaxy.get('namespace') == 'deprecated':
         continue
+    cluster_file = os.path.join(pathClusters, f)
+    if not os.path.exists(cluster_file):
+        # No cluster file, so no misp-galaxy.org page either: link the galaxy definition
+        output.append(f"## {galaxy['name']}\n\n")
+        output.append(f"{galaxy['name']} - {galaxy['description']}\n")
+        output.append(f"\nCategory: *{galaxy['category']}* - no default clusters\n")
+        output.append(f"\n[[JSON](https://github.com/MISP/misp-galaxy/blob/main/galaxies/{f})]\n\n")
+        continue
+    with open(cluster_file, encoding='utf-8') as fr:
+        cluster = json.load(fr)
     output.append(f"## {cluster['name']}\n\n")
     link = f.split('.')[0]
     total = len(cluster['values'])
