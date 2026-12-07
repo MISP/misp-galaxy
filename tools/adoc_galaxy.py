@@ -134,9 +134,9 @@ for cluster in clusters:
     if not os.path.exists(fullPathClusters):
         # Galaxy without default clusters (e.g. the STIX galaxies): document the galaxy definition only
         with open(os.path.join(pathGalaxies, cluster)) as fp:
-            g = json.load(fp)
-        adoc += asciidoc(content=g['name'], t='title')
-        adoc += asciidoc(content=g['description'], t='galaxy-info', title=g['name'], typename=cluster.split('.')[0])
+            galaxy = json.load(fp)
+        adoc += asciidoc(content=galaxy['name'], t='title')
+        adoc += asciidoc(content=galaxy['description'], t='galaxy-info', title=galaxy['name'], typename=cluster.split('.')[0])
         continue
     with open(fullPathClusters) as fp:
         c = json.load(fp)
