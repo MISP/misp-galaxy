@@ -46,6 +46,8 @@ clusters.sort()
 cluster_uuids = {}
 for cluster in clusters:
     fullPathClusters = os.path.join(pathClusters, cluster)
+    if not os.path.exists(fullPathClusters):
+        continue
     with open(fullPathClusters) as fp:
         c = json.load(fp)
     for v in c['values']:
@@ -92,6 +94,8 @@ def asciidoc(content=False, t='title', title='', typename='', uuid=None):
         output = '== ' + content
     elif t == 'info':
         output = "\n{}.\n\n{} {} {}$${}$$.json[*this location*] {}.\n".format(content, 'NOTE: ', title, 'is a cluster galaxy available in JSON format at https://github.com/MISP/misp-galaxy/blob/master/clusters/', typename.lower(), ' The JSON format can be freely reused in your application or automatically enabled in https://www.github.com/MISP/MISP[MISP]')
+    elif t == 'galaxy-info':
+        output = "\n{}\n\nNOTE: {} is a galaxy without default clusters, filled by MISP at import time. Its definition is available in JSON format at https://github.com/MISP/misp-galaxy/blob/main/galaxies/$${}$$.json[*this location*].\n".format(content, title, typename)
     elif t == 'author':
         output = '\nauthors:: {}\n'.format(' - '.join(content))
     elif t == 'value':
@@ -127,6 +131,13 @@ adoc += header()
 
 for cluster in clusters:
     fullPathClusters = os.path.join(pathClusters, cluster)
+    if not os.path.exists(fullPathClusters):
+        # Galaxy without default clusters (e.g. the STIX galaxies): document the galaxy definition only
+        with open(os.path.join(pathGalaxies, cluster)) as fp:
+            g = json.load(fp)
+        adoc += asciidoc(content=g['name'], t='title')
+        adoc += asciidoc(content=g['description'], t='galaxy-info', title=g['name'], typename=cluster.split('.')[0])
+        continue
     with open(fullPathClusters) as fp:
         c = json.load(fp)
     title = c['name']

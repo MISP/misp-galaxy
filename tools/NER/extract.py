@@ -23,6 +23,8 @@ clusters.sort()
 
 for cluster in clusters:
     fullPathClusters = os.path.join(pathClusters, cluster)
+    if not os.path.exists(fullPathClusters):
+        continue  # galaxy without default clusters (e.g. the STIX galaxies): no values to extract
     with open(fullPathClusters) as fp:
         c = json.load(fp)
     cluster_name = cluster.split(".")[0].upper()
