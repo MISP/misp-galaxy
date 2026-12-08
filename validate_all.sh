@@ -88,4 +88,7 @@ done
 # check for empty strings in clusters
 python3 -m tools.chk_empty_strings
 
+# Check that the ATLAS technique tags resolve to tactics in the matrix.
+python3 -m tools.validate_atlas_matrix
+
 echo "If you see this message, all is probably well."
