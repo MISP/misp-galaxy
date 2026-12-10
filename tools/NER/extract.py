@@ -23,19 +23,21 @@ clusters.sort()
 
 for cluster in clusters:
     fullPathClusters = os.path.join(pathClusters, cluster)
+    if not os.path.exists(fullPathClusters):
+        continue  # galaxy without default clusters (e.g. the STIX galaxies): no values to extract
     with open(fullPathClusters) as fp:
         c = json.load(fp)
     cluster_name = cluster.split(".")[0].upper()
-    l = f'{cluster_name}'
+    line = f'{cluster_name}'
     for v in c['values']:
         if 'uuid' not in v:
             continue
-        l += f",{v['value']}"
+        line += f",{v['value']}"
         if 'meta' not in v:
             continue
         if 'synonyms' not in v['meta']:
             continue
         for synonym in v['meta']['synonyms']:
-            l += f',{synonym}'
-    print(l)
+            line += f',{synonym}'
+    print(line)
 
