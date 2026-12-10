@@ -972,6 +972,14 @@ Category: *Technique* - source: *https://app-api.tidalcyber.com/api/v1/technique
 
 [[HTML](https://www.misp-galaxy.org/tidal-technique)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/tidal-technique.json)]
 
+## TLCTC - Top Level Cyber Threat Clusters
+
+[TLCTC - Top Level Cyber Threat Clusters](https://www.misp-galaxy.org/tlctc) - TLCTC (Top Level Cyber Threat Clusters) is a cause-oriented cyber threat framework: exactly ten non-overlapping clusters, each defined by the generic vulnerability an attacker exploits rather than by the outcome of the attack. Attach every cluster whose generic vulnerability was exploited at a successful step of the attack path. Attempted or blocked steps carry no cluster, nor do system failures, errors in use, or actions within rights an accountable grantor conferred (abuse of rights): those are operational risk. Clusters follow TLCTC v2.8. Each cluster is related to the MITRE ATT&CK Enterprise v20 techniques whose TLCTC mapping names it, as the sole classification, as one alternative, or as a step of a sequence. A link says the cluster appears in that mapping, not that every use of the technique exploits it: classify each step of the observed path (for example, acquiring a credential and using it are separate steps, and only the use is #4 Identity Theft). The full mapping with its rationale is at https://www.tlctc.net/tlctc-mitre-enterprise.html.
+
+Category: *threat-cluster* - source: *https://github.com/Barnes70/TLCTC* - total: *10* elements
+
+[[HTML](https://www.misp-galaxy.org/tlctc)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/tlctc.json)]
+
 ## Threat Matrix for storage services
 
 [Threat Matrix for storage services](https://www.misp-galaxy.org/tmss) - Microsoft Defender for Cloud threat matrix for storage services contains attack tactics, techniques and mitigations relevant storage services delivered by cloud providers.
