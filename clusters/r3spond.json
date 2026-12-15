@@ -1,0 +1,2024 @@
+{
+  "authors": [
+    "Franziska Buettner",
+    "SVA Cybersecurity"
+  ],
+  "category": "incident-response",
+  "description": "R3SPOND is an incident response framework for coordinating technical and organizational measures from preparation through follow-up.",
+  "name": "R3SPOND",
+  "source": "https://sva-cybersecurity.github.io/R3SPOND/",
+  "type": "r3spond",
+  "uuid": "5a2072c9-9562-5a81-8c8e-94b257c68091",
+  "values": [
+    {
+      "description": "Regular risk analyses help identify and prioritize organization-specific attack vectors, critical processes, and systems within the organization, and subsequently strengthen their protection and monitoring. Furthermore, the identification and prioritization of critical business processes form the basis for the assessment and escalation of security incidents, as well as for the planning and establishment of emergency operations and the subsequent recovery during incident response.",
+      "meta": {
+        "external_id": "RS000",
+        "kill_chain": [
+          "R3SPOND:Preparation"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp000.html#risk-analysis"
+        ],
+        "type": [
+          "technical",
+          "organizational"
+        ]
+      },
+      "uuid": "1524ed8c-a4c8-5beb-a0c5-09b7518b6365",
+      "value": "Risk Analysis"
+    },
+    {
+      "description": "A complete and clean backup forms the basis for restoring the environment or individual systems after an IT security incident. To protect backups from being compromised by attackers, the backup solution should not be part of the domain and should only use a local user with a secure password for login. In preparation for an IT security incident, processes for protecting the backup and for recovery during existing containment measures should also be developed.",
+      "meta": {
+        "external_id": "RS001",
+        "kill_chain": [
+          "R3SPOND:Preparation"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp000.html#backup-strategy"
+        ],
+        "type": [
+          "technical"
+        ]
+      },
+      "uuid": "474ec36d-c61a-5cea-9336-571629bd7efc",
+      "value": "Backup Strategy"
+    },
+    {
+      "description": "To protect the confidentiality and integrity of data and systems in an organization's IT infrastructure, some basic security policies should be established and enforced, for example, regarding the handling of data and information, the use of the network, and the securing of user accounts through the use of strong passwords and multi-factor authentication.",
+      "meta": {
+        "external_id": "RS002",
+        "kill_chain": [
+          "R3SPOND:Preparation"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp000.html#implementation-of-security-policies"
+        ],
+        "type": [
+          "organizational",
+          "technical"
+        ]
+      },
+      "uuid": "8010f96f-a14d-5215-a988-bc72ffe7d0d5",
+      "value": "Implementation of Security Policies"
+    },
+    {
+      "description": "The quarantine network serves the temporary and short-term isolation of systems that may have been infected by malware or an attacker. If a quarantine network exists, a system can be isolated immediately after the detection of a suspected compromise, thereby preventing the incident from spreading to other systems or network areas. This isolation of individual systems is an initial measure that can be prepared in advance through the establishment of a quarantine network.",
+      "meta": {
+        "external_id": "RS003",
+        "kill_chain": [
+          "R3SPOND:Preparation"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp000.html#preparation-of-quarantine-network"
+        ],
+        "type": [
+          "technical"
+        ]
+      },
+      "uuid": "e125d9e1-f2f7-5777-95f1-e19ca7145ede",
+      "value": "Preparation of Quarantine Network"
+    },
+    {
+      "description": "To detect anomalies and effectively evaluate alarms during detection, as well as to identify false-positive alerts, a baseline of the infrastructure should first be established, thereby gaining knowledge of regular activities and behaviors in the network. Useful information can include, for example, knowledge of regular user login behavior or the volume and temporal distribution of network traffic.",
+      "meta": {
+        "external_id": "RS004",
+        "kill_chain": [
+          "R3SPOND:Preparation"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp000.html#baselining-of-infrastructure"
+        ],
+        "type": [
+          "technical"
+        ]
+      },
+      "uuid": "465ed8b6-5687-59cc-886a-a104a953c7be",
+      "value": "Baselining of Infrastructure"
+    },
+    {
+      "description": "The classification of an incident as a disruption, emergency, minor, or major incident varies from organization to organization. The basis for assessment is the extent of the prevailing restrictions and the impact on the organization's core processes. To accelerate the classification and escalation of an incident in case of suspicion, assessment criteria should be developed in advance, tailored to the organization and its critical business processes.",
+      "meta": {
+        "external_id": "RS005",
+        "kill_chain": [
+          "R3SPOND:Preparation"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp000.html#developing-foundations-for-incident-assessment"
+        ],
+        "type": [
+          "organizational"
+        ]
+      },
+      "uuid": "a2f4b6a4-f1b7-5da8-86b0-538b9b502ca1",
+      "value": "Developing Foundations for Incident Assessment"
+    },
+    {
+      "description": "The planning of emergency operations and the prioritization of services and applications should ideally be carried out proactively as part of the preparation for potential IT security incidents (RP000). If plans are not specifically for an IT security incident, they can still be used. Existing Business Continuity Management (BCM) plans can also be utilized. If no corresponding plan exists, planning is done ad hoc during the security incident.",
+      "meta": {
+        "external_id": "RS006",
+        "kill_chain": [
+          "R3SPOND:Preparation",
+          "R3SPOND:Emergency Operations"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp000.html#preparation-and-planning-of-emergency-operations",
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp007.html#preparation-and-planning-of-emergency-operations"
+        ],
+        "type": [
+          "organizational",
+          "technical"
+        ]
+      },
+      "uuid": "9d85aec9-6ad2-5bba-8fc6-77a49551cdaf",
+      "value": "Preparation and Planning of Emergency Operations"
+    },
+    {
+      "description": "During incident handling, additional hardware and software resources are required, for example, to establish emergency operations, restore backups, and ensure the operational capability of the crisis team and emergency teams. To be able to provide these resources at short notice, they should be procured and maintained in advance.",
+      "meta": {
+        "external_id": "RS007",
+        "kill_chain": [
+          "R3SPOND:Preparation"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp000.html#provision-of-additional-hardware-and-software-resources"
+        ],
+        "type": [
+          "technical",
+          "organizational"
+        ]
+      },
+      "uuid": "84a413c3-1298-5acb-9bcc-e0ab49af376a",
+      "value": "Provision of Additional Hardware and Software Resources"
+    },
+    {
+      "description": "To quickly and reliably obtain support from an Incident Response service provider in the event of an IT security incident, a service agreement should be concluded that guarantees the availability of the service provider and includes binding response times. A service provider can also support the preparation for an incident.",
+      "meta": {
+        "external_id": "RS008",
+        "kill_chain": [
+          "R3SPOND:Preparation"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp000.html#ir-service-agreement"
+        ],
+        "type": [
+          "organizational"
+        ]
+      },
+      "uuid": "354889bd-42cf-5e84-a2c3-74c5b6ea2aa2",
+      "value": "IR Service Agreement"
+    },
+    {
+      "description": "By developing comprehensive crisis planning and an IT emergency plan, many time-consuming organizational steps in incident management can at lest be accelerated – in some cases even skipped – as processes, roles, and responsibilities are clearly defined. If plans are not specifically for an IT security incident, they can still be used. Existing Business Continuity Management (BCM) plans can also be utilized.",
+      "meta": {
+        "external_id": "RS009",
+        "kill_chain": [
+          "R3SPOND:Preparation"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp000.html#crisis-planning-development"
+        ],
+        "type": [
+          "organizational"
+        ]
+      },
+      "uuid": "2bf8b66b-9685-51ac-ae0b-1527aa15a7c3",
+      "value": "Crisis Planning Development"
+    },
+    {
+      "description": "In preparation for a potential IT security incident, members of the crisis team should be trained on their roles in incident response. Additionally, all employees of the organization should be made aware of IT security to create a fundamental understanding of attacks and their potential consequences. Such training should be conducted regularly, at least annually.",
+      "meta": {
+        "external_id": "RS010",
+        "kill_chain": [
+          "R3SPOND:Preparation"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp000.html#training-of-employees"
+        ],
+        "type": [
+          "organizational"
+        ]
+      },
+      "uuid": "da5333ba-1def-57af-a9d0-b80f9e260ba8",
+      "value": "Training of Employees"
+    },
+    {
+      "description": "Prepared measures and processes must be regularly practiced and tested to ensure a smooth operation in an emergency. Exercises help participants internalize procedures and identify gaps in preparation, which can then be addressed. The following exercises each represent a part of incident response and can be conducted as partial exercises. Additionally, the overall response process should be trained through a table-top exercise or a comprehensive live exercise.",
+      "meta": {
+        "external_id": "RS011",
+        "kill_chain": [
+          "R3SPOND:Preparation"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp000.html#emergency-exercises"
+        ],
+        "type": [
+          "organizational",
+          "technical"
+        ]
+      },
+      "uuid": "a6fc3b68-5367-5a0f-b098-fae45f741bf8",
+      "value": "Emergency Exercises"
+    },
+    {
+      "description": "Critical components of the IT infrastructure must be monitored not only for their availability and service quality. Security-relevant events must also be recorded and evaluated in real-time whenever possible. Operating systems and applications have extensive logging capabilities. However, these are often not active or configured in default settings which do not provide sufficient visibility. These available capabilities should be used to collect all security-relevant information and administrative activities.",
+      "meta": {
+        "external_id": "RS012",
+        "kill_chain": [
+          "R3SPOND:Preparation",
+          "R3SPOND:Detection",
+          "R3SPOND:Containment"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp000.html#increasing-visibility",
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp001.html#increasing-visibility",
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp003.html#increasing-visibility"
+        ],
+        "type": [
+          "technical"
+        ]
+      },
+      "uuid": "0691d22e-2240-57ed-8adc-ea1d4f4185b6",
+      "value": "Increasing Visibility"
+    },
+    {
+      "description": "Attack indicators suggest an ongoing or already occurred attack. Such indicators can include warnings from antivirus software, EDR alerts, changed file extensions, deviations from usual network traffic, or repeated failed login attempts from unknown sources. Any occurring indicators must be carefully reviewed, and appropriate mitigation measures must be taken.",
+      "meta": {
+        "external_id": "RS013",
+        "kill_chain": [
+          "R3SPOND:Detection"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp001.html#checking-attack-indicators"
+        ],
+        "type": [
+          "technical"
+        ]
+      },
+      "uuid": "af4a4c5d-cc3e-5149-bda8-1ccddf46b420",
+      "value": "Checking Attack Indicators"
+    },
+    {
+      "description": "Attack precursors can indicate a potential future security incident. Such precursors can include detected vulnerability scans on a server or reports of active exploitation of vulnerabilities in a service used by the organization. Any occurring precursors must be carefully reviewed, and appropriate risk mitigation measures must be taken.",
+      "meta": {
+        "external_id": "RS014",
+        "kill_chain": [
+          "R3SPOND:Detection"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp001.html#checking-attack-precursors"
+        ],
+        "type": [
+          "technical"
+        ]
+      },
+      "uuid": "79717e0d-989f-5330-9e1a-96b16228865c",
+      "value": "Checking Attack Precursors"
+    },
+    {
+      "description": "The review of attack indicators (RS013) as well as precursors (RS014) must be carried out continuously to achieve the most comprehensive attack detection possible. This can be supported by the use of software, but requires constant monitoring. Prerequisites for effective anomaly detection are extensive logging and the aggregation of log data to increase visibility (RS012) as well as knowledge of normal behavior within the infrastructure (RS004).",
+      "meta": {
+        "external_id": "RS015",
+        "kill_chain": [
+          "R3SPOND:Detection"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp001.html#continuous-anomaly-detection"
+        ],
+        "type": [
+          "technical"
+        ]
+      },
+      "uuid": "67439520-3ce7-5b78-bb04-93fa85443a20",
+      "value": "Continuous Anomaly Detection"
+    },
+    {
+      "description": "In all phases of incident response, decisions made, insights gained, and actions taken should be documented. This simplifies later or recurring steps such as shift handovers and situation assessment, and also supports subsequent analysis. Insights should be noted in bullet points or in tabular form. It should be clear whether each note is an observation, analysis, hypothesis, measure, task, or decision. Additionally, the time of entry and the employee associated with it should be documented.",
+      "meta": {
+        "external_id": "RS016",
+        "kill_chain": [
+          "R3SPOND:Detection",
+          "R3SPOND:Analysis",
+          "R3SPOND:Containment",
+          "R3SPOND:Activation of Crisis Management Team",
+          "R3SPOND:Initial Crisis Meeting",
+          "R3SPOND:Emergency Operations",
+          "R3SPOND:Regular Crisis Meetings",
+          "R3SPOND:Internal Communication",
+          "R3SPOND:External Communication",
+          "R3SPOND:Eradication",
+          "R3SPOND:Recovery"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp001.html#documentation-of-all-measures",
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp002.html#documentation-of-all-measures",
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp003.html#documentation-of-all-measures",
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp004.html#documentation-of-all-measures",
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp005.html#documentation-of-all-measures",
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp007.html#documentation-of-all-measures",
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp008.html#documentation-of-all-measures",
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp009.html#documentation-of-all-measures",
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp010.html#documentation-of-all-measures",
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp012.html#documentation-of-all-measures",
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp013.html#documentation-of-all-measures"
+        ],
+        "type": [
+          "organizational"
+        ]
+      },
+      "uuid": "a34f6b55-587e-506e-93a1-171b7f9db409",
+      "value": "Documentation of All Measures"
+    },
+    {
+      "description": "The initial analysis is of particular importance, as it is decisive for the classification of the incident, the subsequent escalation, and the initiation of immediate containment measures. In particular, it should be checked whether it is a false positive report. If the suspicion of a compromise is confirmed, the incident is escalated (RS019). If it cannot be determined whether it is a false positive report, the incident is also escalated.",
+      "meta": {
+        "external_id": "RS017",
+        "kill_chain": [
+          "R3SPOND:Analysis"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp002.html#initial-analysis"
+        ],
+        "type": [
+          "technical"
+        ]
+      },
+      "uuid": "42cae05d-6f43-5c50-b738-0adc19ce319e",
+      "value": "Initial Analysis"
+    },
+    {
+      "description": "The classification of the incident significantly determines the subsequent course of action for incident handling. If there are no predefined criteria for evaluating and escalating a security incident, the assessment is carried out by reviewing the existing constraints. If the security incident affects core processes of the organization or processes that are classified as critical and thus significantly disrupts regular operations, it is considered a major IT security incident (*Major Incident*).",
+      "meta": {
+        "external_id": "RS018",
+        "kill_chain": [
+          "R3SPOND:Analysis"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp002.html#classification-as-major-incident"
+        ],
+        "type": [
+          "organizational"
+        ]
+      },
+      "uuid": "a9ff1fde-4ecb-5c63-ae2f-a1cb90c1bfb7",
+      "value": "Classification as Major Incident"
+    },
+    {
+      "description": "To initiate incident response, the confirmed incident is escalated. The escalation includes internal reporting, the initiation of initial containment measures, and the involvement of an IR service provider.",
+      "meta": {
+        "external_id": "RS019",
+        "kill_chain": [
+          "R3SPOND:Analysis"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp002.html#escalation-of-the-incident"
+        ],
+        "type": [
+          "organizational"
+        ]
+      },
+      "uuid": "d45e19ee-2bb8-5b3d-867c-d71a3b276c26",
+      "value": "Escalation of the Incident"
+    },
+    {
+      "description": "In preparation for an in-depth analysis, the expectations for the analysis should first be clarified and forensic questions formulated based on them. The extent to which the questions can be answered depends heavily on the quantity and quality of the available log data.",
+      "meta": {
+        "external_id": "RS020",
+        "kill_chain": [
+          "R3SPOND:Analysis"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp002.html#substantial-preparation-for-in-depth-analysis"
+        ],
+        "type": [
+          "organizational",
+          "technical"
+        ]
+      },
+      "uuid": "0c5d2523-430b-5d67-9ad6-c41900e70a54",
+      "value": "Substantial Preparation for in-depth Analysis"
+    },
+    {
+      "description": "To determine the extent to which the IT infrastructure has been compromised and which systems are actually affected as quickly as possible, various methods and software tools can be used. The approach to the investigation, as well as the technical preparations (e.g., software installation) for the in-depth analysis, must be coordinated with the supporting IR service provider. As long as the technical preparation is not completed, the in-depth analysis (RS022) cannot begin.",
+      "meta": {
+        "external_id": "RS021",
+        "kill_chain": [
+          "R3SPOND:Analysis"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp002.html#technical-preparation-for-in-depth-analysis"
+        ],
+        "type": [
+          "technical"
+        ]
+      },
+      "uuid": "a95a6105-7998-59b0-b9b7-eac14c88c874",
+      "value": "Technical Preparation for in-depth Analysis"
+    },
+    {
+      "description": "The in-depth analysis involves a comprehensive investigation of the incident based on the forensic questions developed in RS020. The knowledge gained about the attack and exploited vulnerabilities should be incorporated into the secure reconstruction of the environment (RP013).",
+      "meta": {
+        "external_id": "RS022",
+        "kill_chain": [
+          "R3SPOND:Analysis"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp002.html#in-depth-analysis"
+        ],
+        "type": [
+          "technical"
+        ]
+      },
+      "uuid": "e2aca2e7-ab75-5abb-b65d-fdee4a1d7979",
+      "value": "In-depth Analysis"
+    },
+    {
+      "description": "In addition to investigating compromised systems and analyzing the infrastructure, OSINT can provide extra information. Analyzing publicly available information from open sources can, for example, provide clues about the attackers and potentially used techniques, which support the in-depth analysis. The information obtained in this way can serve as clues, but OSINT research does not replace an in-depth analysis (RS022). Only through a comprehensive investigation of the compromised infrastructure can the questions formulated in RS020 be answered and the course of the attack be understood.",
+      "meta": {
+        "external_id": "RS023",
+        "kill_chain": [
+          "R3SPOND:Analysis"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp002.html#osint-research"
+        ],
+        "type": [
+          "technical"
+        ]
+      },
+      "uuid": "0623d52f-d27f-5aab-ab0a-739f1d1e158d",
+      "value": "OSINT Research"
+    },
+    {
+      "description": "A compromise of a system (client/server) can be detected using various information sources. The available information sources should be continuously monitored for signs of compromise. If systems show signs of compromise, they must be immediately isolated according to RS025. It must also be checked which processes depend on the affected systems.",
+      "meta": {
+        "external_id": "RS024",
+        "kill_chain": [
+          "R3SPOND:Containment"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp003.html#identification-of-affected-systems-and-processes"
+        ],
+        "type": [
+          "technical"
+        ]
+      },
+      "uuid": "79a3880f-649c-504f-a77e-c1de73058bc5",
+      "value": "Identification of Affected Systems and Processes"
+    },
+    {
+      "description": "If there are signs of a compromise, the affected systems must be immediately isolated. The approach depends on the extent of the compromise.",
+      "meta": {
+        "external_id": "RS025",
+        "kill_chain": [
+          "R3SPOND:Containment"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp003.html#isolation-of-affected-systems"
+        ],
+        "type": [
+          "technical"
+        ]
+      },
+      "uuid": "2fbfece9-edb2-5608-806c-6c747b8ce19a",
+      "value": "Isolation of Affected Systems"
+    },
+    {
+      "description": "The affected network areas or locations are disconnected from the Internet to prevent external access. The disconnection of the Internet connection should be implemented via appropriate firewall rules if possible. This allows for flexible exceptions to be made later, for example for analysis purposes. If this is not possible, the connection can be physically disconnected by unplugging the network cable.",
+      "meta": {
+        "external_id": "RS026",
+        "kill_chain": [
+          "R3SPOND:Containment"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp003.html#network-isolation"
+        ],
+        "type": [
+          "technical"
+        ]
+      },
+      "uuid": "f796d1f0-2417-5bf4-a2b2-c223763b8def",
+      "value": "Network Isolation"
+    },
+    {
+      "description": "To protect external locations that, based on the current situation, show no clear signs of compromise and may therefore not be affected by the incident, the respective locations should be isolated and checked.",
+      "meta": {
+        "external_id": "RS027",
+        "kill_chain": [
+          "R3SPOND:Containment"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp003.html#isolation-of-other-locations"
+        ],
+        "type": [
+          "technical"
+        ]
+      },
+      "uuid": "41143089-e56f-557e-aff9-1d22a0448ef6",
+      "value": "Isolation of Other Locations"
+    },
+    {
+      "description": "If a ransomware attack is suspected, existing backups must be protected immediately. This requires isolating or shutting down the backups by disconnecting the network connection. If the backup solution is part of the domain (e.g., login is done with a domain user in the management interface), the backup solution should also be removed from the domain and a new local user with a secure password (at least 25 characters and four different character types) should be created.",
+      "meta": {
+        "external_id": "RS028",
+        "kill_chain": [
+          "R3SPOND:Containment"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp003.html#protecting-backups"
+        ],
+        "type": [
+          "technical"
+        ]
+      },
+      "uuid": "f5a41152-09e2-506f-9620-7a3aa7aee45f",
+      "value": "Protecting Backups"
+    },
+    {
+      "description": "In the event of a widespread system outage, it should be checked whether there are signs of a ransomware compromise.",
+      "meta": {
+        "external_id": "RS029",
+        "kill_chain": [
+          "R3SPOND:Analysis"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp002.html#identifying-a-ransomware-attack"
+        ],
+        "type": [
+          "technical"
+        ]
+      },
+      "uuid": "b9b8fd99-08b0-533a-8ece-fa7cfa08094d",
+      "value": "Identifying a Ransomware Attack"
+    },
+    {
+      "description": "If a complete disconnect from the internet (RS026) is not possible, at least all services that allow access to the network from the outside should be disabled.",
+      "meta": {
+        "external_id": "RS030",
+        "kill_chain": [
+          "R3SPOND:Containment"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp003.html#block-external-access"
+        ],
+        "type": [
+          "technical"
+        ]
+      },
+      "uuid": "990d1a73-7d20-5845-869b-138a71cc8512",
+      "value": "Block External Access"
+    },
+    {
+      "description": "If attackers gain access to the password hash of the krbtgt account, they can issue valid Kerberos tickets for any user or system using a so-called Golden Ticket. To prevent all Kerberos tickets in the AD from immediately losing their validity due to a password change, the previous password of the krbtgt account is always stored in the AD. For this reason, a double password change is required for a reset to render the Golden Ticket useless for attackers. If there is suspicion of a compromise of the account, it should be considered to change the password of the krbtgt account twice in succession.",
+      "meta": {
+        "external_id": "RS031",
+        "kill_chain": [
+          "R3SPOND:Containment"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp003.html#emergency-reset-of-the-krbtgt-account"
+        ],
+        "type": [
+          "technical"
+        ]
+      },
+      "uuid": "23dc0394-1e74-522c-9a07-a1a8983b4e69",
+      "value": "Emergency Reset of the KRBTGT Account"
+    },
+    {
+      "description": "If the suspicion of a user account compromise cannot be definitively ruled out, it should be assumed that the account is compromised. In principle, all credentials of a user should be blocked for any systems if there is suspicion of a compromise of the respective user account. This applies in particular to credentials for externally accessible services and applications such as VPN and remote access solutions, as well as for security-critical systems (e.g., backup solutions, etc.).",
+      "meta": {
+        "external_id": "RS032",
+        "kill_chain": [
+          "R3SPOND:Containment"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp003.html#handling-compromised-user-accounts"
+        ],
+        "type": [
+          "technical"
+        ]
+      },
+      "uuid": "c5f2e649-5d0a-538b-818f-afb401bc2109",
+      "value": "Handling Compromised User Accounts"
+    },
+    {
+      "description": "The handling of the IT security incident and its consequences should be considered as a project. A project manager should be appointed to coordinate the various areas of work. The project manager should – if possible – not be the executive management.",
+      "meta": {
+        "external_id": "RS033",
+        "kill_chain": [
+          "R3SPOND:Activation of Crisis Management Team"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp004.html#deployment-of-an-internal-project-management"
+        ],
+        "type": [
+          "organizational"
+        ]
+      },
+      "uuid": "62490cbf-d17f-559b-95b8-b2a9bb7f2f64",
+      "value": "Deployment of an Internal Project Management"
+    },
+    {
+      "description": "The crisis management team is a planning, coordinating, informing, advising, and supporting body. It represents a special temporary organizational structure that breaks through the normal organizational structure to manage an emergency and consolidates competencies across departments. In addition to internally staffed roles of the crisis team, external support can be brought in in various areas. If a crisis management team has been defined in preparation for an emergency, it will be convened according to the plan. If this is not the case, a crisis team will be formed ad hoc.",
+      "meta": {
+        "external_id": "RS034",
+        "kill_chain": [
+          "R3SPOND:Activation of Crisis Management Team"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp004.html#formation-of-a-crisis-management-team"
+        ],
+        "type": [
+          "organizational",
+          "onetime"
+        ]
+      },
+      "uuid": "607602ec-3bc4-5fc9-ab89-179965b15a1c",
+      "value": "Formation of a Crisis Management Team"
+    },
+    {
+      "description": "The crisis management team should convene as soon as possible for an initial meeting to analyze the situation, make initial decisions, and initiate further actions. The first meeting of the crisis management team is scheduled for the earliest possible time, and the crisis team members must be informed accordingly. The procedure for the initial crisis meeting follows RP005.",
+      "meta": {
+        "external_id": "RS035",
+        "kill_chain": [
+          "R3SPOND:Activation of Crisis Management Team"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp004.html#planning-the-initial-crisis-meeting"
+        ],
+        "type": [
+          "organizational",
+          "onetime"
+        ]
+      },
+      "uuid": "859e778a-8824-5c00-8354-eb9922453935",
+      "value": "Planning the Initial Crisis Meeting"
+    },
+    {
+      "description": "At the beginning of the initial crisis meeting and all subsequent status meetings, all available information on the current situation needs to be gathered to bring all participants to a common level of knowledge. The Information gathering serves as a pure fact-finding exercise and should be limited to the essentials. The evaluation of the situation follows in RS037.",
+      "meta": {
+        "external_id": "RS036",
+        "kill_chain": [
+          "R3SPOND:Initial Crisis Meeting",
+          "R3SPOND:Regular Crisis Meetings"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp005.html#gathering-information",
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp008.html#gathering-information"
+        ],
+        "type": [
+          "cmt",
+          "csirt",
+          "organizational",
+          "periodic"
+        ]
+      },
+      "uuid": "67a7af3c-cee5-598a-b76e-c3652f0dc2bc",
+      "value": "Gathering Information"
+    },
+    {
+      "description": "The incident and the current situation are evaluated by looking at all available information and considering possible further developments.",
+      "meta": {
+        "external_id": "RS037",
+        "kill_chain": [
+          "R3SPOND:Initial Crisis Meeting",
+          "R3SPOND:Regular Crisis Meetings"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp005.html#evaluating-the-situation",
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp008.html#evaluating-the-situation"
+        ],
+        "type": [
+          "cmt",
+          "csirt",
+          "organizational",
+          "periodic"
+        ]
+      },
+      "uuid": "f6496f43-e912-5ec2-af40-521450717bf6",
+      "value": "Evaluating the Situation"
+    },
+    {
+      "description": "Based on the assessment and estimate of the situation, several courses of action are initially developed without immediately evaluating them. The evaluation and weighing are carried out in separate steps to avoid premature limitations.",
+      "meta": {
+        "external_id": "RS038",
+        "kill_chain": [
+          "R3SPOND:Initial Crisis Meeting",
+          "R3SPOND:Regular Crisis Meetings"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp005.html#development-of-courses-of-action-and-determination-of-measures",
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp008.html#development-of-courses-of-action-and-determination-of-measures"
+        ],
+        "type": [
+          "cmt",
+          "csirt",
+          "organizational",
+          "periodic"
+        ]
+      },
+      "uuid": "2de375c3-ba27-5fc2-8941-fe2b411dbd16",
+      "value": "Development of Courses of Action and Determination of Measures"
+    },
+    {
+      "description": "Various reporting obligations may arise from an IT security incident. Failure to comply with these obligations and their deadlines can often result in fines, so a thorough review is necessary. The first point of contact within the organization is usually the data or information security officer. In addition, it may be advisable to consult a specialized lawyer for legal advice.",
+      "meta": {
+        "external_id": "RS039",
+        "kill_chain": [
+          "R3SPOND:Initial Crisis Meeting"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp005.html#reporting-obligations"
+        ],
+        "type": [
+          "cmt",
+          "organizational",
+          "onetime"
+        ]
+      },
+      "uuid": "87685640-255b-5238-b38e-1ee0fe47f394",
+      "value": "Reporting Obligations"
+    },
+    {
+      "description": "If a cyber insurance policy exists, it may impose requirements for incident management. It is necessary to check whether insurance coverage exists and what conditions apply.",
+      "meta": {
+        "external_id": "RS040",
+        "kill_chain": [
+          "R3SPOND:Initial Crisis Meeting"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp005.html#cyber-insurance"
+        ],
+        "type": [
+          "cmt",
+          "organizational",
+          "onetime"
+        ]
+      },
+      "uuid": "33d894d0-3210-5e17-b200-5a2494103e01",
+      "value": "Cyber Insurance"
+    },
+    {
+      "description": "In the event of a ransomware attack, the attackers usually leave a ransom demand. A timely decision should then be made on how to handle the demand. If necessary, it may be advisable to enter into negotiations with the attackers. Even if there is no actual intention to pay, ransom negotiations can be used to gain time for the coordination and implementation of other measures.",
+      "meta": {
+        "external_id": "RS041",
+        "kill_chain": [
+          "R3SPOND:Initial Crisis Meeting"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp005.html#ransomware-demand-assessment"
+        ],
+        "type": [
+          "cmt",
+          "organizational",
+          "onetime"
+        ]
+      },
+      "uuid": "cc22022b-d233-5dfb-860d-94240c072e4d",
+      "value": "Ransomware Demand Assessment"
+    },
+    {
+      "description": "Managing a major incident is a lengthy process that comes with a high workload for those involved. At the same time, especially during the recovery phase, measures should be implemented to sustainably secure the new infrastructure to prevent future incidents. To meet these requirements, external support should be brought in where necessary and possible.",
+      "meta": {
+        "external_id": "RS042",
+        "kill_chain": [
+          "R3SPOND:Initial Crisis Meeting"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp005.html#external-support"
+        ],
+        "type": [
+          "cmt",
+          "organizational"
+        ]
+      },
+      "uuid": "9903d268-8300-5db4-86b5-7e2f13ca1b32",
+      "value": "External Support"
+    },
+    {
+      "description": "To ensure the timely implementation of the decided measures, they are divided into individual tasks. For each task, responsibility and a timeframe for implementation are defined and documented to later review the progress and effectiveness of the measure.",
+      "meta": {
+        "external_id": "RS043",
+        "kill_chain": [
+          "R3SPOND:Initial Crisis Meeting",
+          "R3SPOND:Regular Crisis Meetings"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp005.html#implementation-and-control",
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp008.html#implementation-and-control"
+        ],
+        "type": [
+          "cmt",
+          "csirt",
+          "organizational",
+          "periodic"
+        ]
+      },
+      "uuid": "460b0d9e-7276-5ea6-a1af-27ad8efc30b0",
+      "value": "Implementation and Control"
+    },
+    {
+      "description": "Due to the high workload during incident management and the desired short downtime, it may be useful to temporarily establish shift work. In this context, the type of shift model and the handover of shifts must be determined.",
+      "meta": {
+        "external_id": "RS044",
+        "kill_chain": [
+          "R3SPOND:Initial Crisis Meeting"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp005.html#shift-work-regulation"
+        ],
+        "type": [
+          "cmt",
+          "organizational"
+        ]
+      },
+      "uuid": "94297093-f7ac-5895-9bd2-b9295b5d2092",
+      "value": "Shift Work Regulation"
+    },
+    {
+      "description": "As the incident management progresses, the crisis management team should come together for regular status meetings. To make these productive, a meeting rhythm should first be established. Furthermore, a fixed procedure for information exchange between the crisis management team as the leading body of incident management and the emergency teams should be established.",
+      "meta": {
+        "external_id": "RS045",
+        "kill_chain": [
+          "R3SPOND:Initial Crisis Meeting"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp005.html#transition-to-regular-status-meetings"
+        ],
+        "type": [
+          "cmt",
+          "csirt",
+          "organizational",
+          "onetime"
+        ]
+      },
+      "uuid": "041abc57-450c-51e8-9c96-67d058a6c8d3",
+      "value": "Transition to Regular Status Meetings"
+    },
+    {
+      "description": "The war room serves as the central workspace and meeting place for the crisis management team. As such, it must provide space for all team members and be as fail-safe as possible.",
+      "meta": {
+        "external_id": "RS046",
+        "kill_chain": [
+          "R3SPOND:Logistics"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp006.html#establishing-a-war-room"
+        ],
+        "type": [
+          "organizational",
+          "onetime"
+        ]
+      },
+      "uuid": "792da28f-38fc-53a1-a21e-c51ee824e489",
+      "value": "Establishing a War Room"
+    },
+    {
+      "description": "To ensure the operational capability of the crisis management team and emergency teams, office supplies and technology are required. By providing basic office and meeting materials, a fundamental level of operational capability can be quickly established. The provision of technical work equipment such as laptops or an internet connection takes more time, as existing systems must be considered compromised and therefore cannot be used. Instead, replacement devices must be procured.",
+      "meta": {
+        "external_id": "RS047",
+        "kill_chain": [
+          "R3SPOND:Logistics"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp006.html#provision-of-work-equipment"
+        ],
+        "type": [
+          "organizational"
+        ]
+      },
+      "uuid": "da2bba6d-20b5-55fe-b156-bc520208705f",
+      "value": "Provision of Work Equipment"
+    },
+    {
+      "description": "In the event of a compromise of the IT infrastructure, it must be assumed that attackers can access emails and other internal communication channels of the organization. Previously used cloud solutions, such as M365, are often connected to the on-site IT and cannot be considered uncompromised in principle. Therefore, so-called out-of-band communication channels should be established, which operate independently of the organization's IT infrastructure.",
+      "meta": {
+        "external_id": "RS048",
+        "kill_chain": [
+          "R3SPOND:Logistics"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp006.html#establishing-confidential-communication-channels"
+        ],
+        "type": [
+          "organizational",
+          "technical"
+        ]
+      },
+      "uuid": "6f71377c-a2fd-5821-9098-8eb369f19e23",
+      "value": "Establishing Confidential Communication Channels"
+    },
+    {
+      "description": "The contact details of all crisis team members and other participants in incident management, as well as their availability in an emergency, must be collected in the form of contact lists. The availability of relevant contacts from service providers, insurance, and authorities (e.g., BSI, police, state data protection, etc.) should also be documented. Prepared contact lists must be regularly reviewed and updated. If ad hoc alternative communication channels have been established according to RS048, the contact details of all participants must be recompiled and distributed if necessary.",
+      "meta": {
+        "external_id": "RS049",
+        "kill_chain": [
+          "R3SPOND:Preparation",
+          "R3SPOND:Logistics"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp000.html#creation-of-contact-lists",
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp006.html#creation-of-contact-lists"
+        ],
+        "type": [
+          "organizational"
+        ]
+      },
+      "uuid": "a4f6d0f5-8987-5557-889e-7c36069a2c33",
+      "value": "Creation of Contact Lists"
+    },
+    {
+      "description": "Within the crisis organization, data and documents must be continuously exchanged and updated. To ensure that all crisis team members and employees involved in incident management have access to a consistent information base, a central data repository should be established.",
+      "meta": {
+        "external_id": "RS050",
+        "kill_chain": [
+          "R3SPOND:Logistics"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp006.html#establishing-a-central-data-repository"
+        ],
+        "type": [
+          "organizational",
+          "technical",
+          "onetime"
+        ]
+      },
+      "uuid": "b4e7b06a-7a76-5eab-bb95-741aff6edd5e",
+      "value": "Establishing a Central Data Repository"
+    },
+    {
+      "description": "All documentation related to the incident and its management should be stored centrally in a single location. If a central data repository has already been established (RS050), it can also be used for documentation. This creates a *Single Point of Truth* that should be accessible to all participants, ensuring the availability and accuracy of information regardless of status meetings and changing shifts. All participants must be informed about the rules for central documentation.",
+      "meta": {
+        "external_id": "RS051",
+        "kill_chain": [
+          "R3SPOND:Logistics"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp006.html#establishing-a-central-documentation-platform"
+        ],
+        "type": [
+          "organizational",
+          "technical",
+          "onetime"
+        ]
+      },
+      "uuid": "5cd4c2b3-a5bc-50e4-83c2-6fe63ede315a",
+      "value": "Establishing a Central Documentation Platform"
+    },
+    {
+      "description": "Incident management is physically and mentally demanding and leaves little time for rest and eating. To maintain long-term workability and willingness, basic supplies for crisis management team members and emergency teams should be ensured.",
+      "meta": {
+        "external_id": "RS052",
+        "kill_chain": [
+          "R3SPOND:Logistics"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp006.html#ensuring-the-provision-of-supplies-to-crisis-management-team-members"
+        ],
+        "type": [
+          "organizational",
+          "continuous"
+        ]
+      },
+      "uuid": "6394b065-7841-5bba-bc3d-4b4d58d0ae87",
+      "value": "Ensuring the provision of supplies to crisis management team members"
+    },
+    {
+      "description": "The emergency operation is limited to critical business processes. Additionally, interim processes may be required to support the emergency operation (e.g., documentation of time and effort for service delivery, documentation of goods or material movements) or to temporarily maintain other business operations. These interim processes should be developed and implemented in collaboration with the affected business areas. Processes should be designed to be sustainable for a period of a few weeks. All affected employees must be informed about the procedures to ensure correct implementation.",
+      "meta": {
+        "external_id": "RS054",
+        "kill_chain": [
+          "R3SPOND:Emergency Operations"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp007.html#developing-interim-processes"
+        ],
+        "type": [
+          "organizational"
+        ]
+      },
+      "uuid": "e23d725e-8fd6-5cdb-97c1-2a80464fcec9",
+      "value": "Developing Interim Processes"
+    },
+    {
+      "description": "The implementation of an emergency operation often requires additional technical resources, such as storage or network components. If not all required resources are available, they must be procured at short notice, for example in the form of loaned hardware.",
+      "meta": {
+        "external_id": "RS055",
+        "kill_chain": [
+          "R3SPOND:Emergency Operations"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp007.html#provision-of-required-resources"
+        ],
+        "type": [
+          "organizational",
+          "technical"
+        ]
+      },
+      "uuid": "08b14b54-180e-5648-b548-fae468b7f880",
+      "value": "Provision of Required Resources"
+    },
+    {
+      "description": "The step-by-step establishment of emergency operations follows the process planning outlined in RS006. Additionally, visibility should be established on all systems in emergency operations through the use of EDRs and live forensics software.",
+      "meta": {
+        "external_id": "RS056",
+        "kill_chain": [
+          "R3SPOND:Emergency Operations"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp007.html#establishing-emergency-operations"
+        ],
+        "type": [
+          "technical"
+        ]
+      },
+      "uuid": "af2f000b-94da-554d-88d7-e8253277a159",
+      "value": "Establishing Emergency Operations"
+    },
+    {
+      "description": "As incident response progresses and the situation stabilizes, the working methods of the crisis management team and emergency teams should be regularly reviewed to relieve participants through situation-appropriate adjustments.",
+      "meta": {
+        "external_id": "RS057",
+        "kill_chain": [
+          "R3SPOND:Regular Crisis Meetings"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp008.html#review-and-adjustment-of-staff-work"
+        ],
+        "type": [
+          "organizational"
+        ]
+      },
+      "uuid": "6262eaaa-517f-5d3e-8684-02c2c9efed23",
+      "value": "Review and Adjustment of Staff Work"
+    },
+    {
+      "description": "The restoration of backups takes place in the yellow network. Restored systems must be immediately updated and hardened to patch existing vulnerabilities and prevent re-compromise. Subsequently, an EDR agent (RS059) is installed for system monitoring.",
+      "meta": {
+        "external_id": "RS058",
+        "kill_chain": [
+          "R3SPOND:Eradication"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp012.html#restoration-of-backups"
+        ],
+        "type": [
+          "technical"
+        ]
+      },
+      "uuid": "895cdc5c-cf99-5bbb-8e5a-1d05b28768b8",
+      "value": "Restoration of Backups"
+    },
+    {
+      "description": "Using an Endpoint Detection and Response (EDR) system, prevention, identification, defense, and response to attacks of any kind can be combined. During incident response, an EDR can be used to monitor restored systems and also support the verification of migrated data. All newly installed and restored client and server systems are equipped with an EDR agent to ensure comprehensive monitoring and prevent re-compromise.",
+      "meta": {
+        "external_id": "RS059",
+        "kill_chain": [
+          "R3SPOND:Emergency Operations",
+          "R3SPOND:Eradication",
+          "R3SPOND:Recovery"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp007.html#installation-edr",
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp012.html#installation-edr",
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp013.html#installation-edr"
+        ],
+        "type": [
+          "technical"
+        ]
+      },
+      "uuid": "d2cec259-5263-571c-ad07-6ad716021811",
+      "value": "Installation EDR"
+    },
+    {
+      "description": "When cleaning up the cloud environment, any changed or manipulated settings must be consistently reset to remove potential attacker persistence mechanisms and restore the integrity of the tenant. Additionally, the environment should be secured by enabling central security mechanisms to prevent future attacks. Before implementing cleanup measures, compromised user accounts should already be locked and their active sessions revoked (RS032).",
+      "meta": {
+        "external_id": "RS060",
+        "kill_chain": [
+          "R3SPOND:Eradication"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp012.html#cloud-cleanup"
+        ],
+        "type": [
+          "technical"
+        ]
+      },
+      "uuid": "72023364-6a75-5085-94df-36716ae2cf05",
+      "value": "Cloud Cleanup"
+    },
+    {
+      "description": "When a user account is compromised, it is assumed that the attacker has access to the account's credentials. User accounts that provide access to various applications or systems, such as email accounts, AD accounts, cloud accounts, VPN accounts, or local user accounts on a system, can be compromised. If the suspicion of a compromised user account cannot be definitively ruled out, it should be assumed to be compromised.",
+      "meta": {
+        "external_id": "RS061",
+        "kill_chain": [
+          "R3SPOND:Eradication"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp012.html#cleanup-of-compromised-user-accounts"
+        ],
+        "type": [
+          "technical"
+        ]
+      },
+      "uuid": "57eb722f-7879-57a5-a566-d8e4db419595",
+      "value": "Cleanup of Compromised User Accounts"
+    },
+    {
+      "description": "To protect against various attackers, a phishing-resistant Multi-Factor Authentication (MFA) in combination with a Conditional Access Policy and a mature monitoring system is crucial. This is especially true for applications accessible from the internet, as well as for VPN and cloud solutions. It is strongly recommended to set up and enforce MFA for administrative user accounts. Regardless, the widespread implementation of MFA is recommended wherever technically possible. Exceptions should generally be avoided.",
+      "meta": {
+        "external_id": "RS062",
+        "kill_chain": [
+          "R3SPOND:Preparation",
+          "R3SPOND:Eradication"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp000.html#activation-of-mfa",
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp012.html#activation-of-mfa"
+        ],
+        "type": [
+          "technical"
+        ]
+      },
+      "uuid": "1bf1c289-9874-550a-9e76-551bd450ab97",
+      "value": "Activation of MFA"
+    },
+    {
+      "description": "As a basis for internal and external communication, a communication strategy and general language rules must be defined. This ensures consistent communication. The choice of communication strategy is primarily important for external communication, but it also forms the basis for the general language rules, which should also be applied in internal communication and made known internally.",
+      "meta": {
+        "external_id": "RS063",
+        "kill_chain": [
+          "R3SPOND:Internal Communication"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp009.html#definition-of-communication-basics"
+        ],
+        "type": [
+          "organizational",
+          "onetime"
+        ]
+      },
+      "uuid": "b49f474e-4ec0-54f3-a981-a91fde8ea973",
+      "value": "Definition of Communication Basics"
+    },
+    {
+      "description": "The most important internal target group is usually the employees of an organization. In addition, internal works committee, managers, or other internal committees may be relevant target groups that need to be informed separately from other employees. Which internal target groups need to be informed must be assessed on a case-by-case basis.",
+      "meta": {
+        "external_id": "RS064",
+        "kill_chain": [
+          "R3SPOND:Internal Communication"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp009.html#identification-of-internal-target-groups"
+        ],
+        "type": [
+          "organizational"
+        ]
+      },
+      "uuid": "7840561e-1b4a-5a51-875d-83d55a731ff0",
+      "value": "Identification of Internal Target Groups"
+    },
+    {
+      "description": "To reach the relevant target groups identified in RS064 and RS080, communication must take place through appropriate channels. Suitable communication channels are those that ensure a constant flow of information and are easily accessible to the respective target group. When choosing communication channels, potential incident-related technical disruptions must be taken into account.",
+      "meta": {
+        "external_id": "RS065",
+        "kill_chain": [
+          "R3SPOND:Internal Communication",
+          "R3SPOND:External Communication"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp009.html#choice-of-communication-channels",
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp010.html#choice-of-communication-channels"
+        ],
+        "type": [
+          "organizational"
+        ]
+      },
+      "uuid": "d1104fab-3528-5d98-be05-83cc7d234475",
+      "value": "Choice of Communication Channels"
+    },
+    {
+      "description": "As a result of a serious IT security incident, the ability to work may be severely restricted. Therefore, many questions from employees will arise. Follow-up questions can be reduced through quick, proactive communication. In addition to information about the incident, employees should be informed about the established language rules and sensitized regarding the dissemination of information.",
+      "meta": {
+        "external_id": "RS066",
+        "kill_chain": [
+          "R3SPOND:Internal Communication"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp009.html#initial-information-for-employees"
+        ],
+        "type": [
+          "organizational",
+          "onetime"
+        ]
+      },
+      "uuid": "a9e14d51-e7db-56af-ae7a-f31f2c924ee2",
+      "value": "Initial Information for Employees"
+    },
+    {
+      "description": "After the initial information, further questions about the incident and the subsequent course of action will arise among employees. In addition, it is almost impossible to prevent internally communicated information from reaching the outside by imposing bans on speaking. Instead, suitable platforms and up-to-date information can positively influence exchange and opinion formation among employees, helping to avoid speculation and rumors.",
+      "meta": {
+        "external_id": "RS067",
+        "kill_chain": [
+          "R3SPOND:Internal Communication"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp009.html#promotion-of-internal-exchange-and-opinion-formation"
+        ],
+        "type": [
+          "organizational"
+        ]
+      },
+      "uuid": "68aa371b-c26d-539e-bd8f-549988a1af79",
+      "value": "Promotion of Internal Exchange and Opinion Formation"
+    },
+    {
+      "description": "The information provided internally must be regularly updated. The flow of information should be maintained consistently, even if the update consists of no new information. A lack of timely communication can be perceived as a sign of bad news and lead to unnecessary inquiries or speculation about the current status or severity of an incident.",
+      "meta": {
+        "external_id": "RS068",
+        "kill_chain": [
+          "R3SPOND:Internal Communication"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp009.html#regularly-updating-information-for-employees"
+        ],
+        "type": [
+          "organizational",
+          "periodic"
+        ]
+      },
+      "uuid": "c055c94d-471e-58e1-bedc-1e97823ed4e9",
+      "value": "Regularly Updating Information for Employees"
+    },
+    {
+      "description": "Careful planning of the negotiation strategy is crucial to minimize risks and maintain control over the process. First, all relevant information must be collected. This includes the type of ransomware, affected systems, ransom amount, payment methods, and possible legal constraints. In parallel, coordination with internal stakeholders as well as external partners such as incident response providers and, if necessary, law enforcement agencies is required. The strategy should also define clear goals – such as gaining time, reducing the ransom amount, or ensuring data recovery – and consider various possible scenarios, including the option of not paying.",
+      "meta": {
+        "external_id": "RS069",
+        "kill_chain": [
+          "R3SPOND:Negotiation Over Ransom"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp011.html#planning-the-negotiation-strategy"
+        ],
+        "type": [
+          "ransomware",
+          "organizational"
+        ]
+      },
+      "uuid": "c69ae92d-ffbb-5b70-aa4f-f73819738ecb",
+      "value": "Planning the Negotiation Strategy"
+    },
+    {
+      "description": "A person should be appointed as the chief negotiator and *Single Point of Contact* for the negotiation.",
+      "meta": {
+        "external_id": "RS070",
+        "kill_chain": [
+          "R3SPOND:Negotiation Over Ransom"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp011.html#appointment-of-a-chief-negotiator"
+        ],
+        "type": [
+          "ransomware",
+          "organizational",
+          "onetime"
+        ]
+      },
+      "uuid": "58161497-f257-5e28-8bd7-e3b7873feefb",
+      "value": "Appointment of a chief negotiator"
+    },
+    {
+      "description": "The first contact by the chief negotiator sets the tone for the entire negotiation process. It is crucial to craft a concise, professional, and polite message. The main goal of the first message is to establish contact, inquire about the ransom demand, and build trust. Additionally, the first contact can be used to gather more information about the attackers before making initial proposals or offers.",
+      "meta": {
+        "external_id": "RS071",
+        "kill_chain": [
+          "R3SPOND:Negotiation Over Ransom"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp011.html#contacting-the-attacker"
+        ],
+        "type": [
+          "ransomware",
+          "organizational"
+        ]
+      },
+      "uuid": "ca1bd87f-7c1a-5819-9e74-92e68dd17793",
+      "value": "Contacting the Attacker"
+    },
+    {
+      "description": "A *Proof of Life* can serve various purposes. This step is intended to verify whether the attackers have indeed exfiltrated data and possess a decryption tool.",
+      "meta": {
+        "external_id": "RS072",
+        "kill_chain": [
+          "R3SPOND:Negotiation Over Ransom"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp011.html#proof-of-life"
+        ],
+        "type": [
+          "ransomware"
+        ]
+      },
+      "uuid": "157fa040-4bf3-5a7a-91e0-920f4f92b024",
+      "value": "Proof of Life"
+    },
+    {
+      "description": "The functionality of the decryption tool should first be tested in an isolated environment.",
+      "meta": {
+        "external_id": "RS073",
+        "kill_chain": [
+          "R3SPOND:Negotiation Over Ransom"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp011.html#testing-the-decryption-tool"
+        ],
+        "type": [
+          "ransomware",
+          "technical"
+        ]
+      },
+      "uuid": "3d048b58-c076-573d-b4c7-60e0af84ec3b",
+      "value": "Testing the Decryption Tool"
+    },
+    {
+      "description": "If the attacker agrees to a price and the ransom payment has been internally approved, it is important to properly conclude the negotiations. This includes setting the ransom amount, payment method, and timeframe, and having the terms confirmed in writing by the attackers.",
+      "meta": {
+        "external_id": "RS074",
+        "kill_chain": [
+          "R3SPOND:Negotiation Over Ransom"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp011.html#conclusion-of-negotiations"
+        ],
+        "type": [
+          "ransomware",
+          "organizational",
+          "onetime"
+        ]
+      },
+      "uuid": "c4974120-edfe-52a2-8a78-7cf68165aac3",
+      "value": "Conclusion of Negotiations"
+    },
+    {
+      "description": "When procuring the agreed payment method, potential fluctuations in cryptocurrency values and transaction fees should already be considered, and an appropriate reserve amount should be planned. Furthermore, it should be noted that cryptocurrency exchanges and banks may require proof of funds for deposits of larger amounts. Therefore, it must be checked what proof obligations exist and how they can be fulfilled.",
+      "meta": {
+        "external_id": "RS075",
+        "kill_chain": [
+          "R3SPOND:Negotiation Over Ransom"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp011.html#procurement-of-the-payment-method"
+        ],
+        "type": [
+          "ransomware",
+          "organizational",
+          "onetime"
+        ]
+      },
+      "uuid": "ba5e84a2-ac73-5da4-bb95-d489dd1745af",
+      "value": "Procurement of the Payment Method"
+    },
+    {
+      "description": "Payments with cryptocurrencies cannot be revoked! Therefore, the payment path should be verified through a test transfer before transferring the full ransom. For this purpose a small amount is sent to the recipient.",
+      "meta": {
+        "external_id": "RS076",
+        "kill_chain": [
+          "R3SPOND:Negotiation Over Ransom"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp011.html#verification-of-the-payment-path-through-test-transfer"
+        ],
+        "type": [
+          "ransomware",
+          "organizational",
+          "onetime"
+        ]
+      },
+      "uuid": "de6df798-fbe8-5c90-8136-400b6dc4f28b",
+      "value": "Verification of the Payment Path through Test Transfer"
+    },
+    {
+      "description": "The value of cryptocurrencies can fluctuate significantly within a short period. To minimize the risk of price fluctuations, the payment should be executed as quickly as possible after the conclusion of the negotiation (RS074).",
+      "meta": {
+        "external_id": "RS077",
+        "kill_chain": [
+          "R3SPOND:Negotiation Over Ransom"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp011.html#initiation-of-the-ransom-payment"
+        ],
+        "type": [
+          "ransomware",
+          "organizational",
+          "onetime"
+        ]
+      },
+      "uuid": "e3cb1053-a2ab-5aab-a301-d7f1e716651b",
+      "value": "Initiation of the Ransom Payment"
+    },
+    {
+      "description": "Following the ransom payment (RS077), a clear confirmation should be requested that the payment has been received, all exfiltrated data has been deleted, and no copies remain. This assurance should be documented, even if it cannot be fully verified. At the same time, the attackers should provide the decryption tool and the necessary keys to restore access to the affected systems.",
+      "meta": {
+        "external_id": "RS078",
+        "kill_chain": [
+          "R3SPOND:Negotiation Over Ransom"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp011.html#conclusion-of-the-process"
+        ],
+        "type": [
+          "ransomware",
+          "organizational",
+          "onetime"
+        ]
+      },
+      "uuid": "0aac1c56-0412-5075-9cb0-524f731976a4",
+      "value": "Conclusion of the Process"
+    },
+    {
+      "description": "The course of the negotiation and the results should be documented in detail. The documentation should also include all information about the attackers that could be collected during the negotiations. It should be clear whether each note is an observation, analysis, hypothesis, or measure.",
+      "meta": {
+        "external_id": "RS079",
+        "kill_chain": [
+          "R3SPOND:Negotiation Over Ransom"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp011.html#documentation-of-the-negotiation-and-results"
+        ],
+        "type": [
+          "ransomware",
+          "organizational",
+          "onetime"
+        ]
+      },
+      "uuid": "85fc7ee1-6a4e-5e9d-9766-e72b95b4bc6e",
+      "value": "Documentation of the Negotiation and Results"
+    },
+    {
+      "description": "External target groups include all stakeholders who are not part of the organization. This specifically includes press and media representatives, customers, business partners, authorities, and the general public. Depending on the type of organization, other target groups may also be relevant. Which target groups need to be addressed in the course of external communication must be assessed on a case-by-case basis.",
+      "meta": {
+        "external_id": "RS080",
+        "kill_chain": [
+          "R3SPOND:External Communication"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp010.html#identification-of-external-target-groups"
+        ],
+        "type": [
+          "organizational"
+        ]
+      },
+      "uuid": "5094581c-7b5c-5927-a3e9-e9ac71ebcc95",
+      "value": "Identification of External Target Groups"
+    },
+    {
+      "description": "The responsibility for the role of the main spokesperson should be clearly assigned. It is often best to entrust a single person with this role to ensure a consistent tone and style. Involving multiple spokespeople can lead to confusion and inconsistent messaging. A spokesperson can be, for example, an executive or a PR representative. A deputy should also be appointed from the outset. The roles of the spokesperson and their deputy apply for the duration of the incident handling and should not be changed.",
+      "meta": {
+        "external_id": "RS081",
+        "kill_chain": [
+          "R3SPOND:External Communication"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp010.html#appointment-of-spokesperson-and-deputy-for-public-relations"
+        ],
+        "type": [
+          "organizational",
+          "onetime"
+        ]
+      },
+      "uuid": "6b5acd02-9fe5-5c14-ac60-f68f1dc5cf2a",
+      "value": "Appointment of Spokesperson and Deputy for Public Relations"
+    },
+    {
+      "description": "By using templates and text modules, a consistent style in communication is ensured. In addition, communication can be accelerated in this way, as in the event of changes in the situation, it is not necessary to decide on formulations and core messages, but only to adjust individual information. The RESI communication guide contains text and formulation suggestions that can be used as a basis for creating templates.",
+      "meta": {
+        "external_id": "RS082",
+        "kill_chain": [
+          "R3SPOND:External Communication"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp010.html#creation-of-templates-for-press-releases"
+        ],
+        "type": [
+          "organizational"
+        ]
+      },
+      "uuid": "76061a0f-99de-5c3d-b196-b4c5af3beb9a",
+      "value": "Creation of Templates for Press Releases"
+    },
+    {
+      "description": "The release of an initial public statement about the incident should occur no earlier than simultaneously with the first information provided to employees RS066. To achieve consistent and uniform communication, prepared templates (RS082) should be used.",
+      "meta": {
+        "external_id": "RS083",
+        "kill_chain": [
+          "R3SPOND:External Communication"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp010.html#publication-of-an-initial-statement"
+        ],
+        "type": [
+          "organizational",
+          "onetime"
+        ]
+      },
+      "uuid": "4740a30c-8759-5484-9143-5e1788b6e86a",
+      "value": "Publication of an Initial Statement"
+    },
+    {
+      "description": "Dark sites provide a way to communicate directly with external audiences. By utilizing the organization’s existing communication channels, such as its website and social media presence, it is possible to reach various target groups while also achieving a wide reach. Ideally, a dark site for the organization’s website should already have been set up as part of developing a communication plan and will simply be updated with incident-specific information and activated. In the interest of consistent communication, the content should correspond to the initial public statement (RS083).",
+      "meta": {
+        "external_id": "RS084",
+        "kill_chain": [
+          "R3SPOND:External Communication"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp010.html#enabling-dark-sites"
+        ],
+        "type": [
+          "technical"
+        ]
+      },
+      "uuid": "337e0874-b9eb-5605-8ede-c1bde6ce9fbf",
+      "value": "Enabling Dark Sites"
+    },
+    {
+      "description": "In order to respond to media reports as quickly as possible, media coverage regarding the incident should be continuously monitored. In addition to protecting the organization's reputation, media monitoring also serves to continuously review the organization's communication strategy, allowing for timely responses to new developments and claims, and adjusting communication accordingly. Media monitoring should include both press coverage and social media posts related to the incident.",
+      "meta": {
+        "external_id": "RS085",
+        "kill_chain": [
+          "R3SPOND:External Communication"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp010.html#setting-up-media-monitoring"
+        ],
+        "type": [
+          "organizational"
+        ]
+      },
+      "uuid": "fd89b297-2562-58d5-b8fc-86f6b99824df",
+      "value": "Setting Up Media Monitoring"
+    },
+    {
+      "description": "External target and interest groups should be given the opportunity to independently inform themselves about the incident. For example, target group-specific question-and-answer catalogs can be created. In addition, customers and business partners may have an increased need for information. To meet this need and ensure consistent communication, central contact points should be established.",
+      "meta": {
+        "external_id": "RS086",
+        "kill_chain": [
+          "R3SPOND:External Communication"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp010.html#establishing-dialogue-opportunities"
+        ],
+        "type": [
+          "organizational"
+        ]
+      },
+      "uuid": "ec31e4c9-a28a-5794-8f90-849889d21802",
+      "value": "Establishing Dialogue Opportunities"
+    },
+    {
+      "description": "The provided information should be regularly updated, even if the update consists of stating that there is no update. A lack of timely communication can be interpreted as a sign of bad news and lead to unnecessary inquiries or speculation about the current status or severity of an incident, so radio silence should be avoided.",
+      "meta": {
+        "external_id": "RS087",
+        "kill_chain": [
+          "R3SPOND:External Communication"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp010.html#continuous-communication"
+        ],
+        "type": [
+          "organizational",
+          "continuous"
+        ]
+      },
+      "uuid": "7346a3a1-94da-5eb8-ab63-01f14a68947d",
+      "value": "Continuous Communication"
+    },
+    {
+      "description": "The secure reconstruction and rebuilding of the infrastructure is a project with a variety of workstreams and dependencies, which takes several weeks to months and extends beyond the acute phase of incident management. A project manager is appointed to coordinate and track the entire process and its progress.",
+      "meta": {
+        "external_id": "RS088",
+        "kill_chain": [
+          "R3SPOND:Recovery"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp013.html#appointment-of-project-management"
+        ],
+        "type": [
+          "organizational",
+          "onetime"
+        ]
+      },
+      "uuid": "0e73e703-06bf-5ddd-868c-536d8b4470ea",
+      "value": "Appointment of Project Management"
+    },
+    {
+      "description": "The transition from emergency to normal operations requires more than just the technical restoration of systems. For example, data generated during emergency operations must be migrated to the new environment, and supporting interim processes must be digitally documented afterward to ensure compliance and traceability. A security approval is mandatory before the switch. Open tasks from emergency operations must be synchronized to prevent information or process gaps. In addition, the return to normal operations should be accompanied by clear communication to all stakeholders. These aspects should be planned before the transition from emergency to normal operations.",
+      "meta": {
+        "external_id": "RS089",
+        "kill_chain": [
+          "R3SPOND:Recovery"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp013.html#planning-the-transition-from-emergency-to-normal-operations"
+        ],
+        "type": [
+          "organizational",
+          "technical"
+        ]
+      },
+      "uuid": "bf8beacd-cb27-5ecb-8f70-9b65055024a5",
+      "value": "Planning the Transition from Emergency to Normal Operations"
+    },
+    {
+      "description": "Before starting, the sequence of reconstruction is determined. The prioritization should be based on business criticality. Core services of the IT network should be restored first. Once these are successfully set up and operational, the remaining servers, additional network components can be configured, and workstations set up.",
+      "meta": {
+        "external_id": "RS090",
+        "kill_chain": [
+          "R3SPOND:Recovery"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp013.html#sequence-of-reconstruction"
+        ],
+        "type": [
+          "organizational",
+          "technical"
+        ]
+      },
+      "uuid": "0514d2a6-999a-58ff-8953-018257deee56",
+      "value": "Sequence of Reconstruction"
+    },
+    {
+      "description": "For structured reconstruction, employees are assigned to different streams (workgroups).",
+      "meta": {
+        "external_id": "RS091",
+        "kill_chain": [
+          "R3SPOND:Recovery"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp013.html#assigning-streams"
+        ],
+        "type": [
+          "organizational"
+        ]
+      },
+      "uuid": "bdb59521-8c3a-55b4-b445-a9abcdd5008e",
+      "value": "Assigning Streams"
+    },
+    {
+      "description": "If necessary, external service providers should be involved to implement measures for the sustainable protection of the new infrastructure during the reconstruction. To determine the need for support, it should first be checked whether sufficient personnel resources and technical competencies are available to cover the streams assigned in RS091 and the related issues.",
+      "meta": {
+        "external_id": "RS092",
+        "kill_chain": [
+          "R3SPOND:Recovery"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp013.html#support-from-service-providers"
+        ],
+        "type": [
+          "organizational"
+        ]
+      },
+      "uuid": "17be3a60-c9b6-562d-a181-f7d7070f548d",
+      "value": "Support from Service Providers"
+    },
+    {
+      "description": "The final report of the IR service provider includes all relevant information about the incident and its handling. The approach and results of the analysis are described in detail. In addition, the final report often contains recommendations for improving security. The report is therefore important for the follow-up of the incident. Furthermore, the report may be relevant for third parties, such as insurance or investigative authorities. Due to this importance, it should be carefully checked whether the report answers all questions about the incident.",
+      "meta": {
+        "external_id": "RS093",
+        "kill_chain": [
+          "R3SPOND:Incident Closure"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp014.html#final-incident-report"
+        ],
+        "type": [
+          "csirt"
+        ]
+      },
+      "uuid": "415ebda2-7a7b-5947-9e06-09151c3bc277",
+      "value": "Final Incident Report"
+    },
+    {
+      "description": "In the final meeting, any remaining questions and uncertainties regarding the incident report can be clarified. In preparation for the meeting, the review of the final report should therefore be completed.",
+      "meta": {
+        "external_id": "RS094",
+        "kill_chain": [
+          "R3SPOND:Incident Closure"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp014.html#final-meeting-with-ir-service-provider"
+        ],
+        "type": [
+          "csirt",
+          "organizational",
+          "onetime"
+        ]
+      },
+      "uuid": "5e7e2003-6447-5c8b-88d9-07b4058eb207",
+      "value": "Final Meeting with IR Service Provider"
+    },
+    {
+      "description": "The final report contains recommendations for technical and organizational measures that increase overall security and support the detection and management of security incidents. These recommendations should be thoroughly reviewed to decide on their implementation.",
+      "meta": {
+        "external_id": "RS095",
+        "kill_chain": [
+          "R3SPOND:Follow-up"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp015.html#implementation-of-recommendations-from-the-final-report"
+        ],
+        "type": [
+          "technical",
+          "organizational"
+        ]
+      },
+      "uuid": "a889ff6d-af13-5dc9-8100-7468ffc5463a",
+      "value": "Implementation of Recommendations from the Final Report"
+    },
+    {
+      "description": "For the internal review of the incident and its management, a Lessons Learned workshop should be conducted. This workshop should be scheduled shortly after the conclusion of the incident, so that the events are still fresh in the minds of all participants. It may be useful to schedule two sessions for the Lessons Learned, initially in a smaller group (IT emergency team) to discuss IT-related topics in detail, and later in the overall organizational review with the participation of the entire crisis management team and organizational leadership, without getting lost in technical details.",
+      "meta": {
+        "external_id": "RS096",
+        "kill_chain": [
+          "R3SPOND:Follow-up"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp015.html#lessons-learned"
+        ],
+        "type": [
+          "cmt",
+          "csirt"
+        ]
+      },
+      "uuid": "8d8a6730-4109-5229-b950-f74a0b033d07",
+      "value": "Lessons Learned"
+    },
+    {
+      "description": "The crisis team is a planning, coordinating, informing, advising, and supporting body. It represents a special temporary organizational structure that breaks through the normal organizational structure to manage an emergency and consolidates cross-departmental competencies. To enable a quick convening of the crisis team in an emergency, it should be defined in advance who will take which position. The positions in the crisis team must be adapted to the organization's structure. Each role should be filled by at least one person from the organization. To ensure the resilience of the crisis team, a deputy should also be appointed for each role. In addition to staffing the crisis team, further framework conditions for its work in an emergency can already be defined.",
+      "meta": {
+        "external_id": "RS097",
+        "kill_chain": [
+          "R3SPOND:Preparation"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp000.html#organization-of-the-crisis-management-team"
+        ],
+        "type": [
+          "organizational"
+        ]
+      },
+      "uuid": "55a253db-45f5-5e51-8b02-78c965ebdcb0",
+      "value": "Organization of the Crisis Management Team"
+    },
+    {
+      "description": "If software tooling was deployed during the incident response, it must be removed at the end of the project. First, it must be checked on which systems the software was used and which artifacts need to be removed in this context. The uninstallation of the software tools can partially be carried out by the involved service provider, so the uninstallation must be coordinated with them.",
+      "meta": {
+        "external_id": "RS098",
+        "kill_chain": [
+          "R3SPOND:Follow-up"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp015.html#uninstall-incident-tooling"
+        ],
+        "type": [
+          "technical",
+          "onetime"
+        ]
+      },
+      "uuid": "3164db28-630f-50a9-974a-063d9c149559",
+      "value": "Uninstall Incident-Tooling"
+    },
+    {
+      "description": "Some reporting obligations include not only the initial report of the incident upon its discovery but also a final report. Therefore, it must be checked whether such a report needs to be submitted to the relevant authorities. Additionally, reporting authorities may actively request further information about the incident.",
+      "meta": {
+        "external_id": "RS099",
+        "kill_chain": [
+          "R3SPOND:Incident Closure"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp014.html#final-report-to-authorities"
+        ],
+        "type": [
+          "organizational",
+          "onetime"
+        ]
+      },
+      "uuid": "714372dd-7f55-5f84-9c11-209e175eb083",
+      "value": "Final Report to Authorities"
+    },
+    {
+      "description": "Internal and external communication must be coordinated. This concerns both the communicated content and the timing. Seemingly secondary information for internal stakeholders can negatively impact employees' efforts to cooperate in incident response, so content communicated externally should generally be communicated internally at the same time or earlier.",
+      "meta": {
+        "external_id": "RS100",
+        "kill_chain": [
+          "R3SPOND:Internal Communication",
+          "R3SPOND:External Communication"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp009.html#coordinating-communication",
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp010.html#coordinating-communication"
+        ],
+        "type": [
+          "organizational",
+          "continuous"
+        ]
+      },
+      "uuid": "fc0133d7-eee3-59e5-9de1-456554b56c2a",
+      "value": "Coordinating Communication"
+    },
+    {
+      "description": "Communication basics such as the overall communication strategy and language rules for communication related to the incident were already defined in RS063. To ensure consistent communication both internally and externally, the established rules for external communication are adopted.",
+      "meta": {
+        "external_id": "RS101",
+        "kill_chain": [
+          "R3SPOND:External Communication"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp010.html#adoption-of-communication-basics"
+        ],
+        "type": [
+          "organizational"
+        ]
+      },
+      "uuid": "17e0df7f-ad39-5cf4-89ab-6721c5a56347",
+      "value": "Adoption of Communication Basics"
+    },
+    {
+      "description": "The temporary setup of various Incident Response network environments serves the isolation, recovery, and monitoring of IT systems after a security incident. It does not replace a complete network concept for infected environments or their secure reconstruction. To handle the affected systems securely, at least three network areas (red, yellow, and green) are required, each of which must be terminated by firewalls. Existing network hardware can be used to set up the environment. First, all log data and configurations from firewalls and network components are exported and externally saved, and then the network devices are reset to factory settings. After that, all usernames and passwords of the network devices must be changed before the saved configurations are installed and verified. Finally, the configuration of the networks mentioned below takes place.",
+      "meta": {
+        "external_id": "RS102",
+        "kill_chain": [
+          "R3SPOND:Analysis"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp002.html#setup-of-ir-network-environment"
+        ],
+        "type": [
+          "technical"
+        ]
+      },
+      "uuid": "26bf967e-e754-571e-9595-70fd6c3a5a3e",
+      "value": "Setup of IR Network Environment"
+    },
+    {
+      "description": "As with internal data exchange, the exchange of data with external service providers should be conducted through a central platform.",
+      "meta": {
+        "external_id": "RS103",
+        "kill_chain": [
+          "R3SPOND:Logistics"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp006.html#organizing-data-exchange-with-service-providers"
+        ],
+        "type": [
+          "organizational"
+        ]
+      },
+      "uuid": "7a1a2165-519c-50d6-8612-47f61dae3d13",
+      "value": "Organizing Data Exchange with Service Providers"
+    },
+    {
+      "description": "If an EDR (e.g., SentinelOne) was used during incident handling to monitor the environment and is intended to be used further, the systems are migrated from the instance used for incident handling to the instance for permanent use. If no further use of the EDR is planned, the EDR agents are uninstalled according to RS098.",
+      "meta": {
+        "external_id": "RS104",
+        "kill_chain": [
+          "R3SPOND:Follow-up"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp015.html#migration-of-edr-instance"
+        ],
+        "type": [
+          "onetime"
+        ]
+      },
+      "uuid": "fc36e3f5-2a9b-5222-9b7b-4429f5520f33",
+      "value": "Migration of EDR Instance"
+    },
+    {
+      "description": "After the reconstruction is completed, the temporary changes in the infrastructure can be reversed. This reversal is carried out step by step through the release of individual IT systems and applications. This includes lifting the isolation and dismantling the IR network environment. These steps are carried out in a controlled manner and in coordination with security approvals, as systems can only be reintegrated after full restoration and verification. The goal is to restore the regular infrastructure and communication paths without compromising the achieved security stability.",
+      "meta": {
+        "external_id": "RS105",
+        "kill_chain": [
+          "R3SPOND:Recovery"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp013.html#reversal-of-temporary-changes"
+        ],
+        "type": [
+          "technical",
+          "onetime"
+        ]
+      },
+      "uuid": "31209e26-86cf-50da-bf91-55fc2e69a73f",
+      "value": "Reversal of Temporary Changes"
+    },
+    {
+      "description": "The complete reinstallation without data transfer can take place in the green network. After the reinstallation is completed, an EDR agent (RS059) is installed to monitor the system. If systems are to be restored from a backup and/or data from the compromised environment is to be migrated, the procedure described in RS058 is followed.",
+      "meta": {
+        "external_id": "RS106",
+        "kill_chain": [
+          "R3SPOND:Recovery"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp013.html#reinstallation-of-server-systems"
+        ],
+        "type": [
+          "technical"
+        ]
+      },
+      "uuid": "d5a6871c-23a5-5062-9751-67a62e8c3845",
+      "value": "Reinstallation of Server Systems"
+    },
+    {
+      "description": "Potentially compromised clients should not be used further. Since a complete replacement of all required client systems is usually not feasible in practice due to financial or organizational reasons, the systems should be reinstalled from scratch. All new clients are equipped with an EDR agent (RS059) immediately after installation to ensure comprehensive monitoring and prevent re-compromise.",
+      "meta": {
+        "external_id": "RS107",
+        "kill_chain": [
+          "R3SPOND:Recovery"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp013.html#reinstallation-of-clients"
+        ],
+        "type": [
+          "technical"
+        ]
+      },
+      "uuid": "d94b991e-c25e-5cbb-bf5a-97ab96b064f5",
+      "value": "Reinstallation of Clients"
+    },
+    {
+      "description": "The crisis management leader declares the incident closed. Follow-up measures and parts of the reconstruction do not need to be completed at this time. The incident closure should be communicated to all employees and accompanied by a thank you for their active support in handling the incident.",
+      "meta": {
+        "external_id": "RS108",
+        "kill_chain": [
+          "R3SPOND:Incident Closure"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp014.html#incident-closure-declaration"
+        ],
+        "type": [
+          "organizational",
+          "onetime"
+        ]
+      },
+      "uuid": "517b73fd-7f9e-5ebf-b520-c4056e8639c5",
+      "value": "Incident Closure Declaration"
+    },
+    {
+      "description": "If a decryptor was purchased, it is applied and the data is decrypted in the isolated red network. No network communication to other environments is allowed. The decryptor should be thoroughly tested beforehand (RS073).",
+      "meta": {
+        "external_id": "RS109",
+        "kill_chain": [
+          "R3SPOND:Recovery"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp013.html#data-decryption-using-purchased-decryptor"
+        ],
+        "type": [
+          "ransomware",
+          "technical"
+        ]
+      },
+      "uuid": "17a8f6bf-3627-54b2-9175-a43dbd15c7c8",
+      "value": "Data Decryption Using Purchased Decryptor"
+    },
+    {
+      "description": "Due to the technical limitations arising from the incident and its containment, the operational capability of various areas may be significantly restricted. It is necessary to assess the existing limitations and the extent to which different areas are operational. Some employees may not be able to work due to these limitations. It may be useful to deploy individual suitable employees elsewhere in the course of incident management, but a decision must be made regarding the general handling of employees who cannot work while the limitations persist. If a works council or staff council exists, it should be involved in making a decision.",
+      "meta": {
+        "external_id": "RS110",
+        "kill_chain": [
+          "R3SPOND:Initial Crisis Meeting"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp005.html#handling-employees"
+        ],
+        "type": [
+          "organizational",
+          "cmt"
+        ]
+      },
+      "uuid": "d0dbd99e-c08a-5de0-b3b2-46e0b41add24",
+      "value": "Handling Employees"
+    },
+    {
+      "description": "Necessary adjustments in incident management, developed during the Lessons Learned Workshop (RS096), should be implemented as soon as possible to prepare for future security incidents and their management. This requires prioritizing and commissioning the necessary measures. Specific tasks, responsibilities, and timelines should be defined to monitor the implementation of the measures in the further course.",
+      "meta": {
+        "external_id": "RS111",
+        "kill_chain": [
+          "R3SPOND:Follow-up"
+        ],
+        "refs": [
+          "https://sva-cybersecurity.github.io/R3SPOND/pages/response_phases/rp015.html#initialing-follow-up-measures"
+        ],
+        "type": [
+          "organizational"
+        ]
+      },
+      "uuid": "f32c9e02-35ad-5933-8bac-9268d01b018e",
+      "value": "Initialing Follow-up Measures"
+    }
+  ],
+  "version": 1
+}

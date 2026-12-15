@@ -15,6 +15,8 @@ import re
 
 import yaml
 
+from validate_atlas_matrix import FILENAME, MATRIX, validate_matrix
+
 ATLAS_URL = 'https://atlas.mitre.org'
 
 # object-type -> (cluster file suffix, atlas.mitre.org route)
@@ -162,7 +164,7 @@ for section, object_type in (('techniques', 'technique'),
 
         if object_type == 'technique':
             meta['kill_chain'] = sorted(
-                'mitre-atlas:{}'.format(tactic_slug[rel['target']])
+                f"{MATRIX}:{tactic_slug[rel['target']]}"
                 for rel in relationships.get(atlas_id, {}).get('achieves', []))
             meta['mitre_platforms'] = obj['platforms']
             meta['maturity'] = obj['maturity']
@@ -212,6 +214,18 @@ for section, object_type in (('techniques', 'technique'),
 
         values_by_type[object_type].append(value)
 
+# Use ATLAS sequence positions for the columns and verify technique assignments
+# before writing any generated files.
+galaxy_file = os.path.join(misp_dir, 'galaxies', FILENAME)
+with open(galaxy_file) as f:
+    galaxy_data = json.load(f)
+sequences = sorted(relationships[atlas['matrix']['id']]['sequences'],
+                   key=lambda x: x['position'])
+galaxy_data['kill_chain_order'] = {
+    MATRIX: [tactic_slug[rel['target']] for rel in sequences]
+}
+validate_matrix(galaxy_data['kill_chain_order'], values_by_type['technique'])
+
 # ------------------------------------------------------------------ output ---
 for object_type, (suffix, _route) in OBJECT_TYPES.items():
     fname = cluster_path(suffix)
@@ -229,16 +243,6 @@ for object_type, (suffix, _route) in OBJECT_TYPES.items():
         f.write('\n')
     print('{}: {} values'.format(fname, len(file_data['values'])))
 
-# The kill chain order comes from the matrix itself rather than being kept by
-# hand, so a reordered or extended matrix follows automatically.
-galaxy_file = os.path.join(misp_dir, 'galaxies', 'mitre-atlas-attack-pattern.json')
-with open(galaxy_file) as f:
-    galaxy_data = json.load(f)
-sequences = sorted(relationships[atlas['matrix']['id']]['sequences'],
-                   key=lambda x: x['position'])
-galaxy_data['kill_chain_order'] = {
-    'mitre-atlas': [tactic_slug[rel['target']] for rel in sequences]
-}
 galaxy_data['version'] += 1
 with open(galaxy_file, 'w') as f:
     json.dump(galaxy_data, f, indent=2, sort_keys=True, ensure_ascii=False)

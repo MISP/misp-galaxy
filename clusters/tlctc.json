@@ -1,0 +1,4217 @@
+{
+  "authors": [
+    "Bernhard Kreinz",
+    "TLCTC Project"
+  ],
+  "category": "threat-cluster",
+  "description": "TLCTC (Top Level Cyber Threat Clusters) is a cause-oriented cyber threat framework: exactly ten non-overlapping clusters, each defined by the generic vulnerability an attacker exploits rather than by the outcome of the attack. Attach every cluster whose generic vulnerability was exploited at a successful step of the attack path. Attempted or blocked steps carry no cluster, nor do system failures, errors in use, or actions within rights an accountable grantor conferred (abuse of rights): those are operational risk. Clusters follow TLCTC v2.8. Each cluster is related to the MITRE ATT&CK Enterprise v20 techniques whose TLCTC mapping names it, as the sole classification, as one alternative, or as a step of a sequence. A link says the cluster appears in that mapping, not that every use of the technique exploits it: classify each step of the observed path (for example, acquiring a credential and using it are separate steps, and only the use is #4 Identity Theft). The full mapping with its rationale is at https://www.tlctc.net/tlctc-mitre-enterprise.html.",
+  "name": "TLCTC - Top Level Cyber Threat Clusters",
+  "source": "https://github.com/Barnes70/TLCTC",
+  "type": "tlctc",
+  "uuid": "feb77178-bfae-5c35-afea-eaa6ae174901",
+  "values": [
+    {
+      "description": "An attacker abuses the logic or scope of existing, legitimate software functions for malicious purposes without exploiting a code flaw.",
+      "meta": {
+        "attackers_view": "I abuse a functionality, not a coding issue.",
+        "external_id": "#1",
+        "generic_vulnerability": "The inherent trust, scope, and complexity designed into software functionality and configuration.",
+        "operational_root_id": "TLCTC-01.00",
+        "refs": [
+          "https://doi.org/10.5281/zenodo.20633176",
+          "https://www.tlctc.net/tlctc-10-definitions.html"
+        ],
+        "synonyms": [
+          "#1 Abuse of Functions",
+          "TLCTC #1",
+          "TLCTC-01.00"
+        ],
+        "topology": "internal"
+      },
+      "related": [
+        {
+          "dest-uuid": "0042a9f5-f053-4769-b3ef-9ad018dfa298",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "005a06c6-14bf-4118-afa0-ebcd8aebb0c9",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "005cc321-08ce-4d17-b1ea-cb5275926520",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "00f90846-cbd1-4fc5-9233-df5c2bf2a662",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "01327cde-66c4-4123-bf34-5f258d59457b",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "01a5a209-b94c-450b-b7f9-946497d91055",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "0259baeb-9f63-4c69-bf10-eb038c390688",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "02c5abff-30bf-4703-ab92-1f6072fae939",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "03259939-0b57-482f-8eb5-87c0e0d54334",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "03d7999c-1f4c-42cc-8373-e7690d318104",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "045d0922-2310-4e60-b5e4-3302302cb3c5",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "0470e792-32f8-46b0-a351-652bc35e9336",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "04fd5427-79c7-44ea-ae13-11b24778ff1c",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "06c00069-771a-4d57-8ef5-d3718c1a8771",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "0708ae90-d0eb-4938-9a76-d0fc94f6eec1",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "09a60ea3-a8d1-4ae5-976e-5783248b72a4",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "09b008a9-b4eb-462a-a751-a0eb58050cd9",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "09b130a2-a77e-4af0-a361-f46f9aad1345",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "09cd431f-eaf4-4d2a-acaf-2a7acfe7ed58",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "0a3ead4e-6d47-4ccb-854c-a6a4f9d96b22",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "0a5231ec-41af-4a35-83d0-6bdf11f28c65",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "0ad7bc5c-235a-4048-944b-3b286676cb74",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "0c2d00da-7742-49e7-9928-4514e5075d32",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "0c4b4fda-9062-47da-98b9-ceae2dcf052a",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "0c8ab3eb-df48-4b9c-ace7-beacaac81cc5",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "0ce73446-8722-4086-9d43-514f1d0f669e",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "0cf55441-b176-4332-89e7-2c4c7799d0ff",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "0d91b3c0-5e50-47c3-949a-2a796f04d144",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "0f2c410d-d740-4ed9-abb1-b8f4a7faf6c3",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "0f4a0c76-ab2d-4cb0-85d3-3f0efb8cba0d",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "0ff4bd68-aebb-4039-9e00-9f92c705edf4",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "1001e0d6-ee09-4dfc-aa90-e9320ffc8fe4",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "1035cdf2-3e5f-446f-a7a7-e8f6d7925967",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "106c0cf6-bf73-4601-9aa8-0945c2715ec5",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "10ff21b9-5a01-4268-a1b5-3b55015f1847",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "10ffac09-e42d-4f56-ab20-db94c67d76ff",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "1126cab1-c700-412f-a510-61f4937bb096",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "120d5519-3098-4e1c-9191-2aa61232f073",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "130d4494-b2d6-4040-bcea-6e59f05222fe",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "132d5b37-aac5-4378-a8dc-3127b18a73dc",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "1365fe3b-0f50-455d-b4da-266ce31c23b0",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "1411e6b8-80a6-4465-9909-54eaa9c67ce0",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "143c0cbb-a297-4142-9624-87ffc778980b",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "144e007b-e638-431d-a894-45d90c54ab90",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "15dbf668-795c-41e6-8219-f0447c0e64ce",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "1608f3e1-598a-42f4-a01a-2e252e81728f",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "1644e709-12d2-41e5-a60f-3470991f5011",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "16ab6452-c3c1-497c-a47d-206018ca1ada",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "16e94db9-b5b1-4cd0-b851-f38fbd0a70f2",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "17cc750b-e95b-4d7d-9dde-49e0de24148c",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "19bf235b-8620-4997-b5b4-94e0659ed7c3",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "1a80d097-54df-41d8-9d33-34e755ec5e72",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "1b20efbf-8063-4fc3-a07d-b575318a301b",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "1b7b1806-7746-41a1-a35d-e48dae25ddba",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "1b7ba276-eedc-4951-a762-0ceea2c030ec",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "1bae753e-8e52-4055-a66d-2ead90303ca9",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "1c34f7aa-9341-4a48-bfab-af22e51aca6c",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "1cfcb312-b8d7-47a4-b560-4b16cc677292",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "1e9eb839-294b-48cc-b0d3-c45555a2a004",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "1eaebf46-e361-4437-bc23-d5d65a3b92e3",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "1ecb2399-e8ba-4f6b-8ba7-5c27d49405cf",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "1ecfdab8-7d59-4c98-95d4-dc41970f57fc",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "1f9012ef-1e10-4e48-915e-e03563435fe8",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "208884f1-7b83-4473-ac22-4e1cf6c41471",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "20fb2507-d71c-455d-9b6d-6104461cf26b",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "215d9700-5881-48b8-8265-6449dbb7195d",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "21875073-b0ee-49e3-9077-1e2a885359af",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "22522668-ddf6-470b-a027-9d6866679f67",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "22905430-4901-4c2a-84f6-98243cb173f8",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "232a7e42-cd6e-4902-8fe9-2960f529dd4d",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "23d69d00-80c4-42ff-9dac-dbd0459dad75",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "246fd3c7-f5e3-466d-8787-4c13d9e3b61c",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "24769ab5-14bd-4f4e-a752-cfb185da53ee",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "248d3fe1-7fe1-4d71-91c7-8bb7ef35cad3",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "24bfaeba-cb0d-4525-b3dc-507c77ecec41",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "25659dd6-ea12-45c4-97e6-381e3e4b593e",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "278716b1-61ce-4a74-8d17-891d0c494101",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "28abec6c-4443-4b03-8206-07f2e264a6b4",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "291ede6c-1473-454c-b614-5ac5ea63c987",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "2959d63f-73fd-46a1-abd2-109d7dcede32",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "2acf44aa-542f-4366-b4eb-55ef5747759c",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "2aed01ad-3df3-4410-a8cb-11ea4ded587c",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "2c4d4e92-0ccf-4a97-b54c-86d662988a53",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "2cd950a6-16c4-404a-aa01-044322395107",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "2db31dcd-54da-405d-acef-b9129b816ed6",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "2dbbdcd5-92cf-44c0-aea2-fe24783a6bc3",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "2de47683-f398-448f-b947-9abcc3e32fad",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "2e45d340-f00b-4bd6-b5c9-c2ef54b8894c",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "2f6b4ed7-fef1-44ba-bcb8-1b4beb610b64",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "2fee9321-3e71-4cf4-af24-d4d40d355b34",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "30208d3e-0d6b-43c8-883e-44462a514619",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "30904c16-39f9-41c6-b01a-500eb8878442",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "30973a08-aed9-4edf-8604-9084ce1b5c4f",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "3120b9fa-23b8-4500-ae73-09494f607b7d",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "315f51f0-6b03-4c1e-bfb2-84740afb8e21",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "31a0a2ac-c67c-4a7e-b9ed-6a96477d4e8e",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "31e5011f-090e-45be-9bb6-17a1c5e8219b",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "322bad5a-1c49-4d23-ab79-76d641794afa",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "3257eb21-f9a7-4430-8de1-d8b6e288f529",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "32901740-b42c-4fdd-bc02-345b5dc57082",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "3298ce88-1628-43b1-87d9-0b5336b193d7",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "32ad5c86-2bcf-47d8-8fdc-d7f3d79a7490",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "341e222a-a6e3-4f6f-b69c-831d792b1580",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "3489cfc5-640f-4bb3-a103-9137b97de79f",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "348f1eef-964b-4eb6-bb53-69b3dcb0c643",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "34a80bc4-80f2-46e6-94ff-f3265a4b657c",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "34e793de-0274-4982-9c1a-246ed1c19dee",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "34f1d81d-fe88-4f97-bd3b-a3164536255d",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "34ff60a3-a3f8-42e4-bed0-af9a2cb563d7",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "35187df2-31ed-43b6-a1f5-2f1d3d58d3f1",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "354a7f88-63fb-41b5-a801-ce3b377b36f1",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "356662f7-e315-4759-86c9-6214e2a50ff8",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "359b00ad-9425-420b-bba5-6de8d600cbc0",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "35d30338-5bfa-41b0-a170-ec06dfd75f64",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "35dd844a-b219-4e2b-a6bb-efa9a75995a9",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "365be77f-fc0e-42ee-bac8-4faf806d9336",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "3731fbcd-0e43-47ae-ae6c-d15e510f0d42",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "379809f6-2fac-42c1-bd2e-e9dee70b27f8",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "37b11151-1776-4f8f-b328-30939fbf2ceb",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "389735f1-f21c-4208-b8f0-f8031e7169b8",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "391d824f-0ef1-47a0-b0ee-c59a75e27670",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "394220d9-8efc-4252-9040-664f7b115be6",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "3975dbb5-0e1e-4f5b-bae1-cf2ab84b46dc",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "3986e7fd-a8e9-4ecb-bfc6-55920855912b",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "3a32740a-11b0-4bcf-b0a9-3abd0f6d3cd5",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "3a40f208-a9c1-4efa-a598-4003c3681fb8",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "3aef9463-9a7a-43ba-8957-a867e07c1e6a",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "3b0e52ce-517a-4614-a523-1bd5deef6c5e",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "3c4a2599-71ee-4405-ba1e-0e28414b4bc5",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "3d1b9d7e-3921-4d25-845a-7d9f15c0da44",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "3e6831b2-bf4c-4ae6-b328-2e7c6633b291",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "3fc01293-ef5e-41c6-86ce-61f10706b64a",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "3fc9b85a-2862-4363-a64d-d692e3ffbee0",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "40597f16-0963-4249-bf4c-ac93b7fb9807",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "4061e78c-1284-44b4-9116-73e4ac3912f7",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "41868330-6ee2-4d0f-b743-9f2294c3c9b6",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "41d9846c-f6af-4302-a654-24bba2729bc6",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "42e8de7b-37b2-4258-905a-6897815e58e0",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "42fe883a-21ea-4cfb-b94a-78b6476dcc83",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "435dfb86-2697-4867-85b5-2fef496c0517",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "43881e51-ac74-445b-b4c6-f9f9e9bf23fe",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "438c967d-3996-4870-bfc2-3954752a1927",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "43ba2b05-cf72-4b6c-8243-03a4aba41ee0",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "43e7dc91-05b2-474c-b9ac-2ed4fe101f4d",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "43f2776f-b4bd-4118-94b8-fee47e69676d",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "451a9977-d255-43c9-b431-66de80130c8c",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "45241b9e-9bbc-4826-a2cc-78855e51ca09",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "457c7820-d331-465a-915e-42f85500ccc4",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "47f2d673-ca62-47e9-929b-1b0be9657611",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "4933e63b-9b77-476e-ab29-761bc5b7d15a",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "494ab9f0-36e0-4b06-b10d-57285b040a06",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "4a2975db-414e-4c0c-bd92-775987514b4b",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "4a5b7ade-8bb5-4853-84ed-23f262002665",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "4a6cfdae-1417-40c7-a84e-f59d21c58266",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "4ab929c6-ee2d-4fb5-aab4-b14be2ed7179",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "4ae4f953-fe58-4cc8-a327-33257e30a830",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "4b46767d-4a61-4f30-995e-c19a75c2e536",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "4bc31b94-045b-4752-8920-aebaebdb6470",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "4cbc6a62-9e34-4f94-8a19-5c1a11392a49",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "4d2a5b3e-340d-4600-9123-309dd63c9bf8",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "4eeaf8a9-c86b-4954-a663-9555fb406466",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "4f9ca633-15c5-463c-9724-bdcd54fde541",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "4fd8a28b-4b3a-4cd6-a8cf-85ba5f824a7f",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "4fe28b27-b13c-453e-a386-c2ef362a573b",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "4ff5d6a8-c062-4c68-a778-36fc5edd564f",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "4ffc1794-ec3b-45be-9e52-42dbcb2af2de",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "5095a853-299c-4876-abd7-ac0050fb5462",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "514dc7b3-0b80-4382-80a9-2e2d294f5019",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "51ea26b1-ff1e-4faa-b1a0-1114cd298c87",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "52759bf1-fe12-4052-ace6-c5b0cf7dd7fd",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "53ac20cd-aca3-406e-9aa0-9fc7fdc60a5a",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "543fceb5-cb92-40cb-aacf-6913d4db58bc",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "544b0346-29ad-41e1-a808-501bb4193f47",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "54a649ff-439a-41a4-9856-8d144a2551ba",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "54ca26f3-c172-4231-93e5-ccebcac2161f",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "5502c4e9-24ef-4d5f-8ee9-9e906c2f82c4",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "55bb4471-ff1f-43b4-88c1-c9384ec47abf",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "561ae9aa-c28a-4144-9eec-e7027a14c8c3",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "564998d8-ab3e-4123-93fb-eccaa6b9714a",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "565275d5-fcc3-4b66-b4e7-928e4cac6b8c",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "56e0d8b8-3e25-49dd-9050-3aa252f5aa92",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "57340c81-c025-4189-8fa0-fc7ede51bae4",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "573ad264-1371-4ae0-8482-d2673b719dba",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "57a3d31a-d04f-4663-b2da-7df8ec3f8c9d",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "58a3e6aa-4453-4cc8-a51f-4befe80b31a8",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "58af3705-8740-4c68-9329-ec015a7013c2",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "59bd0dec-f8b2-4b9a-9141-37a1e6899761",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "59ff91cd-1430-4075-8563-e6f15f4f9ff5",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "5b0ad6f8-6a16-4966-a4ef-d09ea6e2a9f5",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "5bd41255-a224-4425-a2e2-e9d293eafe1c",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "5d0d3609-d06d-49e1-b9c9-b544e0c618cb",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "5d2be8b9-d24c-4e98-83bf-2f5f79477163",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "5e29d64d-2b14-4f92-875e-4c9c498e213c",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "5e4a2073-9643-44cb-a0b5-e7f4048446c7",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "60b508a1-6a5e-46b1-821a-9f7b78752abf",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "60d0c01d-e2bf-49dd-a453-f8a9c9fa6f65",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "613d08bc-e8f4-4791-80b0-c8b974340dfd",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "61afc315-860c-4364-825d-0d62b2e91edc",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "63220765-d418-44de-8fae-694b3912317d",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "633a100c-b2c9-41bf-9be5-905c1b16c825",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "635cbe30-392d-4e27-978e-66774357c762",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "63e3d25c-d57d-407d-8e6a-2cecd71f90be",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "650c784b-7504-4df7-ab2c-4ea882384d1e",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "65917ae0-b854-4139-83fe-bf2441cf0196",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "65f2d882-3f41-4d48-8a06-29af77ec9f90",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "66b34be7-6915-4b83-8d5a-b0f0592b5e41",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "67073dde-d720-45ae-83da-b12d5e73ca3b",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "67720091-eee3-4d2d-ae16-8264567f6f5b",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "677569f9-a8b0-459e-ab24-7f18091fa7bf",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "6831414d-bb70-42b7-8030-d4e06b2660c9",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "6836813e-8ec8-4375-b459-abb388cb1a35",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "68a0c5ed-bee2-4513-830d-5b0d650139bd",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "69b8fd78-40e8-4600-ae4d-662c9d7afdb3",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "69e5226d-05dc-4f15-95d7-44f5ed78d06e",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "6aa4bc38-0713-4d40-ad0b-949d912da852",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "6add2ab5-2711-4e9d-87c8-7a0be8531530",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "6b57dc31-b814-4a03-8706-28bc20d739c4",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "6bc7f9aa-b91f-4b23-84b8-5e756eba68eb",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "6c427a0d-e0df-41f8-b522-e59eaab44c47",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "6d4a7fb3-5a24-42be-ae61-6728a2b581f6",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "6e3bd510-6b33-41a4-af80-2d80f3ee0071",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "6fa224c7-5091-4595-bf15-3fc9fe2f2c7c",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "6faf650d-bf31-4eb4-802d-1000cf38efaf",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "7007935a-a8a7-4c0b-bd98-4e85be8ed197",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "707399d6-ab3e-4963-9315-d9d3818cd6a0",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "70857657-bd0b-4695-ad3e-b13f92cac1b4",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "70d81154-b187-45f9-8ec5-295d01255979",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "70e52b04-2a0c-4cea-9d18-7149f1df9dc5",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "72b74d71-8169-42aa-92e0-e7b04b9f5a08",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "731f4f55-b6d0-41d1-a7a9-072a66389aea",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "7385dfaf-6886-4229-9ecd-6fd678040830",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "75b9a4d2-d4e2-4ca1-9aab-1badd9e05fd0",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "7610cada-1499-41a4-b3dd-46467b68d177",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "762e6f29-a62f-4d96-91ed-d0073181431f",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "7655ac3b-dfde-49c5-a967-242856174434",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "767dbf9e-df3f-45cb-8998-4903ab5f80c0",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "768dce68-8d0d-477a-b01d-0eea98b963a1",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "774a3188-6ba9-4dc4-879d-d54ee48a5ce9",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "77e29a47-e263-4f11-8692-e5012f44dbac",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "77eae145-55db-4519-8ae5-77b0c7215d69",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "78b9e70d-1605-459c-b23d-e3a25036968c",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "791481f8-e96a-41be-b089-a088763083d4",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "799ace7f-e227-4411-baa0-8868704f2a69",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "79a4052e-1a89-4b09-aea6-51f1d11fe19c",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "79a47ad0-fc3b-4821-9f01-a026b1ddba21",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "7ad38ef1-381a-406d-872a-38b136eb5ecc",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "7b50a1d3-4ca7-45d1-989d-a6503f04bfe1",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "7bc57495-ea59-4380-be31-a64af124ef18",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "7bdca9d5-d500-4d7d-8c52-5fd47baf4c0c",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "7c0f17c9-1af6-4628-9cbd-9e45482dd605",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "7c46b364-8496-4234-8a56-f7e6727e21e1",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "7d20fff9-8751-404e-badd-ccd71bda0236",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "7d356151-a69d-404e-896b-71618952702a",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "7d57b371-10c2-45e5-b3cc-83a8fb380e4c",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "7d77a07d-02fe-4e88-8bd9-e9c008c01bf0",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "7dd95ff6-712e-4056-9626-312ea4ab4c5e",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "7de1f7ac-5d0c-4c9c-8873-627202205331",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "7decb26c-715c-40cf-b7e0-026f7d7cc215",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "7e150503-88e7-4861-866b-ff1ac82c4475",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "7e7c2fba-7cca-486c-9582-4c1bb2851961",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "7efba77e-3bc4-4ca5-8292-d8201dcd64b5",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "7f0ca133-88c4-40c6-a62f-b3083a7fbc2e",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "800f9819-7007-4540-a520-40e655876800",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "806a49c4-970d-43f9-9acc-ac0ee11e6662",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "808e6329-ca91-4b87-ac2d-8eadc5f8f327",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "810aa4ad-61c9-49cb-993f-daa06199421d",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "818302b2-d640-477b-bf88-873120ce85c4",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "8187bd2a-866f-4457-9009-86b0ddedffa3",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "8252f135-ed26-4ce1-ae61-f26e94429a19",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "830c9528-df21-472c-8c14-a036bf17d665",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "837f9164-50af-4ac0-8219-379d8a74cefc",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "840a987a-99bd-4a80-a5c9-0cb2baa6cade",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "84601337-6a55-4ad7-9c35-79e0d1ea2ab3",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "84e02621-8fdf-470f-bd58-993bb6a89d91",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "851e071f-208d-4c79-adc6-5974c85c78f3",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "8565825b-21c8-4518-b75e-cbc4c717a156",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "861b8fd2-57f3-4ee1-ab5d-c19c3b8c7a4a",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "866d0d6d-02c6-42bd-aa2f-02907fdc0969",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "86850eff-2729-40c3-b85e-c4af26da4a2d",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "86a96bf6-cf8b-411c-aaeb-8959944d64f7",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "8861073d-d1b8-4941-82ce-dce621d398f0",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "8868cb5b-d575-4a60-acb2-07d37389a2fd",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "887274fc-2d63-4bdc-82f3-fae56d1d5fdc",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "890c9858-598c-401d-a4d5-c67ebcdd703a",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "8a2f40cf-8325-47f9-96e4-b1ca4c7389bd",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "8c4aef43-48d5-49aa-b2af-c0cd58d30c3d",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "8cdeb020-e31e-4f88-a582-f53dcfbda819",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "8d7bd4f5-3a89-4453-9c82-2c8894d5655e",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "8e350c1d-ac79-4b5c-bd4e-7476d7e84ec5",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "8f104855-e5b7-4077-b1f5-bc3103b41abe",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "8f4a33ec-8b1f-4b80-a2f6-642b2e479580",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "90c4a591-d02d-490b-92aa-619d9701ac04",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "910906dd-8c0a-475a-9cc1-5e029e2fad58",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "924d273c-be0d-4d8d-af58-2dddb15ef1e2",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "92a78814-b191-47ca-909c-1ccfe3777414",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "92d7da27-2d91-488e-a00c-059dc162766d",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "93591901-3172-4e94-abf8-6034ab26f44a",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "94cb00a4-b295-4d06-aa2b-5653b9c1be9c",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "954a1639-f2d6-407d-aef3-4917622ca493",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "960c3c86-1480-4d72-b4e0-8c242e84a5c5",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "9664ad0e-789e-40ac-82e2-d7b17fbe8fb3",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "970a3432-3237-47ad-bcca-7d8cbb217736",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "98034fef-d9fb-4667-8dc4-2eab6231724c",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "98be40f2-c86b-4ade-b6fc-4964932040e5",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "9c45eaa3-8604-4780-8988-b5074dbb9ecd",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "9c99724c-a483-4d60-ad9d-7f004e42e8e8",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "9e8b28c9-35fe-48ac-a14d-e6cc032dcbcd",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "9efb1ea7-c37b-4595-9640-b7680cd84279",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "a009cb25-4801-4116-9105-80a91cf15c1b",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "a01bf75f-00b2-4568-a58f-565ff9bf202b",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "a10641f4-87b4-45a3-a906-92a149cb2c27",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "a19e86f8-1c0a-4fea-8407-23b73d615776",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "a1b52199-c8c5-438a-9ded-656f1d0888c6",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "a2029942-0a85-4947-b23c-ca434698171d",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "a29aa77c-a88d-4f19-bab9-7751941b2e2d",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "a3e1e6c5-9c74-4fc0-a16c-a9d228c17829",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "a4657bc9-d22f-47d2-a7b7-dd6ec33f3dde",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "a542bac9-7bc1-4da7-9a09-96f69e23cc21",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "a6557c75-798f-42e4-be70-ab4502e0a3bc",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "a6937325-9321-4e2e-bb2b-3ed2d40b2a9d",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "a750a9f6-0bde-4bb3-9aae-1e2786e9780c",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "a782ebe2-daba-42c7-bc82-e8e9d923162d",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "a9d4b653-6915-42af-98b2-5758c4ceee56",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "a9e2cea0-c805-4bf8-9e31-f5f0513a3634",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "a9fb6b3f-4a3c-4703-a4f1-f55f83d1e017",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "ac9e6b22-11bf-45d7-9181-c1cb08360931",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "acd0ba37-7ba9-4cc5-ac61-796586cd856d",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "ad255bfe-a9e6-4b52-a258-8d3462abe842",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "ae676644-d2d2-41b7-af7e-9bed1b55898c",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "ae7f3575-0a5e-427e-991b-fe03ad44c754",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "aedfca76-3b30-4866-b2aa-0f1d7fd1e4b6",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "afac5dbc-4383-4fb6-9ba6-45b25d49e530",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "afddee82-3385-4682-ad90-eeced33f2d07",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "b0e54bf7-835e-4f44-bd8e-62f431b9b76a",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "b18eae87-b469-4e14-b454-b171b416bc18",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "b200542e-e877-4395-875b-cf1a44537ca4",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "b22e5153-ac28-4cc6-865c-2054e36285cb",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "b24e2a20-3b3d-4bf0-823b-1ed765398fb0",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "b3d682b6-98f2-4fb0-aa3b-b4df007ca70a",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "b4409cd8-0da9-46e1-a401-a241afd4d1cc",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "b4694861-542c-48ea-9eb1-10d356e7140a",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "b46a801b-fd98-491c-a25a-bca25d6e3001",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "b5327dd1-6bf9-4785-a199-25bcbd1f4a9d",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "b6075259-dba3-44e9-87c7-e954f37ec0d5",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "b6301b64-ef57-4cce-bb0b-77026f14a8db",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "b63a34e8-0a61-4c97-a23b-bf8a2ed812e2",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "b77cf5f3-6060-475d-bd60-40ccbf28fdc2",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "b7dc639b-24cd-482d-a7f1-8897eda21023",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "b8017880-4b1e-42de-ad10-ae7ac6705166",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "b831f51c-d22f-4724-bbab-60d056bd1150",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "b83e166d-13d7-4b52-8677-dff90c548fd7",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "b84903f0-c7d5-435d-a69e-de47cc3578c0",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "b8902400-e6c5-4ba2-95aa-2d35b442b118",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "b8cfed42-6a8a-4989-ad72-541af74475ec",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "b97f1d35-4249-4486-a6b5-ee60ccf24fab",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "ba04e672-da86-4e69-aa15-0eca5db25f43",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "bb5a00de-e086-4859-a231-fa793f6797e2",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "bb5e59c4-abe7-40c7-8196-e373cb1e5974",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "bbde9781-60aa-4b8a-a911-895b0c1b3872",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "bbfbb096-6561-4d7d-aa2c-a5ee8e44c696",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "bc0f5e80-91c0-4e04-9fbb-e4e332c85dae",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "bd5b58a4-a52d-4a29-bc0d-3f1d3968eb6b",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "be055942-6e63-49d7-9fa1-9cb7d8a8f3f4",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "bed04f7d-e48a-4e76-bd0f-4c57fe31fc46",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "bf147104-abf9-4221-95d1-e81585859441",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "bf176076-b789-408e-8cba-7275e81c0ada",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "bf1b6176-597c-4600-bfcd-ac989670f96b",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "bf90d72c-c00b-45e3-b3aa-68560560d4c5",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "bf96a5a3-3bce-43b7-8597-88545984c07b",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "c0a6e9ec-9ef1-46b6-8a71-cc73863e8985",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "c0dfe7b0-b873-4618-9ff8-53e31f70907f",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "c1b68a96-3c48-49ea-a6c0-9b27359f9c19",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "c21d5a77-d422-4a69-acd7-2c53c1faa34b",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "c283d88f-8c23-4318-9da5-3d50cecad756",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "c2e147a9-d1a8-4074-811a-d8789202d916",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "c31aebd6-c9b5-420f-ba2a-5853bbf897fa",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "c32f7008-9fea-41f7-8366-5eb9b74bd896",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "c3888c54-775d-4b2f-b759-75a2ececcbfd",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "c48a67ee-b657-45c1-91bf-6cdbe27205f8",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "c5087385-9b7c-4488-9923-d9e370bf08df",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "c5e8ef5d-e9b4-46b2-9dd8-afbb1c42090f",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "c615231b-f253-4f58-9d47-d5b4cbdb6839",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "c63a348e-ffc2-486a-b9d9-d7f11ec54d99",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "c726e0a2-a57a-4b7b-a973-d0f013246617",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "c7660f19-f8c5-4ae3-a5e5-24381c270376",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "c877e33f-1df6-40d6-b1e7-ce70f16f4979",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "c898c4b5-bf36-4e6e-a4ad-5b8c4c13e35b",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "c8e87b83-edbb-48d4-9295-4974897525b7",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "c92e3d68-2349-49e4-a341-7edca2deff96",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "ca00366b-83a1-4c7b-a0ce-8ff950a7c87f",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "ca9d3402-ada3-484d-876a-d717bd6e05f2",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "cabe189c-a0e3-4965-a473-dcff00f17213",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "cba37adb-d6fb-4610-b069-dd04c0643384",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "cbb66055-0325-4111-aca0-40547b6ad5b0",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "cc279e50-df85-4c8e-be80-6dc2eda8849c",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "cc3502b5-30cc-4473-ad48-42d51a6ef6d1",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "cc36eeae-2209-4e63-89d3-c97e19edf280",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "cc7b8c4e-9be0-47ca-b0bb-83915ec3ee2f",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "cc89ecbd-3d33-4a41-bcca-001e702d18fd",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "cd25c1b4-935c-4f0e-ba8d-552f28bc4783",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "ce4b7013-640e-48a9-b501-d0025a95f4bf",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "ceaeb6d8-95ee-4da2-9d42-dc6aa6ca43ae",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "cf1c2504-433f-4c4e-a1f8-91de45a0318c",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "cfb525cc-5494-401d-a82b-2539ca46a561",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "cff94884-3b1c-4987-a70b-6d5643c621c3",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "d0613359-5781-4fd2-b5be-c269270be1f6",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "d0b4fcdb-d67d-4ed2-99ce-788b12f8c0f4",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "d10cbd34-42e3-45c0-84d2-535a09849584",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "d157f9d2-d09a-4efa-bb2a-64963f94e253",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "d1fcf083-a721-4223-aedf-bf8960798d62",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "d201d4cc-214d-4a74-a1ba-b3fa09fd4591",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "d245808a-7086-4310-984a-a84aaaa43f8f",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "d28ef391-8ed4-45dc-bc4a-2f43abf54416",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "d2c4e5ea-dbdf-4113-805a-b1e2a337fb33",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "d2d642da-61ff-4211-b4df-7923c9ca220c",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "d336b553-5da9-46ca-98a8-0b23f49fb447",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "d349c66e-18e1-4d8b-a2d7-65af7cbd2ba0",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "d35b46b5-9be7-4a74-810b-2eabdd167fea",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "d4287702-e2f7-4946-bdfa-2c7f5aaa5032",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "d456de47-a16f-4e46-8980-e67478a12dcb",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "d4b96d2c-1032-4b22-9235-2b5b649d0605",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "d4bdbdea-eaec-4071-b4f9-5105e12ea4b6",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "d4dc46e3-5ba5-45b9-8204-010867cacfcb",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "d50955c2-272d-4ac8-95da-10c29dda1c48",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "d511a6f6-4a33-41d5-bc95-c343875d1377",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "d52e7766-3e2e-4500-8730-0bd1bb8f7eaf",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "d63a3fb8-9452-4e9d-a60a-54be68d5998c",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "d7e9cba9-3b43-4208-8e90-fdb18bff4a6a",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "d94b3ae9-8059-4989-8e9f-ea0f601f80a7",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "da051493-ae9c-4b1b-9760-c009c46c9b56",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "db8f5003-3b20-48f0-9b76-123e44208120",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "dc31fe1e-d722-49da-8f5f-92c7b5aff534",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "dca670cf-eeec-438f-8185-fd959d9ef211",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "dcaa092b-7de9-4a21-977f-7fcb77e89c48",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "dd43c543-bb85-4a6f-aa6e-160d90d06a49",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "deb98323-e13f-4b0c-8d94-175379069062",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "dfd7cc1d-e1d8-4394-a198-97c4cab8aa67",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "dfebc3b7-d19d-450b-81c7-6dafe4184c04",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "dfefe2ed-4389-4318-8762-f0272b350a1b",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "dff263cc-328e-42b4-afbc-1fee8b6a8913",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "e0033c16-a07e-48aa-8204-7c3ca669998c",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "e01be9c5-e763-4caf-aeb7-000b416aef67",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "e0232cb0-ded5-4c2e-9dc7-2893142a5c11",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "e24fcba8-2557-4442-a139-1ee2f2e784db",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "e261a979-f354-41a8-963e-6cadac27c4bf",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "e358d692-23c0-4a31-9eb6-ecc13a8d7735",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "e3a12395-188d-4051-9a16-ea8e14d07b88",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "e3b6daca-e963-4a69-aee6-ed4fd653ad58",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "e49920b0-6c54-40c1-9571-73723653205f",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "e49ee9d2-0d98-44ef-85e5-5d3100065744",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "e51137a5-1cdc-499e-911a-abaedaa5ac86",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "e5cc9e7a-e61a-46a1-b869-55fb6eab058e",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "e6415f09-df0e-48de-9aba-928c902b7549",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "e6919abc-99f9-4c6c-95a5-14761e7b2add",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "e6f19759-dde3-47fc-99cc-d9f5fa4ade60",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "e74de37c-a829-446c-937d-56a44f0e9306",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "e848506b-8484-4410-8017-3d235a52f5b3",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "e8a0a025-3601-4755-abfb-8d08283329fb",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "e9b75bb0-b5ec-42c8-b728-f4f424d9c39e",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "ea016b56-ae0e-47fe-967a-cc0ad51af67f",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "ea071aa0-8f17-416f-ab0d-2bab7e79003d",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "eb062747-2193-45de-8fa2-e62549c37ddf",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "eb125d40-0b2d-41ac-a71a-3229241c2cd3",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "eb2cb5cb-ae87-4de0-8c35-da2a17aafb99",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "ebb42bbe-62d7-47d7-a55f-3b08b61d792d",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "ebbe170d-aa74-4946-8511-9921243415a3",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "ec8fc7e2-b356-455c-8db5-2e37be158e7d",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "ed2e45f9-d338-4eb2-8ce5-3a2e03323bc1",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "ed7efd4d-ce28-4a19-a8e6-c58011eb2c7a",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "edf91964-b26e-4b4a-9600-ccacd7d7df24",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "ee474564-64be-4b83-a958-53f238f49b01",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "ee7ff928-801c-4f34-8a99-3df965e581a5",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "eec096b8-c207-43df-b6c1-11523861e452",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "eec23884-3fa1-4d8a-ac50-6f104d51e235",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "f0589bc3-a6ae-425a-a3d5-5659bfee07f4",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "f1951e8a-500e-4a26-8803-76d95c4554b4",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "f2514ae4-4e9b-4f26-a5ba-c4ae85fe93c3",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "f2857333-11d4-45bf-b064-2c28d8525be5",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "f2877f7f-9a4c-4251-879f-1224e3006bee",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "f303a39a-6255-4b89-aecc-18c4d8ca7163",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "f3c544dc-673c-4ef3-accb-53229f1ae077",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "f3d95a1f-bba2-44ce-9af7-37866cd63fd0",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "f4599aa0-4f85-4a32-80ea-fc39dc965945",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "f4c1826f-a322-41cd-9557-562100848c84",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "f4c3f644-ab33-433d-8648-75cc03a95792",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "f5946b5e-9408-485f-a7f7-b5efc88909b6",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "f5bb433e-bdf6-4781-84bc-35e97e43be89",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "f5d8eed6-48a9-4cdf-a3d7-d1ffa99c3d2a",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "f63fe421-b1d1-45c0-b8a7-02cd16ff2bed",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "f6dacc85-b37d-458e-b58d-74fc4bbf5755",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "f6fe9070-7a65-49ea-ae72-76292f42cebe",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "f7827069-0bf2-4764-af4f-23fae0d181b7",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "f7c0689c-4dbd-489b-81be-7cb7c7079ade",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "f8ba7d61-11c5-4130-bafd-7c3ff5fbf4b5",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "f8ef3a62-3f44-40a4-abca-761ab235c436",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "f9e9365a-9ca2-4d9c-8e7c-050d73d1101a",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "fa44a152-ac48-441e-a524-dd7b04b8adcd",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "fb75213f-cfb0-40bf-a02f-3bad93d6601e",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "fb8d023d-45be-47e9-bc51-f56bcae6435b",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "fbd91bfc-75c2-4f0c-8116-3b4e722906b3",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "fc742192-19e3-466c-9eb5-964a97b29490",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "fcf5bccf-be7a-48ff-b7a7-8d6019279301",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "ff25900d-76d5-449b-a351-8824e62fc81b",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "ff73aa03-0090-4464-83ac-f89e233c02bc",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "ffbcfdb0-de22-4106-9ed3-fc23c8a01407",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "ffe59ad3-ad9b-4b9f-b74f-5beb3c309dc1",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "ffeb0780-356e-4261-b036-cfb6bd234335",
+          "type": "related-to"
+        }
+      ],
+      "uuid": "d6083968-0ffc-59ec-8bdf-569aa2941652",
+      "value": "Abuse of Functions - #1"
+    },
+    {
+      "description": "An attacker targets implementation flaws within a component acting in a server role.",
+      "meta": {
+        "attackers_view": "I abuse an implementation flaw in a component acting in a server role.",
+        "external_id": "#2",
+        "generic_vulnerability": "Server-side implementation flaws enable unintended behavior.",
+        "operational_root_id": "TLCTC-02.00",
+        "refs": [
+          "https://doi.org/10.5281/zenodo.20633176",
+          "https://www.tlctc.net/tlctc-10-definitions.html"
+        ],
+        "synonyms": [
+          "#2 Exploiting Server",
+          "TLCTC #2",
+          "TLCTC-02.00"
+        ],
+        "topology": "internal"
+      },
+      "related": [
+        {
+          "dest-uuid": "01c9b54f-c04e-41ba-b0c3-cfe784b3a463",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "2bee5ffb-7a7a-4119-b1f2-158151b19ac0",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "3a40f208-a9c1-4efa-a598-4003c3681fb8",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "3f886f2a-874f-4333-b794-aa6075009b1c",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "4a5b7ade-8bb5-4853-84ed-23f262002665",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "9c306d8d-cde7-4b4c-b6e8-d0bb16caca36",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "9db0cf3a-a3c9-4012-8268-123b9db6fd82",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "b21c3b2d-02e6-45b1-980b-e69051040839",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "b8017880-4b1e-42de-ad10-ae7ac6705166",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "fde016f6-211a-41c8-a4ab-301f1e419c62",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "fe926152-f431-4baf-956c-4ad3cb0bf23b",
+          "type": "related-to"
+        }
+      ],
+      "uuid": "bd3896ef-be67-5a0d-b871-df42466ad9b6",
+      "value": "Exploiting Server - #2"
+    },
+    {
+      "description": "An attacker targets implementation flaws within any component acting in a client role.",
+      "meta": {
+        "attackers_view": "I abuse an implementation flaw in a component acting in a client role.",
+        "external_id": "#3",
+        "generic_vulnerability": "Client-side implementation flaws enable unintended behavior.",
+        "operational_root_id": "TLCTC-03.00",
+        "refs": [
+          "https://doi.org/10.5281/zenodo.20633176",
+          "https://www.tlctc.net/tlctc-10-definitions.html"
+        ],
+        "synonyms": [
+          "#3 Exploiting Client",
+          "TLCTC #3",
+          "TLCTC-03.00"
+        ],
+        "topology": "internal"
+      },
+      "related": [
+        {
+          "dest-uuid": "01c9b54f-c04e-41ba-b0c3-cfe784b3a463",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "2b742742-28c3-4e1b-bab7-8350d6300fa7",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "7e7c2fba-7cca-486c-9582-4c1bb2851961",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "9c306d8d-cde7-4b4c-b6e8-d0bb16caca36",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "b21c3b2d-02e6-45b1-980b-e69051040839",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "be2dcee9-a7a7-4e38-afd6-21b31ecc3d63",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "d742a578-d70e-4d0e-96a6-02a9c30204e6",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "fe926152-f431-4baf-956c-4ad3cb0bf23b",
+          "type": "related-to"
+        }
+      ],
+      "uuid": "54ba7686-997d-53b3-8673-210171c45e64",
+      "value": "Exploiting Client - #3"
+    },
+    {
+      "description": "An attacker misuses authentication credentials to impersonate an identity.",
+      "meta": {
+        "attackers_view": "I abuse stolen or forged credentials to act as someone else.",
+        "external_id": "#4",
+        "generic_vulnerability": "Insufficient binding, at the point of authentication, between a presented credential and the authentic holder of the identity it claims.",
+        "operational_root_id": "TLCTC-04.00",
+        "refs": [
+          "https://doi.org/10.5281/zenodo.20633176",
+          "https://www.tlctc.net/tlctc-10-definitions.html"
+        ],
+        "synonyms": [
+          "#4 Identity Theft",
+          "TLCTC #4",
+          "TLCTC-04.00"
+        ],
+        "topology": "internal"
+      },
+      "related": [
+        {
+          "dest-uuid": "01327cde-66c4-4123-bf34-5f258d59457b",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "09c4c11e-4fa1-4f8c-8dad-3cf8e69ad119",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "10d51417-ee35-4589-b1ff-b6df1c334e8d",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "1608f3e1-598a-42f4-a01a-2e252e81728f",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "19bf235b-8620-4997-b5b4-94e0659ed7c3",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "1a80d097-54df-41d8-9d33-34e755ec5e72",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "1d24cdee-9ea2-4189-b08e-af110bf2435d",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "1e9eb839-294b-48cc-b0d3-c45555a2a004",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "1eaebf46-e361-4437-bc23-d5d65a3b92e3",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "1f9c2bae-b441-4f66-a8af-b65946ee72f2",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "2b742742-28c3-4e1b-bab7-8350d6300fa7",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "2db31dcd-54da-405d-acef-b9129b816ed6",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "315f51f0-6b03-4c1e-bfb2-84740afb8e21",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "3298ce88-1628-43b1-87d9-0b5336b193d7",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "341e222a-a6e3-4f6f-b69c-831d792b1580",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "394220d9-8efc-4252-9040-664f7b115be6",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "3986e7fd-a8e9-4ecb-bfc6-55920855912b",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "3fc01293-ef5e-41c6-86ce-61f10706b64a",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "3fc9b85a-2862-4363-a64d-d692e3ffbee0",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "435dfb86-2697-4867-85b5-2fef496c0517",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "45241b9e-9bbc-4826-a2cc-78855e51ca09",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "4d2a5b3e-340d-4600-9123-309dd63c9bf8",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "4f9ca633-15c5-463c-9724-bdcd54fde541",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "51a14c76-dd3b-440b-9c20-2bf91d25a814",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "544b0346-29ad-41e1-a808-501bb4193f47",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "54a649ff-439a-41a4-9856-8d144a2551ba",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "564998d8-ab3e-4123-93fb-eccaa6b9714a",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "58a3e6aa-4453-4cc8-a51f-4befe80b31a8",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "5b0ad6f8-6a16-4966-a4ef-d09ea6e2a9f5",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "60b508a1-6a5e-46b1-821a-9f7b78752abf",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "60d0c01d-e2bf-49dd-a453-f8a9c9fa6f65",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "6151cbea-819b-455a-9fa6-99a1cc58797d",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "677569f9-a8b0-459e-ab24-7f18091fa7bf",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "68a0c5ed-bee2-4513-830d-5b0d650139bd",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "692074ae-bb62-4a5e-a735-02cb6bde458c",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "6c427a0d-e0df-41f8-b522-e59eaab44c47",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "768dce68-8d0d-477a-b01d-0eea98b963a1",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "7b211ac6-c815-4189-93a9-ab415deca926",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "7d77a07d-02fe-4e88-8bd9-e9c008c01bf0",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "7de1f7ac-5d0c-4c9c-8873-627202205331",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "8187bd2a-866f-4457-9009-86b0ddedffa3",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "837f9164-50af-4ac0-8219-379d8a74cefc",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "861b8fd2-57f3-4ee1-ab5d-c19c3b8c7a4a",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "86850eff-2729-40c3-b85e-c4af26da4a2d",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "8861073d-d1b8-4941-82ce-dce621d398f0",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "890c9858-598c-401d-a4d5-c67ebcdd703a",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "8cdeb020-e31e-4f88-a582-f53dcfbda819",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "8d7bd4f5-3a89-4453-9c82-2c8894d5655e",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "94cb00a4-b295-4d06-aa2b-5653b9c1be9c",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "954a1639-f2d6-407d-aef3-4917622ca493",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "9664ad0e-789e-40ac-82e2-d7b17fbe8fb3",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "9c306d8d-cde7-4b4c-b6e8-d0bb16caca36",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "9fa07bef-9c81-421e-a8e5-ad4366c5a925",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "a93494bb-4b80-4ea1-8695-3236a49916fd",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "b17a1a56-e99c-403c-8948-561df0cffe81",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "b2d03cea-aec1-45ca-9744-9ee583c1e1cc",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "b4694861-542c-48ea-9eb1-10d356e7140a",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "b77cf5f3-6060-475d-bd60-40ccbf28fdc2",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "b7dc639b-24cd-482d-a7f1-8897eda21023",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "bb5e59c4-abe7-40c7-8196-e373cb1e5974",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "bf90d72c-c00b-45e3-b3aa-68560560d4c5",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "c3c8c916-2f3c-4e71-94b2-240bdfc996f0",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "c3d4bdd9-2cfe-4a80-9d0c-07a29ecdce8f",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "cfb525cc-5494-401d-a82b-2539ca46a561",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "d273434a-448e-4598-8e14-607f4a0d5e27",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "d336b553-5da9-46ca-98a8-0b23f49fb447",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "dcaa092b-7de9-4a21-977f-7fcb77e89c48",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "e0033c16-a07e-48aa-8204-7c3ca669998c",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "e624264c-033a-424d-9fd7-fc9c3bbdb03e",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "eb062747-2193-45de-8fa2-e62549c37ddf",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "f005e783-57d4-4837-88ad-dbe7faee1c51",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "f232fa7a-025c-4d43-abc7-318e81a73d65",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "f2877f7f-9a4c-4251-879f-1224e3006bee",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "f6ad61ee-65f3-4bd0-a3f5-2f0accb36317",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "f8ef3a62-3f44-40a4-abca-761ab235c436",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "fa44a152-ac48-441e-a524-dd7b04b8adcd",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "fdc47f44-dd32-4b99-af5f-209f556f63c2",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "fde016f6-211a-41c8-a4ab-301f1e419c62",
+          "type": "related-to"
+        }
+      ],
+      "uuid": "066baa45-8d90-5fd1-a854-35dc7ab49c9e",
+      "value": "Identity Theft - #4"
+    },
+    {
+      "description": "An attacker intercepts, modifies, or relays communication between two parties by exploiting a privileged position on the communication path.",
+      "meta": {
+        "attackers_view": "I abuse my position between communicating parties.",
+        "external_id": "#5",
+        "generic_vulnerability": "The lack of sufficient control over the communication path.",
+        "operational_root_id": "TLCTC-05.00",
+        "refs": [
+          "https://doi.org/10.5281/zenodo.20633176",
+          "https://www.tlctc.net/tlctc-10-definitions.html"
+        ],
+        "synonyms": [
+          "#5 Man in the Middle",
+          "TLCTC #5",
+          "TLCTC-05.00"
+        ],
+        "topology": "internal"
+      },
+      "related": [
+        {
+          "dest-uuid": "035bb001-ab69-4a0b-9f6c-2de8b09e1b9d",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "3257eb21-f9a7-4430-8de1-d8b6e288f529",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "43c9bc06-715b-42db-972f-52d25c09a20c",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "48b836c6-e4ca-435a-82a3-29c03e5b492e",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "59ff91cd-1430-4075-8563-e6f15f4f9ff5",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "650c784b-7504-4df7-ab2c-4ea882384d1e",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "cabe189c-a0e3-4965-a473-dcff00f17213",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "d0613359-5781-4fd2-b5be-c269270be1f6",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "dd43c543-bb85-4a6f-aa6e-160d90d06a49",
+          "type": "related-to"
+        }
+      ],
+      "uuid": "6866ceb0-ea5b-532d-8d4b-2ea0ff81a710",
+      "value": "Man in the Middle - #5"
+    },
+    {
+      "description": "An attacker intentionally overwhelms system resources or exceeds capacity limits through a high volume of requests, data, or operations, leading to denial of service.",
+      "meta": {
+        "attackers_view": "I abuse the circumstance of always limited capacity.",
+        "external_id": "#6",
+        "generic_vulnerability": "Finite capacity limitations inherent in any system component.",
+        "operational_root_id": "TLCTC-06.00",
+        "refs": [
+          "https://doi.org/10.5281/zenodo.20633176",
+          "https://www.tlctc.net/tlctc-10-definitions.html"
+        ],
+        "synonyms": [
+          "#6 Flooding Attack",
+          "TLCTC #6",
+          "TLCTC-06.00"
+        ],
+        "topology": "internal"
+      },
+      "related": [
+        {
+          "dest-uuid": "0bda01d5-4c1d-4062-8ee2-6872334383c3",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "0df05477-c572-4ed6-88a9-47c581f548f7",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "18cffc21-3260-437e-80e4-4ab8bf2ba5e9",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "2bee5ffb-7a7a-4119-b1f2-158151b19ac0",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "36b2a1d7-e09e-49bf-b45e-477076c2ec01",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "38eb0c22-6caf-46ce-8869-5964bd735858",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "bed81616-3dde-4685-be6e-ba9820f9a7ed",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "c675646d-e204-4aa8-978d-e3d6d65885c4",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "d74c4a7e-ffbf-432f-9365-7ebf1f787cab",
+          "type": "related-to"
+        }
+      ],
+      "uuid": "83df246e-9e7e-59db-95f4-0ed06c9f6ad6",
+      "value": "Flooding Attack - #6"
+    },
+    {
+      "description": "An attacker abuses the inherent ability of a software environment to execute foreign executable content, including malicious code or legitimate tools executing attacker-controlled code.",
+      "meta": {
+        "attackers_view": "I abuse the environment's designed capability to execute malware code, malicious scripts, or foreign-introduced tools for my purposes.",
+        "external_id": "#7",
+        "generic_vulnerability": "The software environment's designed capability to execute potentially untrusted foreign code.",
+        "operational_root_id": "TLCTC-07.00",
+        "refs": [
+          "https://doi.org/10.5281/zenodo.20633176",
+          "https://www.tlctc.net/tlctc-10-definitions.html"
+        ],
+        "synonyms": [
+          "#7 Malware",
+          "TLCTC #7",
+          "TLCTC-07.00"
+        ],
+        "topology": "internal"
+      },
+      "related": [
+        {
+          "dest-uuid": "0042a9f5-f053-4769-b3ef-9ad018dfa298",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "005a06c6-14bf-4118-afa0-ebcd8aebb0c9",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "005cc321-08ce-4d17-b1ea-cb5275926520",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "01a5a209-b94c-450b-b7f9-946497d91055",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "01c9b54f-c04e-41ba-b0c3-cfe784b3a463",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "03259939-0b57-482f-8eb5-87c0e0d54334",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "045d0922-2310-4e60-b5e4-3302302cb3c5",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "04fd5427-79c7-44ea-ae13-11b24778ff1c",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "0533ab23-3f7d-463f-9bd8-634d27e4dee1",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "06c00069-771a-4d57-8ef5-d3718c1a8771",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "09a60ea3-a8d1-4ae5-976e-5783248b72a4",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "09cd431f-eaf4-4d2a-acaf-2a7acfe7ed58",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "0a3ead4e-6d47-4ccb-854c-a6a4f9d96b22",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "0a5231ec-41af-4a35-83d0-6bdf11f28c65",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "0af0ca99-357d-4ba1-805f-674fdfb7bef9",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "0c2d00da-7742-49e7-9928-4514e5075d32",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "0cfe31a7-81fc-472c-bc45-e2808d1066a3",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "0d91b3c0-5e50-47c3-949a-2a796f04d144",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "0f20e3cb-245b-4a61-8a91-2d93f7cb0e9b",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "0f2c410d-d740-4ed9-abb1-b8f4a7faf6c3",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "0f4a0c76-ab2d-4cb0-85d3-3f0efb8cba0d",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "106c0cf6-bf73-4601-9aa8-0945c2715ec5",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "10ff21b9-5a01-4268-a1b5-3b55015f1847",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "10ffac09-e42d-4f56-ab20-db94c67d76ff",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "1126cab1-c700-412f-a510-61f4937bb096",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "118f61a5-eb3e-4fb6-931f-2096647f4ecd",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "11f29a39-0942-4d62-92b6-fe236cf3066e",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "120d5519-3098-4e1c-9191-2aa61232f073",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "1365fe3b-0f50-455d-b4da-266ce31c23b0",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "1644e709-12d2-41e5-a60f-3470991f5011",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "16ab6452-c3c1-497c-a47d-206018ca1ada",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "17cc750b-e95b-4d7d-9dde-49e0de24148c",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "191cc6af-1bb2-4344-ab5f-28e496638720",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "1988cc35-ced8-4dad-b2d1-7628488fa967",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "1996eef1-ced3-4d7f-bf94-33298cabbf72",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "1a80d097-54df-41d8-9d33-34e755ec5e72",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "1b7b1806-7746-41a1-a35d-e48dae25ddba",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "1bae753e-8e52-4055-a66d-2ead90303ca9",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "1c4e5d32-1fe9-4116-9d9d-59e3925bd6a2",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "1eaebf46-e361-4437-bc23-d5d65a3b92e3",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "1ecb2399-e8ba-4f6b-8ba7-5c27d49405cf",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "1ecfdab8-7d59-4c98-95d4-dc41970f57fc",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "1f9012ef-1e10-4e48-915e-e03563435fe8",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "208884f1-7b83-4473-ac22-4e1cf6c41471",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "22522668-ddf6-470b-a027-9d6866679f67",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "232a7e42-cd6e-4902-8fe9-2960f529dd4d",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "232b7f21-adf9-4b42-b936-b9d6f7df856e",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "241f9ea8-f6ae-4f38-92f5-cef5b7e539dd",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "246fd3c7-f5e3-466d-8787-4c13d9e3b61c",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "24bfaeba-cb0d-4525-b3dc-507c77ecec41",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "278716b1-61ce-4a74-8d17-891d0c494101",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "28abec6c-4443-4b03-8206-07f2e264a6b4",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "2959d63f-73fd-46a1-abd2-109d7dcede32",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "29ba5a15-3b7b-4732-b817-65ea8f6468e6",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "29be378d-262d-4e99-b00d-852d573628e6",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "2acf44aa-542f-4366-b4eb-55ef5747759c",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "2b742742-28c3-4e1b-bab7-8350d6300fa7",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "2c4d4e92-0ccf-4a97-b54c-86d662988a53",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "2cd950a6-16c4-404a-aa01-044322395107",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "2de47683-f398-448f-b947-9abcc3e32fad",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "2e34237d-8574-43f6-aace-ae2915de8597",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "2f41939b-54c3-41d6-8f8b-35f1ec18ed97",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "2f6b4ed7-fef1-44ba-bcb8-1b4beb610b64",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "2fee9321-3e71-4cf4-af24-d4d40d355b34",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "3120b9fa-23b8-4500-ae73-09494f607b7d",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "315f51f0-6b03-4c1e-bfb2-84740afb8e21",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "31e5011f-090e-45be-9bb6-17a1c5e8219b",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "34f1d81d-fe88-4f97-bd3b-a3164536255d",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "35187df2-31ed-43b6-a1f5-2f1d3d58d3f1",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "355be19c-ffc9-46d5-8d50-d6a036c675b6",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "356662f7-e315-4759-86c9-6214e2a50ff8",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "35dd844a-b219-4e2b-a6bb-efa9a75995a9",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "365be77f-fc0e-42ee-bac8-4faf806d9336",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "3731fbcd-0e43-47ae-ae6c-d15e510f0d42",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "379809f6-2fac-42c1-bd2e-e9dee70b27f8",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "37b11151-1776-4f8f-b328-30939fbf2ceb",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "389735f1-f21c-4208-b8f0-f8031e7169b8",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "39131305-9282-45e4-ac3b-591d2d4fc3ef",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "391d824f-0ef1-47a0-b0ee-c59a75e27670",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "3a32740a-11b0-4bcf-b0a9-3abd0f6d3cd5",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "3b744087-9945-4a6f-91e8-9dbceda417a4",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "3ccef7ae-cb5e-48f6-8302-897105fbf55c",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "3d1b9d7e-3921-4d25-845a-7d9f15c0da44",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "3fc9b85a-2862-4363-a64d-d692e3ffbee0",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "40597f16-0963-4249-bf4c-ac93b7fb9807",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "4061e78c-1284-44b4-9116-73e4ac3912f7",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "41d9846c-f6af-4302-a654-24bba2729bc6",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "42e8de7b-37b2-4258-905a-6897815e58e0",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "42fe883a-21ea-4cfb-b94a-78b6476dcc83",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "43881e51-ac74-445b-b4c6-f9f9e9bf23fe",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "43ba2b05-cf72-4b6c-8243-03a4aba41ee0",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "43c9bc06-715b-42db-972f-52d25c09a20c",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "43e7dc91-05b2-474c-b9ac-2ed4fe101f4d",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "43f2776f-b4bd-4118-94b8-fee47e69676d",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "451a9977-d255-43c9-b431-66de80130c8c",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "457c7820-d331-465a-915e-42f85500ccc4",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "4933e63b-9b77-476e-ab29-761bc5b7d15a",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "49fca0d2-685d-41eb-8bd4-05451cc3a742",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "4ab929c6-ee2d-4fb5-aab4-b14be2ed7179",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "4b46767d-4a61-4f30-995e-c19a75c2e536",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "4bed873f-0b7d-41d4-b93a-b6905d1f90b0",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "4cbc6a62-9e34-4f94-8a19-5c1a11392a49",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "4fd8a28b-4b3a-4cd6-a8cf-85ba5f824a7f",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "4fe28b27-b13c-453e-a386-c2ef362a573b",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "4ff5d6a8-c062-4c68-a778-36fc5edd564f",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "5095a853-299c-4876-abd7-ac0050fb5462",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "543fceb5-cb92-40cb-aacf-6913d4db58bc",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "54b4c251-1f0e-4eba-ba6b-dbc7a6f6f06b",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "54ca26f3-c172-4231-93e5-ccebcac2161f",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "55bb4471-ff1f-43b4-88c1-c9384ec47abf",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "561ae9aa-c28a-4144-9eec-e7027a14c8c3",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "56e0d8b8-3e25-49dd-9050-3aa252f5aa92",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "573ad264-1371-4ae0-8482-d2673b719dba",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "58a3e6aa-4453-4cc8-a51f-4befe80b31a8",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "58af3705-8740-4c68-9329-ec015a7013c2",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "5909f20f-3c39-4795-be06-ef1ea40d350b",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "5bfccc3f-2326-4112-86cc-c1ece9d8a2b5",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "5d0d3609-d06d-49e1-b9c9-b544e0c618cb",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "61afc315-860c-4364-825d-0d62b2e91edc",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "63220765-d418-44de-8fae-694b3912317d",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "633a100c-b2c9-41bf-9be5-905c1b16c825",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "63e3d25c-d57d-407d-8e6a-2cecd71f90be",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "65f2d882-3f41-4d48-8a06-29af77ec9f90",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "66b34be7-6915-4b83-8d5a-b0f0592b5e41",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "671cd17f-a765-48fd-adc4-dad1941b1ae3",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "67720091-eee3-4d2d-ae16-8264567f6f5b",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "6831414d-bb70-42b7-8030-d4e06b2660c9",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "6836813e-8ec8-4375-b459-abb388cb1a35",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "69b8fd78-40e8-4600-ae4d-662c9d7afdb3",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "69e5226d-05dc-4f15-95d7-44f5ed78d06e",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "6add2ab5-2711-4e9d-87c8-7a0be8531530",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "6d4a7fb3-5a24-42be-ae61-6728a2b581f6",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "6e3bd510-6b33-41a4-af80-2d80f3ee0071",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "6fa224c7-5091-4595-bf15-3fc9fe2f2c7c",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "7007935a-a8a7-4c0b-bd98-4e85be8ed197",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "70d81154-b187-45f9-8ec5-295d01255979",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "70e52b04-2a0c-4cea-9d18-7149f1df9dc5",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "718cb208-6446-4572-a2f0-9c799c60091e",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "731f4f55-b6d0-41d1-a7a9-072a66389aea",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "7385dfaf-6886-4229-9ecd-6fd678040830",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "73b24a10-6bf4-4af1-a81e-67b8bcb6c4e6",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "7655ac3b-dfde-49c5-a967-242856174434",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "77e29a47-e263-4f11-8692-e5012f44dbac",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "78b9e70d-1605-459c-b23d-e3a25036968c",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "791481f8-e96a-41be-b089-a088763083d4",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "79a4052e-1a89-4b09-aea6-51f1d11fe19c",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "79a47ad0-fc3b-4821-9f01-a026b1ddba21",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "7b50a1d3-4ca7-45d1-989d-a6503f04bfe1",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "7bd9c723-2f78-4309-82c5-47cad406572b",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "7bdca9d5-d500-4d7d-8c52-5fd47baf4c0c",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "7c0f17c9-1af6-4628-9cbd-9e45482dd605",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "7d356151-a69d-404e-896b-71618952702a",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "7d57b371-10c2-45e5-b3cc-83a8fb380e4c",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "7efba77e-3bc4-4ca5-8292-d8201dcd64b5",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "7f0ca133-88c4-40c6-a62f-b3083a7fbc2e",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "806a49c4-970d-43f9-9acc-ac0ee11e6662",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "808e6329-ca91-4b87-ac2d-8eadc5f8f327",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "810aa4ad-61c9-49cb-993f-daa06199421d",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "818302b2-d640-477b-bf88-873120ce85c4",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "8252f135-ed26-4ce1-ae61-f26e94429a19",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "82caa33e-d11a-433a-94ea-9b5a5fbef81d",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "83a766f8-1501-4b3a-a2de-2e2849e8dfc1",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "840a987a-99bd-4a80-a5c9-0cb2baa6cade",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "84601337-6a55-4ad7-9c35-79e0d1ea2ab3",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "84e02621-8fdf-470f-bd58-993bb6a89d91",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "851e071f-208d-4c79-adc6-5974c85c78f3",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "853c4192-4311-43e1-bfbb-b11b14911852",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "86a96bf6-cf8b-411c-aaeb-8959944d64f7",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "887274fc-2d63-4bdc-82f3-fae56d1d5fdc",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "8c32eb4d-805f-4fc5-bf60-c4d476c131b5",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "8c41090b-aa47-4331-986b-8c9a51a91103",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "8e350c1d-ac79-4b5c-bd4e-7476d7e84ec5",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "90c4a591-d02d-490b-92aa-619d9701ac04",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "910906dd-8c0a-475a-9cc1-5e029e2fad58",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "91541e7e-b969-40c6-bbd8-1b5352ec2938",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "92a78814-b191-47ca-909c-1ccfe3777414",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "92d7da27-2d91-488e-a00c-059dc162766d",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "93591901-3172-4e94-abf8-6034ab26f44a",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "960c3c86-1480-4d72-b4e0-8c242e84a5c5",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "970a3432-3237-47ad-bcca-7d8cbb217736",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "98034fef-d9fb-4667-8dc4-2eab6231724c",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "98be40f2-c86b-4ade-b6fc-4964932040e5",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "9a60a291-8960-4387-8a4a-2ab5c18bb50b",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "9b00925a-7c4b-4e53-bfc8-9a6a806fde03",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "9c45eaa3-8604-4780-8988-b5074dbb9ecd",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "9e8b28c9-35fe-48ac-a14d-e6cc032dcbcd",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "9efb1ea7-c37b-4595-9640-b7680cd84279",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "a19e86f8-1c0a-4fea-8407-23b73d615776",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "a1b52199-c8c5-438a-9ded-656f1d0888c6",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "a1df809c-7d0e-459f-8fe5-25474bab770b",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "a2029942-0a85-4947-b23c-ca434698171d",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "a4657bc9-d22f-47d2-a7b7-dd6ec33f3dde",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "a542bac9-7bc1-4da7-9a09-96f69e23cc21",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "a6557c75-798f-42e4-be70-ab4502e0a3bc",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "a6937325-9321-4e2e-bb2b-3ed2d40b2a9d",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "a718a0c8-5768-41a1-9958-a1cc3f995e99",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "a782ebe2-daba-42c7-bc82-e8e9d923162d",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "a9d4b653-6915-42af-98b2-5758c4ceee56",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "a9e2cea0-c805-4bf8-9e31-f5f0513a3634",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "a9fb6b3f-4a3c-4703-a4f1-f55f83d1e017",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "acd0ba37-7ba9-4cc5-ac61-796586cd856d",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "ad255bfe-a9e6-4b52-a258-8d3462abe842",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "ae7f3575-0a5e-427e-991b-fe03ad44c754",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "aedfca76-3b30-4866-b2aa-0f1d7fd1e4b6",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "afac5dbc-4383-4fb6-9ba6-45b25d49e530",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "afddee82-3385-4682-ad90-eeced33f2d07",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "b0533c6e-8fea-4788-874f-b799cacc4b92",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "b0c74ef9-c61e-4986-88cb-78da98a355ec",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "b0e54bf7-835e-4f44-bd8e-62f431b9b76a",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "b18eae87-b469-4e14-b454-b171b416bc18",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "b200542e-e877-4395-875b-cf1a44537ca4",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "b21c3b2d-02e6-45b1-980b-e69051040839",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "b24e2a20-3b3d-4bf0-823b-1ed765398fb0",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "b3d682b6-98f2-4fb0-aa3b-b4df007ca70a",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "b4409cd8-0da9-46e1-a401-a241afd4d1cc",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "b46a801b-fd98-491c-a25a-bca25d6e3001",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "b4b7458f-81f2-4d38-84be-1c5ba0167a52",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "b5327dd1-6bf9-4785-a199-25bcbd1f4a9d",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "b577dfc1-0177-4522-8d5a-782127c8592b",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "b6301b64-ef57-4cce-bb0b-77026f14a8db",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "b63a34e8-0a61-4c97-a23b-bf8a2ed812e2",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "b80d107d-fa0d-4b60-9684-b0433e8bdba0",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "b84903f0-c7d5-435d-a69e-de47cc3578c0",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "b8902400-e6c5-4ba2-95aa-2d35b442b118",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "b8cfed42-6a8a-4989-ad72-541af74475ec",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "b97f1d35-4249-4486-a6b5-ee60ccf24fab",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "ba04e672-da86-4e69-aa15-0eca5db25f43",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "bb5a00de-e086-4859-a231-fa793f6797e2",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "bb5e59c4-abe7-40c7-8196-e373cb1e5974",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "bc0f5e80-91c0-4e04-9fbb-e4e332c85dae",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "bd369cd9-abb8-41ce-b5bb-fff23ee86c00",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "be2dcee9-a7a7-4e38-afd6-21b31ecc3d63",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "bf147104-abf9-4221-95d1-e81585859441",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "bf176076-b789-408e-8cba-7275e81c0ada",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "bf1b6176-597c-4600-bfcd-ac989670f96b",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "bf96a5a3-3bce-43b7-8597-88545984c07b",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "c0dfe7b0-b873-4618-9ff8-53e31f70907f",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "c21d5a77-d422-4a69-acd7-2c53c1faa34b",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "c283d88f-8c23-4318-9da5-3d50cecad756",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "c2e147a9-d1a8-4074-811a-d8789202d916",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "c31aebd6-c9b5-420f-ba2a-5853bbf897fa",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "c325b232-d5bc-4dde-a3ec-71f3db9e8adc",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "c48a67ee-b657-45c1-91bf-6cdbe27205f8",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "c5087385-9b7c-4488-9923-d9e370bf08df",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "c63a348e-ffc2-486a-b9d9-d7f11ec54d99",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "c726e0a2-a57a-4b7b-a973-d0f013246617",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "c8e87b83-edbb-48d4-9295-4974897525b7",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "c92e3d68-2349-49e4-a341-7edca2deff96",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "ca9d3402-ada3-484d-876a-d717bd6e05f2",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "cc279e50-df85-4c8e-be80-6dc2eda8849c",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "cc3502b5-30cc-4473-ad48-42d51a6ef6d1",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "cc7b8c4e-9be0-47ca-b0bb-83915ec3ee2f",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "cc89ecbd-3d33-4a41-bcca-001e702d18fd",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "cd25c1b4-935c-4f0e-ba8d-552f28bc4783",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "ce4b7013-640e-48a9-b501-d0025a95f4bf",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "ceaeb6d8-95ee-4da2-9d42-dc6aa6ca43ae",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "cfb525cc-5494-401d-a82b-2539ca46a561",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "d0b4fcdb-d67d-4ed2-99ce-788b12f8c0f4",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "d10cbd34-42e3-45c0-84d2-535a09849584",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "d157f9d2-d09a-4efa-bb2a-64963f94e253",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "d1fcf083-a721-4223-aedf-bf8960798d62",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "d201d4cc-214d-4a74-a1ba-b3fa09fd4591",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "d245808a-7086-4310-984a-a84aaaa43f8f",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "d2d642da-61ff-4211-b4df-7923c9ca220c",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "d336b553-5da9-46ca-98a8-0b23f49fb447",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "d4287702-e2f7-4946-bdfa-2c7f5aaa5032",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "d456de47-a16f-4e46-8980-e67478a12dcb",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "d45a3d09-b3cf-48f4-9f0f-f521ee5cb05c",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "d467bc38-284b-4a00-96ac-125f447799fc",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "d4b96d2c-1032-4b22-9235-2b5b649d0605",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "d4bdbdea-eaec-4071-b4f9-5105e12ea4b6",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "d4dc46e3-5ba5-45b9-8204-010867cacfcb",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "d50955c2-272d-4ac8-95da-10c29dda1c48",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "d511a6f6-4a33-41d5-bc95-c343875d1377",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "d742a578-d70e-4d0e-96a6-02a9c30204e6",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "d94b3ae9-8059-4989-8e9f-ea0f601f80a7",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "da051493-ae9c-4b1b-9760-c009c46c9b56",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "dca670cf-eeec-438f-8185-fd959d9ef211",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "deb98323-e13f-4b0c-8d94-175379069062",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "df8b2a25-8bdf-4856-953c-a04372b1c161",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "dfd7cc1d-e1d8-4394-a198-97c4cab8aa67",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "dfefe2ed-4389-4318-8762-f0272b350a1b",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "dff263cc-328e-42b4-afbc-1fee8b6a8913",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "e0232cb0-ded5-4c2e-9dc7-2893142a5c11",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "e261a979-f354-41a8-963e-6cadac27c4bf",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "e49ee9d2-0d98-44ef-85e5-5d3100065744",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "e4dc8c01-417f-458d-9ee0-bb0617c1b391",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "e51137a5-1cdc-499e-911a-abaedaa5ac86",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "e5cc9e7a-e61a-46a1-b869-55fb6eab058e",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "e6f19759-dde3-47fc-99cc-d9f5fa4ade60",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "e848506b-8484-4410-8017-3d235a52f5b3",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "e8a0a025-3601-4755-abfb-8d08283329fb",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "e9b75bb0-b5ec-42c8-b728-f4f424d9c39e",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "ea016b56-ae0e-47fe-967a-cc0ad51af67f",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "ea071aa0-8f17-416f-ab0d-2bab7e79003d",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "ea4c2f9c-9df1-477c-8c42-6da1118f2ac4",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "eb125d40-0b2d-41ac-a71a-3229241c2cd3",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "eb2cb5cb-ae87-4de0-8c35-da2a17aafb99",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "eb897572-8979-4242-a089-56f294f4c91d",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "ebbe170d-aa74-4946-8511-9921243415a3",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "ed7efd4d-ce28-4a19-a8e6-c58011eb2c7a",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "edf91964-b26e-4b4a-9600-ccacd7d7df24",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "eec23884-3fa1-4d8a-ac50-6f104d51e235",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "ef67e13e-5598-4adc-bdb2-998225874fa9",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "f0589bc3-a6ae-425a-a3d5-5659bfee07f4",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "f1951e8a-500e-4a26-8803-76d95c4554b4",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "f244b8dd-af6c-4391-a497-fc03627ce995",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "f24faf46-3b26-4dbb-98f2-63460498e433",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "f3d95a1f-bba2-44ce-9af7-37866cd63fd0",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "f4599aa0-4f85-4a32-80ea-fc39dc965945",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "f4c1826f-a322-41cd-9557-562100848c84",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "f4c3f644-ab33-433d-8648-75cc03a95792",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "f5946b5e-9408-485f-a7f7-b5efc88909b6",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "f63fe421-b1d1-45c0-b8a7-02cd16ff2bed",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "f6ad61ee-65f3-4bd0-a3f5-2f0accb36317",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "f6dacc85-b37d-458e-b58d-74fc4bbf5755",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "f6fe9070-7a65-49ea-ae72-76292f42cebe",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "f7c0689c-4dbd-489b-81be-7cb7c7079ade",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "f8ba7d61-11c5-4130-bafd-7c3ff5fbf4b5",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "f9e9365a-9ca2-4d9c-8e7c-050d73d1101a",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "fa44a152-ac48-441e-a524-dd7b04b8adcd",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "fb640c43-aa6b-431e-a961-a279010424ac",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "fb8d023d-45be-47e9-bc51-f56bcae6435b",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "fbd91bfc-75c2-4f0c-8116-3b4e722906b3",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "fc742192-19e3-466c-9eb5-964a97b29490",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "fc74ba38-dc98-461f-8611-b3dbf9978e3d",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "fe926152-f431-4baf-956c-4ad3cb0bf23b",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "ff25900d-76d5-449b-a351-8824e62fc81b",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "ff73aa03-0090-4464-83ac-f89e233c02bc",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "ffbcfdb0-de22-4106-9ed3-fc23c8a01407",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "ffeb0780-356e-4261-b036-cfb6bd234335",
+          "type": "related-to"
+        }
+      ],
+      "uuid": "449eec0a-3329-5016-b69d-3e5b0042f37c",
+      "value": "Malware - #7"
+    },
+    {
+      "description": "Unauthorized physical interaction with or interference to hardware, media, interfaces, or signals—via direct contact or exploitation of physical phenomena/emanations.",
+      "meta": {
+        "attackers_view": "I abuse the physical accessibility or properties of hardware, devices, and signals.",
+        "external_id": "#8",
+        "generic_vulnerability": "Physical accessibility of infrastructure and the exploitability of physical-layer properties.",
+        "operational_root_id": "TLCTC-08.00",
+        "refs": [
+          "https://doi.org/10.5281/zenodo.20633176",
+          "https://www.tlctc.net/tlctc-10-definitions.html"
+        ],
+        "synonyms": [
+          "#8 Physical Attack",
+          "TLCTC #8",
+          "TLCTC-08.00"
+        ],
+        "topology": "bridge"
+      },
+      "related": [
+        {
+          "dest-uuid": "3b744087-9945-4a6f-91e8-9dbceda417a4",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "64196062-5210-42c3-9a02-563a0d1797ef",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "ae7f3575-0a5e-427e-991b-fe03ad44c754",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "d40239b3-05ff-46d8-9bdd-b46d13463ef9",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "fc74ba38-dc98-461f-8611-b3dbf9978e3d",
+          "type": "related-to"
+        }
+      ],
+      "uuid": "5dea53b6-c224-5b61-8174-6401ad33de66",
+      "value": "Physical Attack - #8"
+    },
+    {
+      "description": "An attacker psychologically manipulates individuals into performing actions counter to their best interests.",
+      "meta": {
+        "attackers_view": "I abuse human trust and psychology.",
+        "external_id": "#9",
+        "generic_vulnerability": "Humans can be influenced into unsafe actions or decisions.",
+        "operational_root_id": "TLCTC-09.00",
+        "refs": [
+          "https://doi.org/10.5281/zenodo.20633176",
+          "https://www.tlctc.net/tlctc-10-definitions.html"
+        ],
+        "synonyms": [
+          "#9 Social Engineering",
+          "TLCTC #9",
+          "TLCTC-09.00"
+        ],
+        "topology": "bridge"
+      },
+      "related": [
+        {
+          "dest-uuid": "232b7f21-adf9-4b42-b936-b9d6f7df856e",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "2b742742-28c3-4e1b-bab7-8350d6300fa7",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "2d3f5b3c-54ca-4f4d-bb1f-849346d31230",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "2e34237d-8574-43f6-aace-ae2915de8597",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "41e4d77a-6275-4976-9e35-785985598519",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "6a5d222a-a7e0-4656-b110-782c33098289",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "6c427a0d-e0df-41f8-b522-e59eaab44c47",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "73b24a10-6bf4-4af1-a81e-67b8bcb6c4e6",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "890c9858-598c-401d-a4d5-c67ebcdd703a",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "8982a661-d84c-48c0-b4ec-1db29c6cf3bc",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "8c32eb4d-805f-4fc5-bf60-c4d476c131b5",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "954a1639-f2d6-407d-aef3-4917622ca493",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "9e7452df-5144-4b6e-b04a-b66dd4016747",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "a2029942-0a85-4947-b23c-ca434698171d",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "a62a8db3-f23a-4d8f-afd6-9dbc77e7813b",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "b0c74ef9-c61e-4986-88cb-78da98a355ec",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "bb5e59c4-abe7-40c7-8196-e373cb1e5974",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "cca0ccb6-a068-4574-a722-b1556f86833a",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "cd92d2b8-ce43-4666-9472-f1b4b9f4f8be",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "e261a979-f354-41a8-963e-6cadac27c4bf",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "ef67e13e-5598-4adc-bdb2-998225874fa9",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "f6ad61ee-65f3-4bd0-a3f5-2f0accb36317",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "f870408c-b1cd-49c7-a5c7-0ef0fc496cc6",
+          "type": "related-to"
+        }
+      ],
+      "uuid": "780ccec7-c1f1-5087-a30c-6084e7814d14",
+      "value": "Social Engineering - #9"
+    },
+    {
+      "description": "An attacker compromises systems by subverting third-party software, hardware, services, or update mechanisms that the target trusts and integrates, so that the subverted artifact is accepted as authoritative inside the target's domain.",
+      "meta": {
+        "attackers_view": "I abuse the trust in third-party components.",
+        "external_id": "#10",
+        "generic_vulnerability": "Trust in third-party components and update channels can be subverted.",
+        "operational_root_id": "TLCTC-10.00",
+        "refs": [
+          "https://doi.org/10.5281/zenodo.20633176",
+          "https://www.tlctc.net/tlctc-10-definitions.html"
+        ],
+        "synonyms": [
+          "#10 Supply Chain Attack",
+          "TLCTC #10",
+          "TLCTC-10.00"
+        ],
+        "topology": "bridge"
+      },
+      "related": [
+        {
+          "dest-uuid": "191cc6af-1bb2-4344-ab5f-28e496638720",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "31a0a2ac-c67c-4a7e-b9ed-6a96477d4e8e",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "32901740-b42c-4fdd-bc02-345b5dc57082",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "39131305-9282-45e4-ac3b-591d2d4fc3ef",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "3f18edba-28f4-4bb9-82c3-8aa60dcac5f7",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "7655ac3b-dfde-49c5-a967-242856174434",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "9fa07bef-9c81-421e-a8e5-ad4366c5a925",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "ae7f3575-0a5e-427e-991b-fe03ad44c754",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "b83e166d-13d7-4b52-8677-dff90c548fd7",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "bd369cd9-abb8-41ce-b5bb-fff23ee86c00",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "d245808a-7086-4310-984a-a84aaaa43f8f",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "fa44a152-ac48-441e-a524-dd7b04b8adcd",
+          "type": "related-to"
+        }
+      ],
+      "uuid": "086c4040-acfd-5d2e-a71f-77d5f1d18f04",
+      "value": "Supply Chain Attack - #10"
+    }
+  ],
+  "version": 1
+}
