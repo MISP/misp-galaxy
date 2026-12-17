@@ -2729,7 +2729,12 @@
       "meta": {
         "refs": [
           "https://www.proofpoint.com/sites/default/files/proofpoint-operation-transparent-tribe-threat-insight-en.pdf",
-          "https://www.amnesty.org/download/Documents/ASA3383662018ENGLISH.PDF"
+          "https://www.amnesty.org/download/Documents/ASA3383662018ENGLISH.PDF",
+          "https://attack.mitre.org/software/S0115/",
+          "https://www.trendmicro.com/en_us/research/22/a/investigating-apt36-or-earth-karkaddans-attack-chain-and-malware.html"
+        ],
+        "synonyms": [
+          "Crimson RAT"
         ],
         "type": [
           "Backdoor"
@@ -2756,6 +2761,13 @@
             "estimative-language:likelihood-probability=\"likely\""
           ],
           "type": "similar"
+        },
+        {
+          "dest-uuid": "acbb5cad-ffe7-4b0e-a57a-2dbc916e8905",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
         }
       ],
       "uuid": "858edfb8-793a-430b-8acc-4310e7d2f0d3",
@@ -12236,6 +12248,25 @@
       },
       "uuid": "6e5572f7-a1f6-46f6-957b-cbf742679afd",
       "value": "Weaver"
+    },
+    {
+      "description": "DeskRAT is a Golang remote access trojan used by Transparent Tribe against Indian military organisations running Linux, including BOSS distributions. Sekoia reported it in October 2025: it sets up several Linux persistence methods and talks to its C2 server over unencrypted WebSocket.",
+      "meta": {
+        "refs": [
+          "https://www.sekoia.com/blog/transparenttribe-targets-indian-military-organisations-with-deskrat"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "acbb5cad-ffe7-4b0e-a57a-2dbc916e8905",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        }
+      ],
+      "uuid": "369917e2-fd57-42ec-8dd8-e711d0a55108",
+      "value": "DeskRAT"
     }
   ],
   "version": 193
