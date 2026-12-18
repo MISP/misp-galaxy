@@ -66,6 +66,8 @@ class Galaxy:
         if self.kill_chain_order and self.clusters:
             count = f"[{count}](#cluster-{next(iter(self.clusters))})"
         entry += f"{self.category} · {count} · "
+        if any(c.inbound_relationships or c.outbound_relationships for c in self.clusters.values()):
+            entry += f"[Explore relationships](../graph.md?galaxy={self.slug}) · "
         entry += f"[Edit cluster data](https://github.com/MISP/misp-galaxy/edit/main/clusters/{self.json_file_name})\n\n"
         return entry
 

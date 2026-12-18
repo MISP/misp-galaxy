@@ -75,20 +75,45 @@
 }
 
 #galaxy-legend li {
+  margin: 0;
+  list-style: none;
+}
+
+#galaxy-legend button {
   display: flex;
   align-items: center;
   gap: .3rem;
-  margin: 0;
+  padding: .12rem .2rem;
+  border-radius: .2rem;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
   overflow-wrap: anywhere;
 }
 
-#galaxy-legend li::before {
+#galaxy-legend button:hover, #galaxy-legend button:focus-visible {
+  background: var(--misp-active);
+  outline: 1px solid var(--misp-accent);
+}
+
+#galaxy-legend button[aria-pressed="false"] {
+  text-decoration: line-through;
+  color: var(--misp-muted);
+}
+
+#galaxy-legend button::before {
   content: "";
   width: .55rem;
   height: .55rem;
   flex-shrink: 0;
   border-radius: 50%;
   background: var(--galaxy-color);
+}
+
+#galaxy-legend button[aria-pressed="false"]::before {
+  background: transparent;
+  border: 2px solid var(--galaxy-color);
 }
 
 #network {

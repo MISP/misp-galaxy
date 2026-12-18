@@ -1,5 +1,6 @@
 from modules.universe import Universe
 from modules.catalog import write_search_index
+from modules.explorer import write_explorer
 from modules.site import IndexSite, StatisticsSite
 from utils.helper import generate_relations_table, relationship_colors
 
@@ -102,7 +103,8 @@ if __name__ == "__main__":
     index = IndexSite(SITE_PATH)
     index.add_content(
         "# MISP Galaxy\n\nExplore threat actors, software, techniques and other public clusters "
-        "that can be attached to events and attributes in [MISP](https://www.misp-project.org/).\n"
+        "that can be attached to events and attributes in [MISP](https://www.misp-project.org/).\n\n"
+        "[Explore the relationship graph](./graph.md)\n"
     )
     galaxies = sorted(universe.galaxies.values(), key=lambda galaxy: galaxy.galaxy_name.casefold())
     index.add_toc(galaxies)
@@ -142,6 +144,7 @@ if __name__ == "__main__":
     statistics.write_entry()
 
     colors = relationship_colors(galaxies)
+    write_explorer(SITE_PATH, universe, colors)
     for galaxy in universe.galaxies.values():
         galaxy.write_entry(SITE_PATH)
 

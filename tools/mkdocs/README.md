@@ -65,9 +65,11 @@ direct relationship table lists every incoming and outgoing link and
 remains usable without JavaScript.
 
 The [Pivotick](https://github.com/Pivotick/Pivotick) graph reads that table.
-The legend lists the galaxies currently visible. Each galaxy keeps its
-color across pages in a build. The larger outlined node is the starting
-cluster, and gray marks unavailable clusters.
+Select a galaxy in the legend to hide or show its nodes and connecting edges.
+The legend remembers hidden galaxies while you page through or expand the
+graph. **Reset** shows all galaxies again. These toggles leave the table
+unchanged. Each galaxy keeps its color across pages in a build. The larger
+outlined node is the starting cluster, and gray marks unavailable clusters.
 
 Search by cluster name, galaxy or UUID, or filter by direction and relation
 type. The graph shows 12 matching relationships at a time. Select a node
@@ -75,7 +77,28 @@ and choose **Show connections** to preview up to 12 more links from its
 static relationship page. **Explore relationships** opens that page with
 its full table. No graph API or external service is needed.
 
-Only the relationship template loads Pivotick. The files under
+### Global relationship graph
+
+Open **Explore the relationship graph** on the home page to see the full
+network at `/graph/`. Choose a galaxy and optionally enter a cluster name
+or UUID. The graph includes incoming and outgoing relationships for matching
+clusters, including neighbors in other galaxies. Copy the URL to share this
+selection. **Reset** returns to the full network.
+
+Graphs with more than 100 nodes start grouped by galaxy. Use **Simplify**
+to change grouping, or narrow the selection before expanding a large graph.
+Use **Data table** to inspect individual edges and export CSV or JSON, even
+when nodes are grouped. **Export** saves the whole graph or the visible area
+as PNG, JPEG or SVG. Use **Pivot** → **MISP relationships** on selected nodes
+to find more neighbors. Edits and notes are local to the current view and
+reset when you change the selection with **Explore** or reload the page.
+
+The global page loads the generated `relationships.json` file. **All data
+(JSON)** downloads this index regardless of the current selection. Each edge
+stores the source and target offsets in the nodes array and a relationship
+type. Unavailable targets retain their UUID and have a null galaxy.
+
+Only the two relationship graph templates load Pivotick. The files under
 `site/docs/01_attachements/modules/pivotick/` come from the MIT-licensed
 `pivotick@3.1.0` npm package. To update them, copy `dist/pivotick.iife.js`
 as `pivotick.min.js`, `dist/pivotick.css` as `pivotick.min.css`, and `LICENSE`.

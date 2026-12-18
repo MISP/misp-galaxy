@@ -1,0 +1,39 @@
+{% extends "main.html" %}
+
+{% block styles %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ '01_attachements/modules/pivotick/pivotick.min.css' | url }}">
+  <link rel="stylesheet" href="{{ '01_attachements/stylesheets/explorer.css' | url }}">
+{% endblock %}
+
+{% block container %}
+  <div id="explorer" class="md-content" data-md-component="content" data-root="{{ '.' | url }}">
+    <div class="explorer-bar">
+      <h1>Relationship graph</h1>
+      <form id="scope" role="search">
+        <select name="galaxy" aria-label="Galaxy" disabled><option value="">All galaxies</option></select>
+        <input type="search" name="cluster" list="cluster-names" aria-label="Cluster name or UUID" placeholder="Cluster name or UUID">
+        <datalist id="cluster-names"></datalist>
+        <button type="submit" disabled>Explore</button>
+        <button type="reset">Reset</button>
+      </form>
+    </div>
+    <div class="explorer-summary">
+      <span role="status">Loading relationships…</span>
+      <span id="focus"></span>
+      <div class="explorer-actions">
+        <button id="rows" disabled>Data table</button>
+        <a href="{{ 'relationships.json' | url }}" download>All data (JSON)</a>
+      </div>
+    </div>
+    <noscript>Enable JavaScript to explore relationships or use the data download.</noscript>
+    <div id="global-network" aria-label="MISP galaxy relationship graph"></div>
+    <p>Large graphs start grouped by galaxy. Use Simplify to change grouping or the data table to inspect and export individual relationships. Changes stay in your browser and reset when you explore another selection.</p>
+  </div>
+{% endblock %}
+
+{% block scripts %}
+  {{ super() }}
+  <script src="{{ '01_attachements/modules/pivotick/pivotick.min.js' | url }}"></script>
+  <script src="{{ '01_attachements/javascripts/explorer.js' | url }}"></script>
+{% endblock %}
