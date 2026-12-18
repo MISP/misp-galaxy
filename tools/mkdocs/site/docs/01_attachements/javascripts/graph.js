@@ -2,6 +2,7 @@ document$.subscribe(function () {
 
     const NODE_RADIUS = 8;
     // const NODE_COLOR = "#69b3a2";
+    const galaxyClass = name => "galaxy-" + name.replace(/\s+/g, "-");
     const Parent_Node_COLOR = "#ff0000";
 
 
@@ -117,7 +118,7 @@ document$.subscribe(function () {
             tooltip.transition()
                 .duration(200)
                 .style("opacity", .9);
-            tooltip.html(d.id)
+            tooltip.text(d.id)
                 .style("left", (event.pageX) + "px")
                 .style("top", (event.pageY - 28) + "px");
             node.style("opacity", 0.1);
@@ -125,7 +126,7 @@ document$.subscribe(function () {
             d3.select(this)
                 .attr("r", parseFloat(d3.select(this).attr("r")) + 5)
                 .style("opacity", 1);
-            d3.selectAll(".legend-text.galaxy-" + d.galaxy.replace(/\s+/g, '-').replace(/[\s.]/g, '-'))
+            d3.selectAll(".legend-text." + CSS.escape(galaxyClass(d.galaxy)))
                 .style("font-weight", "bold")
                 .style("font-size", "14px");
             link.filter(l => l.source.id === d.id || l.target.id === d.id)
@@ -145,7 +146,7 @@ document$.subscribe(function () {
                 node.style("opacity", 1);
                 link.style("opacity", 1);
                 d3.select(this).attr("r", d => d.id === Parent_Node.id ? NODE_RADIUS + 5 : NODE_RADIUS);
-                d3.selectAll(".legend-text.galaxy-" + d.galaxy.replace(/\s+/g, '-').replace(/[\s.]/g, '-'))
+                d3.selectAll(".legend-text." + CSS.escape(galaxyClass(d.galaxy)))
                     .style("font-weight", "normal")
                     .style("font-size", "12px");
                 link.filter(l => l.source.id === d.id || l.target.id === d.id)
@@ -153,7 +154,7 @@ document$.subscribe(function () {
                 node.filter(n => n.id === d.id || links.some(l => (l.source.id === d.id && l.target.id === n.id) || (l.target.id === d.id && l.source.id === n.id)));
             })
             .on("dblclick", function (event, d) {
-                location.href = d.path;
+                if (d.path) location.href = d.path;
             });
 
         // Define drag behavior
@@ -227,7 +228,7 @@ document$.subscribe(function () {
             .style("text-anchor", "start")
             .style("fill", "grey")
             .style("font-size", "12px")
-            .attr("class", d => "legend-text galaxy-" + d.name.replace(/\s+/g, '-').replace(/[\s.]/g, '-'))
+            .attr("class", d => "legend-text " + galaxyClass(d.name))
             .text(d => d.name.length > maxCharLength ? d.name.substring(0, maxCharLength) + "..." : d.name)
             .on("mouseover", mouseoverEffect)
             .on("mouseout", mouseoutEffect);
@@ -238,7 +239,7 @@ document$.subscribe(function () {
             link.style("opacity", 0.1);
 
             // Highlight elements associated with the hovered galaxy
-            svg.selectAll(".galaxy-" + d.name.replace(/\s+/g, '-').replace(/[\s.]/g, '-'))
+            svg.selectAll("." + CSS.escape(galaxyClass(d.name)))
                 .each(function () {
                     d3.select(this).style("opacity", 1); // Increase opacity for related elements
                 });
@@ -247,7 +248,7 @@ document$.subscribe(function () {
             tooltip.transition()
                 .duration(200)
                 .style("opacity", .9);
-            tooltip.html(d.name)
+            tooltip.text(d.name)
                 .style("left", (event.pageX) + "px")
                 .style("top", (event.pageY - 28) + "px");
         }
@@ -281,7 +282,8 @@ document$.subscribe(function () {
             }));
 
         let header = document.querySelector('h1').textContent;
-        const Parent_Node = nodes.find(node => node.id.includes(header));
+        const uuid = header.match(/\(([a-f0-9-]{36})\)\s*$/i)?.[1];
+        const Parent_Node = nodes.find(node => uuid && node.id.endsWith(uuid + ')')) || nodes[0];
 
         var links = data.map(d => ({ source: d.source, target: d.target }));
 
@@ -329,7 +331,7 @@ document$.subscribe(function () {
             .attr("fill", function (d, i) {
                 return d.id === Parent_Node.id ? Parent_Node_COLOR : colorScale(d.galaxy);
             })
-            .attr("class", d => "node galaxy-" + d.galaxy.replace(/\s+/g, '-').replace(/[\s.]/g, '-'));
+            .attr("class", d => "node " + galaxyClass(d.galaxy));
 
         initializeNodeInteractions(node, link, tooltip, simulation, links, Parent_Node, NODE_RADIUS);
         createGalaxyColorLegend(svg, width, galaxies, colorScale, node, link, tooltip);
@@ -366,7 +368,7 @@ document$.subscribe(function () {
                             .attr("fill", function (d, i) {
                                 return d.id === Parent_Node.id ? Parent_Node_COLOR : colorScale(d.galaxy);
                             })
-                            .attr("class", d => "node galaxy-" + d.galaxy.replace(/\s+/g, '-').replace(/[\s.]/g, '-')),
+                            .attr("class", d => "node " + galaxyClass(d.galaxy)),
                         update => update,
                         exit => exit.remove()
                     );
@@ -402,7 +404,7 @@ document$.subscribe(function () {
         var graphHeader = table.querySelector("th.graph");
         if (graphHeader) {
             var tf = new TableFilter(table, {
-                base_path: "../../../../01_attachements/modules/tablefilter/",
+                base_path: "../../../01_attachements/modules/tablefilter/",
                 highlight_keywords: true,
                 col_1: "checklist",
                 col_3: "checklist",

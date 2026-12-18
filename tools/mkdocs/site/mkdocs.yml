@@ -1,10 +1,11 @@
-site_name: MISP galaxy 
+site_name: MISP Galaxy
 site_url: https://misp-galaxy.org
 site_description: The public knowledge base of MISP galaxy - for threat intelligence, intelligence, cybersecurity models and information sharing. 
 copyright: Copyright &copy; 2015 - 2025 MISP Project - License for the <a href="https://github.com/MISP/misp-galaxy">MISP galaxy</a> is CC0 or 2-clause BSD. 
 #repo_url: https://github.com/MISP/misp-galaxy  - wtf is mkdocs searching for the master branch
 theme:
   name: material
+  font: false
   icon:
     admonition:
       note: octicons/tag-16
@@ -21,8 +22,6 @@ theme:
       quote: octicons/quote-16
   features:
     - navigation.footer
-    - navigation.instant.preview
-    - navigation.instant.prefetch
     - navigation.top
   palette:
 
@@ -66,20 +65,19 @@ extra:
   generator: false
 
 extra_javascript:
-  - 01_attachements/javascripts/graph.js
-  - 01_attachements/javascripts/statistics.js
   - 01_attachements/modules/d3.min.js
   - 01_attachements/modules/tablefilter/tablefilter.js
-  - 01_attachements/javascripts/navigation.js
+  - 01_attachements/javascripts/graph.js
+  - 01_attachements/javascripts/statistics.js
+  - 01_attachements/javascripts/catalog.js
 
 extra_css:
   - 01_attachements/stylesheets/graph.css
-  - 01_attachements/stylesheets/buttons.css
-  - 01_attachements/stylesheets/navigation.css
+  - 01_attachements/stylesheets/misp.css
 
 plugins:
-#  - search
-  - rss
+  - rss:
+      match_path: '^(?!.*\/relations\/).*\.md$'
   - awesome-pages
     #- git-committers:
 #    branch: main
