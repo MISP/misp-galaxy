@@ -1,3 +1,4 @@
+import json
 import operator
 from html import escape
 
@@ -38,10 +39,8 @@ def create_pie_chart(sector, unit, values):
     return chart
 
 
-def cluster_transform_to_link(cluster, uuid=False, root="../../"):
+def cluster_transform_to_link(cluster, root="../../"):
     label = link_label(cluster.value)
-    if uuid:
-        label = f"{label} ({cluster.uuid})"
     return f"[{label}]({root}{cluster.galaxy.slug}/index.md#cluster-{cluster.uuid})"
 
 
@@ -49,12 +48,21 @@ def galaxy_transform_to_link(galaxy, root="../../"):
     return f"[{link_label(galaxy.galaxy_name)}]({root}{galaxy.slug}/index.md)"
 
 
-def generate_relations_table(cluster, relationships):
-    markdown = f"{galaxy_transform_to_link(cluster.galaxy)} / {cluster_transform_to_link(cluster)}\n\n"
-    markdown += f"# {link_label(cluster.value)} ({cluster.uuid})\n\n"
-    markdown += "## Direct relationships\n\n"
-    markdown += "| Direction | Type | Cluster | Galaxy |\n"
-    markdown += "| --- | --- | --- | --- |\n"
+def generate_relations_table(cluster):
+    metadata = {
+        "template": "relationships.html",
+        "title": f"{cluster.value} relationships",
+        "cluster": cluster.value,
+        "uuid": cluster.uuid,
+        "galaxy": cluster.galaxy.galaxy_name,
+        "slug": cluster.galaxy.slug,
+    }
+    markdown = "---\n"
+    for key, value in metadata.items():
+        markdown += f"{key}: {json.dumps(value, ensure_ascii=False)}\n"
+    markdown += "---\n\n## Direct relationships\n\n"
+    markdown += "| Direction | Type | Cluster | Galaxy | Relationships |\n"
+    markdown += "| --- | --- | --- | --- | --- |\n"
     for direction, neighbors in (
         ("Outgoing", cluster.outbound_relationships),
         ("Incoming", cluster.inbound_relationships),
@@ -65,23 +73,10 @@ def generate_relations_table(cluster, relationships):
             if neighbor.galaxy:
                 target_label = cluster_transform_to_link(neighbor)
                 galaxy = galaxy_transform_to_link(neighbor.galaxy)
+                explore = f"[Explore](../../{neighbor.galaxy.slug}/relations/{neighbor.uuid}.md)"
             else:
                 target_label = f"`{neighbor.uuid}`"
                 galaxy = "Unavailable"
-            markdown += f"| {direction} | {link_label(types)} | {target_label} | {galaxy} |\n"
-
-    if not relationships:
-        return markdown
-
-    markdown += "\n## Relationship graph\n\n"
-    markdown += "This preview shows up to 60 outgoing links within two hops. Follow a cluster link to explore further.\n\n"
-    markdown += "|Cluster A | Galaxy A | Cluster B | Galaxy B | Level { .graph } |\n"
-    markdown += "| --- | --- | --- | --- | --- |\n"
-    for from_cluster, to_cluster, level in relationships:
-        from_galaxy = from_cluster.galaxy
-        if to_cluster.galaxy:
-            to_galaxy = to_cluster.galaxy
-            markdown += f"{cluster_transform_to_link(from_cluster, uuid=True)} | {galaxy_transform_to_link(from_galaxy)} | {cluster_transform_to_link(to_cluster, uuid=True)} | {galaxy_transform_to_link(to_galaxy)} | {level}\n"
-        else:
-            markdown += f"{cluster_transform_to_link(from_cluster, uuid=True)} | {galaxy_transform_to_link(from_galaxy)} | {to_cluster.value} ({to_cluster.uuid}) | Unknown | {level}\n"
+                explore = "—"
+            markdown += f"| {direction} | {link_label(types)} | {target_label} | {galaxy} | {explore} |\n"
     return markdown

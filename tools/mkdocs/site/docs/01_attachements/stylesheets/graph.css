@@ -1,30 +1,132 @@
-.tooltip {
-    position: absolute;
-    text-align: center;
-    padding: 8px;
-    background: lightgrey;
-    border: 0px;
-    border-radius: 4px;
-    pointer-events: none;
-    color: black;
+.relationships > h1 {
+  margin: .4em 0;
 }
 
-.svg-container {
-    display: inline-block;
-    position: relative;
-    width: 100%;
-    padding-bottom: 100%;
-    vertical-align: top;
-    overflow: hidden;
+.relationships > code {
+  margin-inline-start: .5em;
+  color: var(--misp-muted);
+  overflow-wrap: anywhere;
 }
 
-.svg-content {
-    display: inline-block;
-    position: absolute;
-    top: 0;
-    left: 0;
+#relationship-graph {
+  margin-block: 1rem;
+  border: 1px solid var(--misp-border);
+  border-radius: .45rem;
+  background: var(--misp-surface);
+  font-size: .75rem;
 }
 
-.md-typeset__table {
-    width: 100%;
+.relation-controls, .relation-summary, #selection:not([hidden]) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .55rem;
+  padding: .65rem .8rem;
+}
+
+.relation-controls input, .relation-controls select, :is(.relation-controls, .relation-summary, #selection) button {
+  min-width: 0;
+  max-width: 100%;
+  padding: .35rem .55rem;
+  border: 1px solid var(--misp-border);
+  border-radius: .25rem;
+  background: var(--md-default-bg-color);
+  color: var(--misp-ink);
+  font: inherit;
+}
+
+.relation-controls input {
+  flex: 1 1 14rem;
+}
+
+.relation-controls input::placeholder, .relation-summary, #selection {
+  color: var(--misp-muted);
+}
+
+:is(.relation-controls, .relation-summary, #selection) button {
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  color: var(--misp-accent);
+}
+
+:is(.relation-controls, .relation-summary, #selection) button:hover {
+  background: var(--misp-active);
+}
+
+.relation-summary {
+  padding-top: 0;
+}
+
+.relation-summary > a, #selection > a:first-of-type {
+  margin-inline-start: auto;
+}
+
+#network {
+  height: clamp(20rem, 53vh, 34rem);
+  border-block: 1px solid var(--misp-border);
+  background: var(--md-default-bg-color);
+}
+
+#selection strong {
+  color: var(--misp-ink);
+  overflow-wrap: anywhere;
+}
+
+.md-typeset .relationships table:not([class]) {
+  width: 100%;
+}
+
+.md-typeset .relationships table:not([class]) th {
+  background: var(--misp-active);
+}
+
+.relationships tr[hidden] {
+  display: none;
+}
+
+/* Material resets SVG height to auto, which collapses the drawing area. */
+#network svg.pvt-canvas-element {
+  height: 100%;
+}
+
+#network .pvt-node-label {
+  font-weight: 600;
+  fill: var(--misp-ink);
+}
+
+#network .pvt-node-label-group rect {
+  fill: var(--misp-active);
+}
+
+@media (max-width: 40em) {
+  .relationships > code {
+    display: block;
+    margin: .25rem 0;
+  }
+
+  .relation-controls input {
+    flex-basis: 100%;
+  }
+
+  .relation-controls select {
+    flex: 1;
+    padding-inline: .2rem;
+  }
+
+  .relation-controls, .relation-summary {
+    font-size: .7rem;
+  }
+
+  #network .pvt-graphnavigation-elements {
+    flex-direction: row;
+  }
+
+  .relation-controls, .relation-summary, #selection:not([hidden]) {
+    padding-inline: .5rem;
+    gap: .35rem;
+  }
+
+  #network {
+    height: 21rem;
+  }
 }

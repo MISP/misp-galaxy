@@ -61,8 +61,20 @@ The generator writes `galaxy-search.json` alongside the pages. The directory
 and galaxy pages search this file in the browser by name, alias, external ID,
 or UUID. Relationship pages list incoming and outgoing links with their
 MISP relation types and link to clusters using UUID-based anchors. The
-relationship graph previews up to 60 outgoing links within two hops. The
-direct relationship table lists every incoming and outgoing link.
+direct relationship table lists every incoming and outgoing link and
+remains usable without JavaScript.
+
+The [Pivotick](https://github.com/Pivotick/Pivotick) graph reads that table.
+Search by cluster name, galaxy or UUID, or filter by direction and relation
+type. The graph shows 12 matching relationships at a time. Select a node
+and choose **Show connections** to preview up to 12 more links from its
+static relationship page. **Explore relationships** opens that page with
+its full table. No graph API or external service is needed.
+
+Only the relationship template loads Pivotick. The files under
+`site/docs/01_attachements/modules/pivotick/` come from the MIT-licensed
+`pivotick@3.1.0` npm package. To update them, copy `dist/pivotick.iife.js`
+as `pivotick.min.js`, `dist/pivotick.css` as `pivotick.min.css`, and `LICENSE`.
 
 On galaxy pages, the table of contents shares the navigation sidebar.
 Matrices wrap to fit the screen. Each phase shows its cluster count and

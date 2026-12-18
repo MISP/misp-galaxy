@@ -19,7 +19,7 @@ GALAXY_PATH = "../../galaxies"
 
 def write_relations_table(cluster, path):
     with open(os.path.join(path, f"{cluster.uuid}.md"), "w", encoding="utf-8") as page:
-        page.write(generate_relations_table(cluster, universe.graph_relationships(cluster)))
+        page.write(generate_relations_table(cluster))
 
 
 def get_deprecated_galaxy_files():

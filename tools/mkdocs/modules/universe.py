@@ -1,11 +1,6 @@
 from modules.galaxy import Galaxy
 from modules.cluster import Cluster
 
-from collections import deque
-
-GRAPH_DEPTH = 2
-GRAPH_EDGE_LIMIT = 60
-
 
 class Universe:
     def __init__(self):
@@ -57,18 +52,3 @@ class Universe:
                 )
                 self.private_clusters[cluster_b_id] = cluster_b
         cluster_a.add_outbound_relationship(cluster_b, relation_type)
-
-    def graph_relationships(self, start_cluster):
-        visited = {start_cluster}
-        queue = deque([(start_cluster, 0)])
-        relationships = []
-        while queue:
-            source, level = queue.popleft()
-            for target in sorted(source.outbound_relationships, key=lambda cluster: (cluster.value.casefold(), cluster.uuid)):
-                relationships.append((source, target, level + 1))
-                if len(relationships) == GRAPH_EDGE_LIMIT:
-                    return relationships
-                if level + 1 < GRAPH_DEPTH and target.galaxy and target not in visited:
-                    visited.add(target)
-                    queue.append((target, level + 1))
-        return relationships
