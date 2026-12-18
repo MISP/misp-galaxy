@@ -22,7 +22,7 @@
   --misp-active: #264852;
 }
 
-[data-md-color-scheme] {
+[data-md-color-scheme][data-md-color-primary] {
   --md-default-fg-color: var(--misp-ink);
   --md-default-fg-color--light: var(--misp-muted);
   --md-primary-fg-color: var(--misp-surface);
@@ -35,8 +35,65 @@
   border-block: 1px solid var(--misp-border);
 }
 
+.md-grid {
+  max-width: 84rem;
+}
+
+.md-main__inner {
+  margin-top: .6rem;
+}
+
+.md-content__inner > p:first-child {
+  margin-top: 0;
+}
+
+/* Keep the other galaxies within reach even on pages with thousands of headings. */
+@media screen and (min-width: 76.25em) {
+  .md-nav--secondary {
+    max-height: 36vh;
+    overflow-y: auto;
+    border-bottom: 1px solid var(--misp-border);
+  }
+}
+
+.md-header__button.md-logo {
+  display: block;
+  padding: .2rem;
+}
+
+.md-header__button.md-logo img, .md-nav__button.md-logo img {
+  width: auto;
+  height: 1.65rem;
+}
+
+[data-md-color-scheme="slate"] .md-logo {
+  background: #fff;
+  border-radius: .2rem;
+}
+
+/* The wordmark already includes the site name. Keep the scrolling page title. */
+.md-header__topic:first-child {
+  visibility: hidden;
+}
+
 .md-typeset {
   line-height: 1.65;
+}
+
+.md-typeset__table {
+  width: 100%;
+}
+
+.md-typeset > p {
+  max-width: 85ch;
+}
+
+.md-typeset h1 {
+  margin-bottom: .6em;
+}
+
+.md-typeset .galaxy-search + h2 {
+  margin-top: 1em;
 }
 
 .md-typeset h1, .md-typeset h2, .md-typeset h3 {
@@ -103,6 +160,14 @@ p:has(> .cluster-anchor:target) + h2 {
   flex: 0 1 11rem;
 }
 
+@media (min-width: 45em) {
+  .galaxy-search[data-scope] label {
+    grid-template-columns: auto 1fr;
+    gap: .75rem;
+    align-items: center;
+  }
+}
+
 .galaxy-search-controls input, .galaxy-search-controls select {
   width: 100%;
   min-height: 2rem;
@@ -113,6 +178,10 @@ p:has(> .cluster-anchor:target) + h2 {
   color: var(--misp-ink);
   font: inherit;
   font-weight: 400;
+}
+
+.galaxy-search-controls input::placeholder {
+  color: var(--misp-muted);
 }
 
 .galaxy-search [role="status"], .galaxy-search-results span, .galaxy-directory span {
@@ -163,4 +232,68 @@ p:has(> .cluster-anchor:target) + h2 {
 
 .galaxy-directory span, .galaxy-search-results span {
   display: block;
+}
+
+.galaxy-matrix {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: .6rem;
+  align-items: start;
+  font-size: .75rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.matrix-phase {
+  border: 1px solid var(--misp-border);
+  border-radius: .35rem;
+}
+
+.matrix-phase > strong {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .4rem;
+  padding: .5rem .6rem;
+  border-radius: .35rem .35rem 0 0;
+  background: var(--misp-active);
+}
+
+.matrix-phase > strong span {
+  padding: .05rem .35rem;
+  border-radius: 1rem;
+  background: var(--md-default-bg-color);
+  color: var(--misp-muted);
+  font-size: .65rem;
+}
+
+.md-typeset .matrix-phase ul {
+  list-style: none;
+  margin: 0;
+}
+
+@media screen {
+  .matrix-phase ul {
+    max-height: min(14rem, 50vh);
+    overflow-y: auto;
+  }
+}
+
+.md-typeset .matrix-phase ul li {
+  margin: 0;
+  border-top: 1px solid var(--misp-border);
+}
+
+.matrix-phase a {
+  display: block;
+  padding: .45rem .6rem;
+}
+
+.matrix-phase a:hover, .matrix-phase a:focus-visible {
+  background: var(--misp-surface);
+}
+
+.md-typeset .matrix-phase :focus-visible {
+  outline: 2px solid var(--misp-accent);
+  outline-offset: -2px;
 }
