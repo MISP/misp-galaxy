@@ -3,6 +3,7 @@
     if (!panel || !window.Pivotick) return;
 
     const canvas = panel.querySelector("#network");
+    const legend = panel.querySelector("#galaxy-legend");
     const selection = panel.querySelector("#selection");
     const search = panel.querySelector("input");
     const [direction, type] = panel.querySelectorAll("select");
@@ -25,6 +26,7 @@
             const id = href ? href.split("#cluster-")[1] : label;
             const node = {
                 id, label, galaxy: galaxy.textContent.trim(),
+                color: galaxy.querySelector("a")?.dataset.color ?? "#808b98",
                 url: href && new URL(href, base).href,
                 explore: path && new URL(path, base).href
             };
@@ -34,10 +36,12 @@
 
     const rows = readRows(document, location.href);
     const originLink = document.querySelector("#origin");
+    const originGalaxy = document.querySelector("#origin-galaxy");
     const origin = {
         id: originLink.hash.slice("#cluster-".length),
         label: document.querySelector(".relationships h1").textContent,
-        galaxy: document.querySelector("#origin-galaxy").textContent,
+        galaxy: originGalaxy.textContent,
+        color: originGalaxy.dataset.color,
         url: originLink.href
     };
 
@@ -116,9 +120,21 @@
         return document.body.dataset.mdColorScheme === "slate" ? "dark" : "light";
     }
 
+    function showLegend(nodes) {
+        const galaxies = new Map(nodes.map(({ data }) => [data.galaxy, data.color]));
+        legend.replaceChildren();
+        for (const [name, color] of galaxies) {
+            const item = document.createElement("li");
+            item.style.setProperty("--galaxy-color", color);
+            item.textContent = name;
+            legend.append(item);
+        }
+    }
+
     function draw(data) {
         graph?.destroy();
         canvas.replaceChildren();
+        showLegend(data.nodes);
         graph = new Pivotick(canvas, data, {
             isDirected: true,
             UI: {
@@ -129,7 +145,8 @@
                 minLabelFontSize: 6,
                 defaultNodeStyle: {
                     size: node => node.id === origin.id ? 22 : 14,
-                    color: node => node.id === origin.id ? "#db7317" : "#00839b",
+                    color: node => node.getData().color,
+                    strokeColor: node => node.id === origin.id ? "var(--misp-ink)" : "var(--md-default-bg-color)",
                     text: node => node.getData().label,
                     textColor: "var(--misp-ink)", textVerticalShift: -1.35,
                     textMaxWidth: canvas.clientWidth > 640 ? 165 : 106, textFontSize: 16
@@ -163,6 +180,7 @@
         next.hidden = offset + visibleRows.length >= matches.length;
         const summary = panel.querySelector('[role="status"]');
         canvas.hidden = !visibleRows.length;
+        legend.hidden = !visibleRows.length;
         selection.hidden = !visibleRows.length;
         summary.textContent = visibleRows.length
             ? `Showing ${offset + 1}–${offset + visibleRows.length} of ${matches.length} relationships`

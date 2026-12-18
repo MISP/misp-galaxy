@@ -65,6 +65,10 @@ direct relationship table lists every incoming and outgoing link and
 remains usable without JavaScript.
 
 The [Pivotick](https://github.com/Pivotick/Pivotick) graph reads that table.
+The legend lists the galaxies currently visible. Each galaxy keeps its
+color across pages in a build. The larger outlined node is the starting
+cluster, and gray marks unavailable clusters.
+
 Search by cluster name, galaxy or UUID, or filter by direction and relation
 type. The graph shows 12 matching relationships at a time. Select a node
 and choose **Show connections** to preview up to 12 more links from its

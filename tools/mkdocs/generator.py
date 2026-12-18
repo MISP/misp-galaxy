@@ -1,7 +1,7 @@
 from modules.universe import Universe
 from modules.catalog import write_search_index
 from modules.site import IndexSite, StatisticsSite
-from utils.helper import generate_relations_table
+from utils.helper import generate_relations_table, relationship_colors
 
 import json
 import os
@@ -17,9 +17,9 @@ SITE_PATH = "./site/docs"
 GALAXY_PATH = "../../galaxies"
 
 
-def write_relations_table(cluster, path):
+def write_relations_table(cluster, path, colors):
     with open(os.path.join(path, f"{cluster.uuid}.md"), "w", encoding="utf-8") as page:
-        page.write(generate_relations_table(cluster))
+        page.write(generate_relations_table(cluster, colors))
 
 
 def get_deprecated_galaxy_files():
@@ -141,6 +141,7 @@ if __name__ == "__main__":
     )
     statistics.write_entry()
 
+    colors = relationship_colors(galaxies)
     for galaxy in universe.galaxies.values():
         galaxy.write_entry(SITE_PATH)
 
@@ -158,6 +159,6 @@ if __name__ == "__main__":
 
         for cluster in galaxy.clusters.values():
             if cluster.outbound_relationships or cluster.inbound_relationships:
-                write_relations_table(cluster, relation_path)
+                write_relations_table(cluster, relation_path, colors)
 
     print(f"Finished in {time.time() - start_time} seconds")

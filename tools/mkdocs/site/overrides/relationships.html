@@ -9,7 +9,7 @@
 {% block content %}
   {% set galaxy = (page.meta.slug ~ '/') | url %}
   <div class="relationships">
-    <a id="origin-galaxy" href="{{ galaxy | e }}">{{ page.meta.galaxy | e }}</a> / Relationships
+    <a id="origin-galaxy" href="{{ galaxy | e }}" data-color="{{ page.meta.color | e }}">{{ page.meta.galaxy | e }}</a> / Relationships
     <h1>{{ page.meta.cluster | e }}</h1>
     <a id="origin" href="{{ galaxy | e }}#cluster-{{ page.meta.uuid | e }}">View cluster</a>
     <code>{{ page.meta.uuid | e }}</code>
@@ -34,6 +34,7 @@
         <button type="button" id="collapse" hidden>Collapse</button>
         <a href="#direct-relationships">View table ↓</a>
       </div>
+      <ul id="galaxy-legend" aria-label="Galaxies in the graph"></ul>
       <div id="network" aria-label="Interactive directed graph"></div>
       <div id="selection" aria-live="polite"></div>
     </section>

@@ -61,6 +61,36 @@
   margin-inline-start: auto;
 }
 
+#galaxy-legend:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem .9rem;
+  max-height: 5rem;
+  overflow: auto;
+  margin: 0;
+  padding: .4rem .8rem;
+  border-top: 1px solid var(--misp-border);
+  background: var(--md-default-bg-color);
+  font-size: .68rem;
+}
+
+#galaxy-legend li {
+  display: flex;
+  align-items: center;
+  gap: .3rem;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+#galaxy-legend li::before {
+  content: "";
+  width: .55rem;
+  height: .55rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--galaxy-color);
+}
+
 #network {
   height: clamp(20rem, 53vh, 34rem);
   border-block: 1px solid var(--misp-border);

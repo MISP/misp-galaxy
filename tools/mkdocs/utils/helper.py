@@ -1,6 +1,16 @@
 import json
 import operator
+from collections import defaultdict
 from html import escape
+from itertools import count
+
+
+GALAXY_COLORS = (
+    "#008596", "#4267ce", "#c64870", "#dc7216", "#329558", "#ae579c",
+    "#8054c4", "#957035", "#2588bf", "#b74740", "#789329", "#207866",
+    "#53629a", "#a6522a", "#b38600", "#ba4986", "#648398", "#558274",
+    "#c44353", "#5a65ac", "#5e922e",
+)
 
 
 def get_top_x(dict, x, big_to_small=True):
@@ -48,13 +58,44 @@ def galaxy_transform_to_link(galaxy, root="../../"):
     return f"[{link_label(galaxy.galaxy_name)}]({root}{galaxy.slug}/index.md)"
 
 
-def generate_relations_table(cluster):
+def relationship_colors(galaxies):
+    """Keep a galaxy's color across pages, reusing colors only for disjoint views."""
+    neighbors = {
+        cluster: cluster.inbound_relationships | cluster.outbound_relationships
+        for galaxy in galaxies
+        for cluster in galaxy.clusters.values()
+        if cluster.inbound_relationships or cluster.outbound_relationships
+    }
+    groups = {
+        cluster: {cluster.galaxy} | {node.galaxy for node in nodes if node.galaxy}
+        for cluster, nodes in neighbors.items()
+    }
+    # A view can include the direct group plus one expanded neighbor's group.
+    conflicts = defaultdict(set)
+    for cluster, group in groups.items():
+        expanded = group.union(*(groups[node] for node in neighbors[cluster] if node.galaxy))
+        for galaxy in group:
+            conflicts[galaxy].update(expanded)
+
+    # Assign the most constrained galaxies first, breaking ties by slug.
+    slots = {}
+    for galaxy in sorted(conflicts, key=lambda g: (-len(conflicts[g]), g.slug)):
+        used = {slots.get(other) for other in conflicts[galaxy]}
+        slots[galaxy] = next(i for i in count() if i not in used)
+    return {
+        galaxy: GALAXY_COLORS[i] if i < len(GALAXY_COLORS) else f"hsl({i * 137.5} 60% 43%)"
+        for galaxy, i in slots.items()
+    }
+
+
+def generate_relations_table(cluster, colors):
     metadata = {
         "template": "relationships.html",
         "title": f"{cluster.value} relationships",
         "cluster": cluster.value,
         "uuid": cluster.uuid,
         "galaxy": cluster.galaxy.galaxy_name,
+        "color": colors[cluster.galaxy],
         "slug": cluster.galaxy.slug,
     }
     markdown = "---\n"
@@ -73,6 +114,7 @@ def generate_relations_table(cluster):
             if neighbor.galaxy:
                 target_label = cluster_transform_to_link(neighbor)
                 galaxy = galaxy_transform_to_link(neighbor.galaxy)
+                galaxy += f'{{ data-color="{colors[neighbor.galaxy]}" }}'
                 explore = f"[Explore](../../{neighbor.galaxy.slug}/relations/{neighbor.uuid}.md)"
             else:
                 target_label = f"`{neighbor.uuid}`"
