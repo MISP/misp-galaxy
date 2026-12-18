@@ -120,22 +120,26 @@ p:has(> .cluster-anchor:target) + h2 {
   font-size: .75rem;
 }
 
-.galaxy-search [role="status"]:empty, .galaxy-search-results:empty {
+.galaxy-search [role="status"] {
+  margin-bottom: 0;
+}
+
+.galaxy-search [role="status"]:empty, .md-typeset ul.galaxy-search-results:empty {
   display: none;
 }
 
-.md-typeset .galaxy-directory, .md-typeset .galaxy-search-results {
+.md-typeset ul.galaxy-directory, .md-typeset ul.galaxy-search-results {
   list-style: none;
   margin-left: 0;
 }
 
-.md-typeset .galaxy-directory {
+.md-typeset ul.galaxy-directory {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
   gap: .55rem;
 }
 
-.md-typeset .galaxy-directory li, .md-typeset .galaxy-search-results li {
+.md-typeset ul.galaxy-directory > li, .md-typeset ul.galaxy-search-results > li {
   margin: 0;
 }
 
