@@ -5,6 +5,7 @@ from utils.helper import generate_relations_table
 
 import json
 import os
+import shutil
 import time
 import sys
 
@@ -95,6 +96,8 @@ if __name__ == "__main__":
     # Write output
     if not os.path.exists(SITE_PATH):
         os.mkdir(SITE_PATH)
+
+    shutil.copy("../../doc/images/misp-galaxy-logo.png", SITE_PATH)
 
     index = IndexSite(SITE_PATH)
     index.add_content(

@@ -67,6 +67,9 @@ class Cluster:
     def _create_description_entry(self):
         entry = ""
         if self.description:
+            # Rule examples include literal HTML and Markdown image syntax.
+            if self.galaxy.slug == "agent-threat-rules":
+                return f"<p>{escape(self.description)}</p>\n\n"
             entry += RAW_TEXT_MARKUP.sub("&lt;", self.description) + "\n"
         return entry
 

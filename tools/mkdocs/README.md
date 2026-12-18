@@ -33,6 +33,7 @@ python3 generator.py
 This will:
 - Parse `../../clusters` and `../../galaxies`
 - Build relations and statistics
+- Copy the header logo from `../../doc/images/misp-galaxy-logo.png`
 - Write Markdown files under `site/docs/`
 
 ## Build the MkDocs Site
@@ -62,6 +63,11 @@ or UUID. Relationship pages list incoming and outgoing links with their
 MISP relation types and link to clusters using UUID-based anchors. The
 relationship graph previews up to 60 outgoing links within two hops. The
 direct relationship table lists every incoming and outgoing link.
+
+On galaxy pages, the table of contents shares the navigation sidebar.
+Matrices wrap to fit the screen. Each phase shows its cluster count and
+has a scrollable list of links. Select the cluster count above the galaxy
+description to skip the matrix and go to the first cluster.
 
 The light and dark palettes and typography follow the
 [MISP Book stylesheet](https://github.com/MISP/misp-book/blob/main/assets/misp.scss).
