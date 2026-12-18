@@ -1,5 +1,16 @@
-import validators
 from html import escape
+import re
+
+import validators
+
+
+# Dataset descriptions can contain literal HTML examples. Escape tags that
+# would make subsequent clusters parse as script, text, or a comment.
+RAW_TEXT_MARKUP = re.compile(
+    r"<(?=!--|/?(?:script|style|iframe|textarea|title|xmp|"
+    r"noembed|noframes|noscript|plaintext)(?:[\s/>]|$))",
+    re.IGNORECASE,
+)
 
 
 def _escape_table_cell(value):
@@ -56,7 +67,7 @@ class Cluster:
     def _create_description_entry(self):
         entry = ""
         if self.description:
-            entry += f"{self.description}\n"
+            entry += RAW_TEXT_MARKUP.sub("&lt;", self.description) + "\n"
         return entry
 
     def _create_synonyms_entry(self):
