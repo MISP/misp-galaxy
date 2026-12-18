@@ -50,11 +50,21 @@ To preview locally with auto-reload:
 
 ```bash
 cd site
-mkdocs serve
-# Visit http://127.0.0.1:8000
+mkdocs serve --dev-addr 127.0.0.1:8765
+# Visit http://127.0.0.1:8765
 ```
 
 Note: Re-run `python3 generator.py` when source JSON changes so `site/docs/` stays up to date.
+
+The generator writes `galaxy-search.json` alongside the pages. The directory
+and galaxy pages search this file in the browser by name, alias, external ID,
+or UUID. Relationship pages list incoming and outgoing links with their
+MISP relation types and link to clusters using UUID-based anchors. The
+relationship graph previews up to 60 outgoing links within two hops. The
+direct relationship table lists every incoming and outgoing link.
+
+The light and dark palettes and typography follow the
+[MISP Book stylesheet](https://github.com/MISP/misp-book/blob/main/assets/misp.scss).
 
 ## One-Step Build Script
 The `build.sh` script checks installed packages vs `requirements.txt`, runs the generator, builds the site, and (for maintainers) deploys via `rsync`.
@@ -63,7 +73,8 @@ The `build.sh` script checks installed packages vs `requirements.txt`, runs the 
 bash build.sh
 ```
 
-Deployment via `rsync` requires access to the target host. If you are not a maintainer, you can comment out or remove the `rsync` line in `build.sh`.
+Deployment via `rsync` requires access to the target host. For a local build,
+run the generation and build commands above.
 
 ## Project Structure
 - `generator.py`: Generates Markdown content into `site/docs/`

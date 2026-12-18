@@ -1,11 +1,7 @@
 from modules.universe import Universe
+from modules.catalog import write_search_index
 from modules.site import IndexSite, StatisticsSite
 from utils.helper import generate_relations_table
-
-import multiprocessing
-from multiprocessing import Pool
-
-from concurrent.futures import ThreadPoolExecutor
 
 import json
 import os
@@ -20,20 +16,9 @@ SITE_PATH = "./site/docs"
 GALAXY_PATH = "../../galaxies"
 
 
-def write_relations_table(cluster):
-    if cluster.relationships:
-        print(f"Writing {cluster.uuid}.md")
-        with open(os.path.join(relation_path, f"{cluster.uuid}.md"), "w") as index:
-            index.write(generate_relations_table(cluster))
-
-
-def get_cluster_relationships(cluster_data):
-    galaxy, cluster = cluster_data
-    relationships = universe.get_relationships_with_levels(
-        universe.galaxies[galaxy].clusters[cluster]
-    )
-    print(f"Processed {galaxy}, {cluster}")
-    return cluster, galaxy, relationships
+def write_relations_table(cluster, path):
+    with open(os.path.join(path, f"{cluster.uuid}.md"), "w", encoding="utf-8") as page:
+        page.write(generate_relations_table(cluster, universe.graph_relationships(cluster)))
 
 
 def get_deprecated_galaxy_files():
@@ -54,9 +39,7 @@ def get_galaxy_metadata():
             continue
         with open(os.path.join(GALAXY_PATH, f)) as fr:
             galaxy_json = json.load(fr)
-            metadata[f] = {
-                "kill_chain_order": galaxy_json.get("kill_chain_order", {}),
-            }
+            metadata[f] = galaxy_json
     return metadata
 
 
@@ -84,6 +67,8 @@ if __name__ == "__main__":
                 kill_chain_order=galaxy_metadata.get(galaxy, {}).get(
                     "kill_chain_order", {}
                 ),
+                category=galaxy_metadata.get(galaxy, {}).get("category")
+                or galaxy_json.get("category") or "Other",
             )
             for cluster in galaxy_json["values"]:
                 universe.add_cluster(
@@ -102,21 +87,8 @@ if __name__ == "__main__":
                 if "related" in cluster:
                     for related in cluster["related"]:
                         universe.define_relationship(
-                            cluster["uuid"], related["dest-uuid"]
+                            cluster["uuid"], related["dest-uuid"], related.get("type")
                         )
-
-    tasks = []
-    for galaxy_name, galaxy in universe.galaxies.items():
-        for cluster_name, cluster in galaxy.clusters.items():
-            tasks.append((galaxy_name, cluster_name))
-
-    with Pool(processes=multiprocessing.cpu_count()) as pool:
-        result = pool.map(get_cluster_relationships, tasks)
-
-    for cluster, galaxy, relationships in result:
-        universe.galaxies[galaxy].clusters[cluster].relationships = relationships
-
-    print("All clusters processed.")
 
     print(f"Finished relations in {time.time() - start_time} seconds")
 
@@ -126,14 +98,14 @@ if __name__ == "__main__":
 
     index = IndexSite(SITE_PATH)
     index.add_content(
-        "# MISP Galaxy\n\nThe MISP galaxy offers a streamlined approach for representing large entities, known as clusters, which can be linked to MISP events or attributes. Each cluster consists of one or more elements, represented as key-value pairs. MISP galaxy comes with a default knowledge base, encompassing areas like Threat Actors, Tools, Ransomware, and ATT&CK matrices. However, users have the flexibility to modify, update, replace, or share these elements according to their needs.\n\nClusters and vocabularies within MISP galaxy can be utilized in their original form or as a foundational knowledge base. The distribution settings for each cluster can be adjusted, allowing for either restricted or wide dissemination.\n\nAdditionally, MISP galaxies enable the representation of existing standards like the MITRE ATT&CK™ framework, as well as custom matrices.\n\nThe aim is to provide a core set of clusters for organizations embarking on analysis, which can be further tailored to include localized, private information or additional, shareable data.\n\nClusters serve as an open and freely accessible knowledge base, which can be utilized and expanded within [MISP](https://www.misp-project.org/) or other threat intelligence platforms.\n\n![Overview of the integration of MISP galaxy in the MISP Threat Intelligence Sharing Platform](https://raw.githubusercontent.com/MISP/misp-galaxy/aa41337fd78946a60aef3783f58f337d2342430a/doc/images/galaxy.png)\n\n## Publicly available clusters\n"
+        "# MISP Galaxy\n\nExplore threat actors, software, techniques and other public clusters "
+        "that can be attached to events and attributes in [MISP](https://www.misp-project.org/).\n"
     )
-    index.add_toc(universe.galaxies.values())
+    galaxies = sorted(universe.galaxies.values(), key=lambda galaxy: galaxy.galaxy_name.casefold())
+    index.add_toc(galaxies)
+    write_search_index(SITE_PATH, galaxies)
     index.add_content(
-        "## Statistics\n\nYou can find some statistics about MISP galaxies [here](./statistics.md).\n\n"
-    )
-    index.add_content(
-        "# Contributing\n\nIn the dynamic realm of threat intelligence, a variety of models and approaches exist to systematically organize, categorize, and delineate threat actors, hazards, or activity groups. We embrace innovative methodologies for articulating threat intelligence. The galaxy model is particularly versatile, enabling you to leverage and integrate methodologies that you trust and are already utilizing within your organization or community.\n\nWe encourage collaboration and contributions to the [MISP Galaxy JSON files](https://github.com/MISP/misp-galaxy/). Feel free to fork the project, enhance existing elements or clusters, or introduce new ones. Your insights are valuable - share them with us through a pull-request.\n"
+        "[Statistics](./statistics.md) · [Contribute to MISP Galaxy](https://github.com/MISP/misp-galaxy/blob/main/CONTRIBUTE.md)\n"
     )
     index.write_entry()
 
@@ -181,9 +153,8 @@ if __name__ == "__main__":
         with open(os.path.join(relation_path, ".pages"), "w") as index:
             index.write(f"hide: true\n")
 
-        with ThreadPoolExecutor(
-            max_workers=(multiprocessing.cpu_count() * 4)
-        ) as executor:
-            executor.map(write_relations_table, galaxy.clusters.values())
+        for cluster in galaxy.clusters.values():
+            if cluster.outbound_relationships or cluster.inbound_relationships:
+                write_relations_table(cluster, relation_path)
 
     print(f"Finished in {time.time() - start_time} seconds")

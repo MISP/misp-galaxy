@@ -1,0 +1,162 @@
+/* Palette and typography adapted from MISP Book's assets/misp.scss. */
+:root {
+  --md-text-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --md-code-font: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+[data-md-color-scheme="default"] {
+  --misp-ink: #203344;
+  --misp-muted: #576978;
+  --misp-accent: #00758d;
+  --misp-surface: #f4f8fa;
+  --misp-border: #dce5eb;
+  --misp-active: #e3f2f5;
+}
+
+[data-md-color-scheme="slate"] {
+  --misp-ink: #e4edf3;
+  --misp-muted: #a9bbc8;
+  --misp-accent: #71d3e5;
+  --misp-surface: #25343f;
+  --misp-border: #43535e;
+  --misp-active: #264852;
+}
+
+[data-md-color-scheme] {
+  --md-default-fg-color: var(--misp-ink);
+  --md-default-fg-color--light: var(--misp-muted);
+  --md-primary-fg-color: var(--misp-surface);
+  --md-primary-bg-color: var(--misp-ink);
+  --md-accent-fg-color: var(--misp-accent);
+  --md-typeset-a-color: var(--misp-accent);
+}
+
+.md-header, .md-footer {
+  border-block: 1px solid var(--misp-border);
+}
+
+.md-typeset {
+  line-height: 1.65;
+}
+
+.md-typeset h1, .md-typeset h2, .md-typeset h3 {
+  color: var(--misp-ink);
+  font-weight: 650;
+  letter-spacing: -.025em;
+}
+
+.md-typeset h1, .md-typeset h2 {
+  border-bottom: 1px solid var(--misp-border);
+  padding-bottom: .45em;
+}
+
+.md-typeset a, .md-nav__link {
+  text-underline-offset: .18em;
+}
+
+.md-typeset a:hover {
+  text-decoration: underline;
+}
+
+.md-nav__link--active {
+  color: var(--misp-accent);
+}
+
+.md-typeset a:focus-visible, .md-typeset input:focus-visible,
+.md-typeset select:focus-visible, .md-nav__link:focus-visible {
+  outline: 2px solid var(--misp-accent);
+  outline-offset: 3px;
+}
+
+.cluster-anchor {
+  display: block;
+  scroll-margin-top: 3rem;
+}
+
+p:has(> .cluster-anchor:target) + h2 {
+  background: var(--misp-active);
+}
+
+.md-typeset .galaxy-search {
+  padding: .8rem 1rem;
+  margin-block: 1.2rem;
+  background: var(--misp-surface);
+  border: 1px solid var(--misp-border);
+  border-radius: .45rem;
+}
+
+.galaxy-search-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem;
+}
+
+.galaxy-search-controls label {
+  display: grid;
+  gap: .2rem;
+  font-weight: 650;
+  flex: 1 1 11rem;
+  min-width: 0;
+}
+
+.galaxy-search-controls label:has(select) {
+  flex: 0 1 11rem;
+}
+
+.galaxy-search-controls input, .galaxy-search-controls select {
+  width: 100%;
+  min-height: 2rem;
+  padding: .3rem .5rem;
+  border: 1px solid var(--misp-border);
+  border-radius: .25rem;
+  background: var(--md-default-bg-color);
+  color: var(--misp-ink);
+  font: inherit;
+  font-weight: 400;
+}
+
+.galaxy-search [role="status"], .galaxy-search-results span, .galaxy-directory span {
+  color: var(--misp-muted);
+  font-size: .75rem;
+}
+
+.galaxy-search [role="status"]:empty, .galaxy-search-results:empty {
+  display: none;
+}
+
+.md-typeset .galaxy-directory, .md-typeset .galaxy-search-results {
+  list-style: none;
+  margin-left: 0;
+}
+
+.md-typeset .galaxy-directory {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: .55rem;
+}
+
+.md-typeset .galaxy-directory li, .md-typeset .galaxy-search-results li {
+  margin: 0;
+}
+
+.galaxy-directory a {
+  display: block;
+  height: 100%;
+  padding: .55rem .7rem;
+  border: 1px solid var(--misp-border);
+  border-radius: .45rem;
+  background: var(--misp-surface);
+}
+
+.galaxy-directory a:hover {
+  border-color: var(--misp-accent);
+}
+
+.galaxy-search-results li {
+  padding: .4rem 0;
+  border-top: 1px solid var(--misp-border);
+}
+
+.galaxy-directory span, .galaxy-search-results span {
+  display: block;
+}

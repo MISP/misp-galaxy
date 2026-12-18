@@ -1,4 +1,5 @@
 import validators
+from html import escape
 
 
 def _escape_table_cell(value):
@@ -24,16 +25,15 @@ class Cluster:
         self.galaxy = galaxy  # Reference to the Galaxy object this cluster belongs to
         self.outbound_relationships = set()
         self.inbound_relationships = set()
-        self.relationships = set()
+        self.relationship_types = {}
 
-    def add_outbound_relationship(self, cluster):
+    def add_outbound_relationship(self, cluster, relation_type):
         self.outbound_relationships.add(cluster)
+        if relation_type:
+            self.relationship_types.setdefault(cluster, set()).add(relation_type)
 
     def add_inbound_relationship(self, cluster):
         self.inbound_relationships.add(cluster)
-
-    def save_relationships(self, relationships):
-        self.relationships = relationships
 
     def generate_entry(self):
         entry = ""
@@ -43,12 +43,12 @@ class Cluster:
         entry += self._create_uuid_entry()
         entry += self._create_refs_entry()
         entry += self._create_associated_metadata_entry()
-        if self.relationships:
+        if self.outbound_relationships or self.inbound_relationships:
             entry += self._create_related_entry()
         return entry
 
     def _create_title_entry(self):
-        entry = ""
+        entry = f'<span class="cluster-anchor" id="cluster-{escape(self.uuid, quote=True)}"></span>\n\n'
         entry += f"## {self.value}\n"
         entry += f"\n"
         return entry
@@ -115,9 +115,9 @@ class Cluster:
         return entry
 
     def _create_related_entry(self):
-        entry = ""
-        entry += f"\n"
-        entry += f'??? info "Related clusters"\n'
-        entry += f"\n"
-        entry += f"    To see the related clusters, click [here](./relations/{self.uuid}.md).\n"
-        return entry
+        outgoing = len(self.outbound_relationships)
+        incoming = len(self.inbound_relationships)
+        return (
+            f"\n[View relationships](./relations/{self.uuid}.md) "
+            f"· {outgoing} outgoing · {incoming} incoming\n\n"
+        )

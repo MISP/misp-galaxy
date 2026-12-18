@@ -1,6 +1,8 @@
 from modules.cluster import Cluster
-from utils.helper import name_to_section
+from modules.catalog import search_panel
+from utils.helper import link_label
 from typing import List
+import json
 import os
 
 
@@ -12,9 +14,12 @@ class Galaxy:
         authors: List[str],
         description: str,
         kill_chain_order=None,
+        category="Other",
     ):
         self.galaxy_name = galaxy_name
         self.json_file_name = json_file_name
+        self.slug = json_file_name.removesuffix(".json")
+        self.category = category
         self.authors = authors
         self.description = description
         self.kill_chain_order = kill_chain_order or {}
@@ -28,7 +33,7 @@ class Galaxy:
             )
 
     def write_entry(self, path):
-        galaxy_path = os.path.join(path, f"{self.json_file_name}".replace(".json", ""))
+        galaxy_path = os.path.join(path, self.slug)
         if not os.path.exists(galaxy_path):
             os.mkdir(galaxy_path)
         with open(os.path.join(galaxy_path, "index.md"), "w") as index:
@@ -39,6 +44,7 @@ class Galaxy:
         entry += self._create_metadata_entry()
         entry += self._create_title_entry()
         entry += self._create_description_entry()
+        entry += search_panel(scope=self.slug)
         entry += self._create_matrix_entry()
         entry += self._create_authors_entry()
         entry += self._create_clusters_entry()
@@ -47,19 +53,17 @@ class Galaxy:
     def _create_metadata_entry(self):
         entry = ""
         entry += "---\n"
-        entry += f"title: {self.galaxy_name}\n"
-        meta_description = self.description.replace('"', "-")
-        entry += f"description: {meta_description}\n"
+        entry += f"title: {json.dumps(self.galaxy_name, ensure_ascii=False)}\n"
+        entry += f"description: {json.dumps(self.description, ensure_ascii=False)}\n"
         entry += "---\n"
         return entry
 
     def _create_title_entry(self):
         entry = ""
-        entry += f"[Hide Navigation](#){{ .md-button #toggle-navigation }}\n"
-        entry += f"[Hide TOC](#){{ .md-button #toggle-toc }}\n"
-        entry += f"<div class=\"clearfix\"></div>\n"
-        entry += f"[Edit :material-pencil:](https://github.com/MISP/misp-galaxy/edit/main/clusters/{self.json_file_name}){{ .md-button }}\n"
-        entry += f"# {self.galaxy_name}\n"
+        entry += "[All galaxies](../index.md#browse-galaxies)\n\n"
+        entry += f"# {self.galaxy_name}\n\n"
+        entry += f"{self.category} · {len(self.clusters):,} clusters · "
+        entry += f"[Edit cluster data](https://github.com/MISP/misp-galaxy/edit/main/clusters/{self.json_file_name})\n\n"
         return entry
 
     def _create_description_entry(self):
@@ -133,7 +137,7 @@ class Galaxy:
                     row_cells.append(" ")
                     continue
                 links = [
-                    f"[{cluster.value}](#{name_to_section(cluster.value)})"
+                    f"[{link_label(cluster.value)}](#cluster-{cluster.uuid})"
                     for cluster in clusters
                 ]
                 row_cells.append("<br>".join(links))
