@@ -12,6 +12,7 @@
     <a id="origin-galaxy" href="{{ galaxy | e }}" data-color="{{ page.meta.color | e }}">{{ page.meta.galaxy | e }}</a> / Relationships
     <h1>{{ page.meta.cluster | e }}</h1>
     <a id="origin" href="{{ galaxy | e }}#cluster-{{ page.meta.uuid | e }}">View cluster</a>
+    · <a href="{{ 'graph/' | url }}?cluster={{ page.meta.uuid | e }}">Open in global graph</a>
     <code>{{ page.meta.uuid | e }}</code>
 
     <section id="relationship-graph" aria-label="Relationship graph" hidden>

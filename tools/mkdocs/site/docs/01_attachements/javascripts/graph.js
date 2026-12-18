@@ -4,6 +4,7 @@
 
     const canvas = panel.querySelector("#network");
     const legend = panel.querySelector("#galaxy-legend");
+    const hiddenGalaxies = new Set();
     const selection = panel.querySelector("#selection");
     const search = panel.querySelector("input");
     const [direction, type] = panel.querySelectorAll("select");
@@ -113,7 +114,9 @@
     }
 
     function showHint() {
-        selection.textContent = "Select a node to see its galaxy and explore its relationships.";
+        selection.textContent = legend.querySelector('[aria-pressed="true"]')
+            ? "Select a node to explore its relationships. Select a galaxy above to hide or show it."
+            : "All galaxies are hidden. Select a galaxy above to show its nodes.";
     }
 
     function theme() {
@@ -125,10 +128,28 @@
         legend.replaceChildren();
         for (const [name, color] of galaxies) {
             const item = document.createElement("li");
-            item.style.setProperty("--galaxy-color", color);
-            item.textContent = name;
+            const button = document.createElement("button");
+            button.type = "button";
+            button.style.setProperty("--galaxy-color", color);
+            button.textContent = name;
+            button.setAttribute("aria-pressed", !hiddenGalaxies.has(name));
+            button.onclick = () => {
+                if (!hiddenGalaxies.delete(name)) hiddenGalaxies.add(name);
+                button.setAttribute("aria-pressed", !hiddenGalaxies.has(name));
+                applyLegend();
+            };
+            item.append(button);
             legend.append(item);
         }
+    }
+
+    function applyLegend() {
+        if (hiddenGalaxies.size) {
+            graph.queryEngine.setFilter("galaxy", { value: [...hiddenGalaxies], negate: true });
+        } else {
+            graph.queryEngine.removeFilter("galaxy");
+        }
+        showHint();
     }
 
     function draw(data) {
@@ -162,6 +183,7 @@
                 onCanvasClick: showHint
             }
         });
+        if (hiddenGalaxies.size) applyLegend();
     }
 
     function update(start = 0) {
@@ -185,8 +207,8 @@
         summary.textContent = visibleRows.length
             ? `Showing ${offset + 1}–${offset + visibleRows.length} of ${matches.length} relationships`
             : "No matching relationships";
-        showHint();
         if (visibleRows.length) draw(graphData(origin, visibleRows));
+        showHint();
     }
 
     for (const kind of [...new Set(rows.flatMap(item => item.kinds))].sort()) {
@@ -202,6 +224,7 @@
     collapse.onclick = () => update(offset);
     next.onclick = () => update(offset + pageSize);
     panel.querySelector("#reset-graph").onclick = () => {
+        hiddenGalaxies.clear();
         direction.value = type.value = search.value = "";
         update();
     };

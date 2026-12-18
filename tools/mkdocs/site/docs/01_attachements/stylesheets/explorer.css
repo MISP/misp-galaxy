@@ -1,0 +1,152 @@
+.md-main__inner:has(#explorer) {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+}
+
+#explorer {
+  min-width: 0;
+  padding: .6rem .8rem;
+  font-size: .75rem;
+}
+
+.explorer-bar, #scope, .explorer-summary, .explorer-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .45rem;
+}
+
+.explorer-bar, .explorer-summary {
+  justify-content: space-between;
+}
+
+.explorer-bar h1 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+#scope {
+  min-width: 0;
+  max-width: 100%;
+}
+
+#scope input, #scope select, #scope button, .explorer-actions button {
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid var(--misp-border);
+  border-radius: .25rem;
+  background: var(--misp-surface);
+  color: var(--misp-ink);
+  padding: .4rem .55rem;
+  font: inherit;
+}
+
+#scope select {
+  max-width: min(16rem, 100%);
+}
+
+#scope button[type="submit"] {
+  background: var(--misp-accent);
+  color: var(--md-default-bg-color);
+}
+
+.explorer-summary, #explorer > p {
+  color: var(--misp-muted);
+  font-size: .7rem;
+  margin: .45rem 0;
+}
+
+.explorer-summary a {
+  color: var(--misp-accent);
+}
+
+#focus {
+  overflow-wrap: anywhere;
+}
+
+.explorer-actions button, #scope button {
+  cursor: pointer;
+}
+
+#global-network {
+  height: max(28rem, calc(100dvh - 9.2rem));
+  border: 1px solid var(--misp-border);
+  border-radius: .35rem;
+  font-size: 14px;
+}
+
+#global-network .pvt-node-label-group rect {
+  fill: var(--misp-active);
+}
+
+#global-network .pvt-node-label {
+  fill: var(--misp-ink);
+  font-weight: 600;
+}
+
+@media (max-width: 46em) {
+  #explorer {
+    padding: .5rem;
+  }
+
+  #scope select {
+    flex-basis: 100%;
+    max-width: 100%;
+  }
+
+  #scope input {
+    flex: 1;
+    width: 0;
+  }
+
+  #global-network {
+    height: max(26rem, 68dvh);
+  }
+
+  #global-network .pvt-mainheader-elements {
+    overflow-x: auto;
+    pointer-events: auto;
+  }
+
+  #global-network .pvt-action-button {
+    min-width: max-content;
+    width: auto;
+  }
+
+  #global-network .pvt-moderail {
+    left: 5px;
+    top: calc(var(--pvt-mainheader-height) + 4px);
+  }
+
+  /* Open tools below the compact rail, leaving room for their controls. */
+  #global-network .pvt-flyout {
+    left: 5px;
+    top: calc(var(--pvt-mainheader-height) + 100px);
+    max-width: calc(100% - 10px);
+    max-height: calc(100% - var(--pvt-mainheader-height) - 110px);
+  }
+
+  #global-network .pvt-moderail-rail {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    padding: 2px;
+  }
+
+  #global-network .pvt-moderail-divider {
+    display: none;
+  }
+
+  #global-network .pvt-moderail-button {
+    min-width: 44px;
+    padding: 3px 0;
+    gap: 1px;
+  }
+}
+
+@media (min-width: 24em) and (max-width: 46em) {
+  #global-network .pvt-moderail-rail {
+    grid-template-columns: repeat(6, 48px);
+  }
+}
