@@ -2,6 +2,45 @@
     const normalize = value => value.normalize("NFKC").toLowerCase();
     const limit = 30;
 
+    function findMatches(galaxies, query, selectedCategory, scope) {
+        const words = query.split(/\s+/);
+        const matches = [];
+
+        function addMatch(label, context, path, terms, galaxy = false) {
+            const name = normalize(label);
+            const fields = [name, ...terms.map(normalize)];
+            if (!words.every(word => fields.some(field => field.includes(word)))) return;
+
+            let rank = 3;
+            if (name === query) rank = 0;
+            else if (name.startsWith(query)) rank = 1;
+            else if (name.includes(query)) rank = 2;
+            if (galaxy) rank -= 0.5;
+            matches.push({label, context, path, rank});
+        }
+
+        for (const [slug, name, group, clusters] of galaxies) {
+            if (scope && slug !== scope) continue;
+            if (selectedCategory && group !== selectedCategory) continue;
+            if (!scope) addMatch(name, `${group} · Galaxy`, `${slug}/`, [slug], true);
+            for (const [label, uuid, terms] of clusters) {
+                const alias = terms.find(term => normalize(term).includes(query));
+                const context = alias ? `${name} · ${alias}` : name;
+                addMatch(label, context, `${slug}/#cluster-${uuid}`, [uuid, ...terms]);
+            }
+        }
+        return matches.sort((a, b) => a.rank - b.rank || a.label.localeCompare(b.label));
+    }
+
+    function updateUrl(searchText, selectedCategory) {
+        const url = new URL(location.href);
+        for (const [key, value] of [["q", searchText], ["category", selectedCategory]]) {
+            if (value) url.searchParams.set(key, value);
+            else url.searchParams.delete(key);
+        }
+        if (url.href !== location.href) history.replaceState(history.state, "", url);
+    }
+
     document$.subscribe(() => {
         const panel = document.querySelector(".galaxy-search");
         if (!panel) return;
@@ -50,26 +89,28 @@
             }
         }
 
+        function renderDirectory(selectedCategory) {
+            if (!cards) {
+                status.textContent = "";
+                return;
+            }
+            let visible = 0;
+            for (const card of cards) {
+                card.hidden = Boolean(selectedCategory && card.dataset.galaxyCategory !== selectedCategory);
+                if (!card.hidden) visible++;
+            }
+            status.textContent = `${visible} ${visible === 1 ? "galaxy" : "galaxies"}`;
+        }
+
         async function update() {
             const current = ++revision;
-            const query = normalize(input.value.trim());
+            const searchText = input.value.trim();
             const selectedCategory = category?.value || "";
-            const url = new URL(location.href);
-            for (const [key, value] of [["q", input.value.trim()], ["category", selectedCategory]]) {
-                if (value) url.searchParams.set(key, value);
-                else url.searchParams.delete(key);
-            }
-            if (url.href !== location.href) history.replaceState(history.state, "", url);
-
+            updateUrl(searchText, selectedCategory);
             results.replaceChildren();
-            if (directory) directory.hidden = Boolean(query);
-            if (!query) {
-                let visible = 0;
-                cards?.forEach(card => {
-                    card.hidden = Boolean(selectedCategory && card.dataset.galaxyCategory !== selectedCategory);
-                    visible += Number(!card.hidden);
-                });
-                status.textContent = cards ? `${visible} ${visible === 1 ? "galaxy" : "galaxies"}` : "";
+            if (directory) directory.hidden = Boolean(searchText);
+            if (!searchText) {
+                renderDirectory(selectedCategory);
                 return;
             }
 
@@ -77,27 +118,7 @@
             try {
                 const galaxies = await loadIndex();
                 if (current !== revision) return;
-                const words = query.split(/\s+/);
-                const matches = [];
-                function match(label, context, path, terms, galaxy = false) {
-                    const name = normalize(label);
-                    const fields = [name, ...terms.map(normalize)];
-                    if (!words.every(word => fields.some(field => field.includes(word)))) return;
-                    let rank = name === query ? 0 : name.startsWith(query) ? 1 : name.includes(query) ? 2 : 3;
-                    if (galaxy) rank -= 0.5;
-                    matches.push({label, context, path, rank});
-                }
-                for (const [slug, name, group, clusters] of galaxies) {
-                    if ((scope && slug !== scope) || (selectedCategory && group !== selectedCategory)) continue;
-                    if (!scope) match(name, `${group} · Galaxy`, `${slug}/`, [slug], true);
-                    for (const [label, uuid, terms] of clusters) {
-                        const alias = terms.find(term => normalize(term).includes(query));
-                        const context = alias ? `${name} · ${alias}` : name;
-                        match(label, context, `${slug}/#cluster-${uuid}`, [uuid, ...terms]);
-                    }
-                }
-                matches.sort((a, b) => a.rank - b.rank || a.label.localeCompare(b.label));
-                render(matches);
+                render(findMatches(galaxies, normalize(searchText), selectedCategory, scope));
             } catch {
                 if (current !== revision) return;
                 if (directory) directory.hidden = false;
