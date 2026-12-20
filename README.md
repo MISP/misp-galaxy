@@ -36,6 +36,14 @@ Category: *agent-threat-rules* - source: *https://github.com/Agent-Threat-Rule/a
 
 [[HTML](https://www.misp-galaxy.org/agent-threat-rules)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/agent-threat-rules.json)]
 
+## AI Model
+
+[AI Model](https://www.misp-galaxy.org/ai-model) - AI models and model families identified in incident evidence, independent of the inference provider.
+
+Category: *tool* - source: *MISP Project and public model catalogs* - total: *20* elements
+
+[[HTML](https://www.misp-galaxy.org/ai-model)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/ai-model.json)]
+
 ## Ammunitions
 
 [Ammunitions](https://www.misp-galaxy.org/ammunitions) - Common ammunitions galaxy
@@ -307,6 +315,14 @@ Category: *attack-pattern* - source: *https://www.gsma.com/solutions-and-impact/
 Category: *humint* - source: *https://arxiv.org/pdf/2505.24685* - total: *17* elements
 
 [[HTML](https://www.misp-galaxy.org/human-kill-chain)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/human-kill-chain.json)]
+
+## Inference Provider
+
+[Inference Provider](https://www.misp-galaxy.org/inference-provider) - Inference APIs, model routers and hosting platforms identified in incident evidence, independent of the model used.
+
+Category: *service* - source: *MISP Project and public model catalogs* - total: *10* elements
+
+[[HTML](https://www.misp-galaxy.org/inference-provider)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/inference-provider.json)]
 
 ## Intelligence Agencies
 

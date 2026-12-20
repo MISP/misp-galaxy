@@ -15,6 +15,11 @@ If you want to contribute to an existing galaxy cluster, we advise you to review
 
 #### Meta and Recommendations for Specific Clusters
 
+##### `ai-model` and `inference-provider` MISP Galaxies
+
+Update the [curated entries](tools/ai/seed.json) and run `python3 tools/gen_ai.py`.
+The [generator guide](tools/ai/README.md) covers optional imports from Ollama, OpenRouter and models.dev, alias matching and offline regeneration.
+
 ##### `threat-actor` MISP Galaxy
 
 - `refs` is an array of referenced URLs. We strongly recommend using the original source for the reference cluster. If you have additional URLs (not the original reference to the threat-actor name), we recommend using `additional_refs`.
