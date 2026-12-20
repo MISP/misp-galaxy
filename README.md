@@ -268,6 +268,14 @@ Category: *tool* - source: *MISP Project* - total: *54* elements
 
 [[HTML](https://www.misp-galaxy.org/exploit-kit)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/exploit-kit.json)]
 
+## Information Manipulation Sets
+
+[Information Manipulation Sets](https://www.misp-galaxy.org/fimi-ims) - Information Manipulation Sets (IMS) group behaviours and resources provisionally associated with a common operator. The operator may be unknown. A match alone establishes neither responsibility for an incident nor state control.
+
+Category: *disinformation* - source: *https://euvsdisinfo.eu/uploads/2026/03/EEAS-4th-Threat-Report_web-version.pdf* - total: *5* elements
+
+[[HTML](https://www.misp-galaxy.org/fimi-ims)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/fimi-ims.json)]
+
 ## Firearms
 
 [Firearms](https://www.misp-galaxy.org/firearms) - Common firearms galaxy
