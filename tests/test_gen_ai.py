@@ -1,7 +1,11 @@
 import json
 import subprocess
 import sys
+from io import BytesIO
 from pathlib import Path
+from urllib.error import HTTPError
+from urllib.request import HTTPSHandler
+from urllib.response import addinfourl
 from uuid import UUID
 
 import pytest
@@ -20,6 +24,40 @@ def run(output, *args, check=True):
 def cluster(output, kind):
     data = json.loads((output / "clusters" / f"{kind}.json").read_text())
     return data["version"], {entry["value"]: entry for entry in data["values"]}
+
+
+@pytest.mark.parametrize("location", [
+    "file:///snapshot.json",
+    "ftp://example.org/models",
+    "http://ollama.com/library",
+    "https://example.org/library",
+    "https://ollama.com/api/tags",
+])
+def test_source_rejects_unconfigured_urls(tmp_path, location):
+    result = run(tmp_path, "--ollama", location, check=False)
+    assert result.returncode != 0
+    assert "Expected a local snapshot path" in result.stderr
+    assert not (tmp_path / "clusters").exists()
+
+
+def test_catalog_redirect_is_not_followed(monkeypatch):
+    monkeypatch.syspath_prepend(str(ROOT))
+    from tools import gen_ai
+
+    calls = []
+
+    def redirect(handler, request):
+        calls.append(request.full_url)
+        response = addinfourl(BytesIO(), {"location": "https://example.org/"}, request.full_url, 302)
+        response.msg = "Found"
+        return response
+
+    monkeypatch.setattr(HTTPSHandler, "https_open", redirect)
+    url = gen_ai.SOURCES["ollama"]
+    with pytest.raises(HTTPError) as error:
+        gen_ai.read_source("ollama", url)
+    assert error.value.code == 302
+    assert calls == [url]
 
 
 def test_curated_files_regenerate_offline(tmp_path):

@@ -34,7 +34,10 @@ python3 tools/gen_ai.py --all --output-dir build/ai
 | `--openrouter` | [OpenRouter models](https://openrouter.ai/api/v1/models) | Publisher-qualified IDs, routing variants, open-weight flags and model cards |
 | `--models-dev` | [models.dev](https://models.dev/api.json) | Provider names, documented API hosts and documentation links |
 
-Pass a file after a source flag to use a snapshot instead of downloading it.
+Downloads use only the HTTPS endpoints listed above and reject redirects.
+Pass a local file path after a source flag to use a snapshot. For a local
+Ollama instance, save the response from `/api/tags` and pass that file to
+`--ollama-tags`.
 The following example works offline with all four inputs saved locally.
 
 ```sh

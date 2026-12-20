@@ -8,7 +8,7 @@ import uuid
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
-from urllib.request import Request, urlopen
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "tools" / "ai"
@@ -35,12 +35,26 @@ GALAXIES = {
 }
 
 
-def read_source(location):
-    if location.startswith(("https://", "http://")):
-        request = Request(location, headers={"User-Agent": "MISP-Galaxy/1.0 (+https://github.com/MISP/misp-galaxy)"})
-        with urlopen(request, timeout=30) as response:
-            return response.read().decode("utf-8")
-    return Path(location).read_text(encoding="utf-8")
+class NoRedirect(HTTPRedirectHandler):
+    """Keep downloads on the exact catalog endpoints in SOURCES."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def read_source(source, location):
+    url = SOURCES[source]
+    if location != url:
+        path = Path(location)
+        if not path.drive and urlsplit(location).scheme:
+            raise ValueError("Expected a local snapshot path or the configured catalog URL")
+        return path.read_text(encoding="utf-8")
+
+    if urlsplit(url).scheme != "https":
+        raise ValueError("Catalog downloads require HTTPS")
+    request = Request(url, headers={"User-Agent": "MISP-Galaxy/1.0 (+https://github.com/MISP/misp-galaxy)"})
+    with build_opener(NoRedirect).open(request, timeout=30) as response:
+        return response.read().decode("utf-8")
 
 
 class OllamaLibrary(HTMLParser):
@@ -212,7 +226,7 @@ def generate(sources, output_dir):
         if source not in sources:
             continue
         try:
-            text = read_source(sources[source])
+            text = read_source(source, sources[source])
             if source == "models-dev":
                 import_providers(seed["inference-provider"], text)
             elif source == "openrouter":
