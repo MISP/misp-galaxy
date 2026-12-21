@@ -196,6 +196,14 @@ Category: *cybersecurity-framework* - source: *https://atwork.safeonweb.be/tools
 
 [[HTML](https://www.misp-galaxy.org/cyfun-control-catalogue-2023)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/cyfun-control-catalogue-2023.json)]
 
+## DeTT&CT Data Sources
+
+[DeTT&CT Data Sources](https://www.misp-galaxy.org/dettect-data-source) - Log sources that DeTT&CT maps to MITRE ATT&CK techniques and sub-techniques for detection and threat hunting.
+
+Category: *data-source* - source: *https://github.com/rabobank-cdc/DeTTECT* - total: *4* elements
+
+[[HTML](https://www.misp-galaxy.org/dettect-data-source)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/dettect-data-source.json)]
+
 ## DIMA Techniques
 
 [DIMA Techniques](https://www.misp-galaxy.org/dima-techniques) - DIMA is a social engineering and cognitive manipulation framework organized by phase, tactic, and technique.
