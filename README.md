@@ -272,7 +272,7 @@ Category: *tool* - source: *MISP Project* - total: *54* elements
 
 [Information Manipulation Sets](https://www.misp-galaxy.org/fimi-ims) - Information Manipulation Sets (IMS) group behaviours and resources provisionally associated with a common operator. The operator may be unknown. A match alone establishes neither responsibility for an incident nor state control.
 
-Category: *disinformation* - source: *https://euvsdisinfo.eu/uploads/2026/03/EEAS-4th-Threat-Report_web-version.pdf* - total: *5* elements
+Category: *disinformation* - source: *EEAS, 4th FIMI Threat Report (2026) and US Special Counsel, Report on Russian Interference (2019). See individual references.* - total: *7* elements
 
 [[HTML](https://www.misp-galaxy.org/fimi-ims)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/fimi-ims.json)]
 
