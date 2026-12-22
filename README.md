@@ -3,7 +3,9 @@
 ![misp galaxy logo](https://raw.githubusercontent.com/MISP/misp-galaxy/refs/heads/main/doc/images/misp-galaxy-logo.png)
 ![Python application](https://github.com/MISP/misp-galaxy/workflows/Python%20application/badge.svg)
 
-![Screenshot - MISP galaxy integeration in MISP threat intelligence platform](https://raw.githubusercontent.com/MISP/misp-galaxy/aa41337fd78946a60aef3783f58f337d2342430a/doc/images/galaxy.png)
+![MISP Pivot Explorer graph linking APT29 to Midnight Blizzard, MITRE ATT&CK group G0016 and the tools SNOWYAMBER, HALFRIG and QUARTERRIG](doc/images/apt29-pivot-explorer.png)
+
+*In [MISP 3.0.1](https://github.com/MISP/MISP/releases/tag/v3.0.1), Pivot Explorer shows how the APT29 threat actor cluster relates to other actor records and tools.*
 
 MISP galaxy is a simple method to express a large object called cluster that can be attached to MISP events or
 attributes. A cluster can be composed of one or more elements. Elements are expressed as key-values. There
@@ -17,6 +19,16 @@ Galaxies can be also used to expressed existing matrix-like standards such as MI
 
 The objective is to have a comment set of clusters for organizations starting analysis but that can be expanded
 to localized information (which is not shared) or additional information (that can be shared).
+
+## Galaxy clusters in MISP
+
+The **Context** panel of this sample SolarWinds event groups seven clusters by attribution and behaviour.
+
+![Event context showing APT29, the SolarWinds campaign, SUNBURST, TEARDROP and three MITRE ATT&CK techniques](doc/images/solarwinds-event-context.png)
+
+Open the APT29 cluster’s **Matrix** tab to compare techniques observed in events with those declared in cluster relationships.
+
+![MITRE ATT&CK Enterprise matrix with declared techniques for APT29 and similar clusters highlighted by tactic](doc/images/apt29-attack-matrix.png)
 
 # Available Galaxy - clusters
 
