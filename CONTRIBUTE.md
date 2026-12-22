@@ -20,6 +20,25 @@ If you want to contribute to an existing galaxy cluster, we advise you to review
 Update the [curated entries](tools/ai/seed.json) and run `python3 tools/gen_ai.py`.
 The [generator guide](tools/ai/README.md) covers optional imports from Ollama, OpenRouter and models.dev, alias matching and offline regeneration.
 
+##### `dettect-data-source` MISP Galaxy
+
+Run `python3 tools/gen_dettect.py` from the repository root to refresh the
+[DeTT&CT mappings](https://github.com/rabobank-cdc/DeTTECT/blob/master/data/dettect_data_sources.json).
+For an offline update, pass `--input /path/to/dettect_data_sources.json`.
+Use `--output-dir /path/to/preview` to review the generated files separately.
+After updating, run `(cd tools && python3 update_README_with_index.py)`.
+
+Each `detects` relationship identifies a log source that can help investigate
+an ATT&CK technique or sub-technique. It does not guarantee detection.
+The importer resolves IDs against this checkout's `mitre-attack-pattern` cluster
+and stops if a mapping has no unique active target. Check the local ATT&CK
+version and the upstream mapping before retrying.
+
+[DeTT&CT](https://github.com/rabobank-cdc/DeTTECT/wiki/DeTT&CT-data-sources)
+defines Web, Email, Internal DNS and DHCP as refinements of Network Traffic Content.
+They link to that existing MITRE component (DC0085) via `related-to`.
+Rows listing only Network Traffic Content add no DeTT&CT mapping.
+
 ##### `threat-actor` MISP Galaxy
 
 - `refs` is an array of referenced URLs. We strongly recommend using the original source for the reference cluster. If you have additional URLs (not the original reference to the threat-actor name), we recommend using `additional_refs`.
