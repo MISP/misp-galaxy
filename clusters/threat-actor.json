@@ -6280,6 +6280,13 @@
             "estimative-language:likelihood-probability=\"likely\""
           ],
           "type": "similar"
+        },
+        {
+          "dest-uuid": "3453bcca-ee55-45ac-b8d1-1045ec913407",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "linked-to"
         }
       ],
       "uuid": "c097471c-2405-4393-b6d7-afbcb5f0cd11",
@@ -8258,7 +8265,10 @@
           "https://thecyberwire.com/podcasts/microsoft-threat-intelligence/4/notes",
           "https://web-assets.esetstatic.com/wls/en/papers/white-papers/ceranakeeper.pdf",
           "https://cloud.google.com/blog/topics/threat-intelligence/updated-cyber-threat-actor-naming-system/",
-          "https://www.ibm.com/think/x-force/trapping-a-mustang-panda"
+          "https://www.ibm.com/think/x-force/trapping-a-mustang-panda",
+          "https://www.cfr.org/cyber-operations/pkplug",
+          "https://unit42.paloaltonetworks.com/pkplug_chinese_cyber_espionage_group_attacking_asia/",
+          "https://unit42.paloaltonetworks.com/thor-plugx-variant/"
         ],
         "synonyms": [
           "BRONZE PRESIDENT",
@@ -8277,7 +8287,8 @@
           "ITG27",
           "Hive0154",
           "Mustang Panda",
-          "UNK_SteadySplit"
+          "UNK_SteadySplit",
+          "PKPLUG"
         ]
       },
       "related": [
@@ -8287,6 +8298,13 @@
             "estimative-language:likelihood-probability=\"likely\""
           ],
           "type": "overlaps"
+        },
+        {
+          "dest-uuid": "64fa0de0-6240-41f4-8638-f4ca7ed528fd",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
         }
       ],
       "uuid": "78bf726c-a9e6-11e8-9e43-77249a2f7339",
@@ -11262,9 +11280,31 @@
           "https://www.wired.com/story/chinese-hackers-taiwan-semiconductor-industry-skeleton-key/",
           "https://cycraft.com/download/%5BTLP-White%5D20200415%20Chimera_V4.1.pdf",
           "https://medium.com/cycraft/taiwan-high-tech-ecosystem-targeted-by-foreign-apt-group-5473d2ad8730",
-          "https://www.pwc.co.uk/cyber-security/pdf/pwc-cyber-threats-2020-a-year-in-retrospect.pdf"
+          "https://www.pwc.co.uk/cyber-security/pdf/pwc-cyber-threats-2020-a-year-in-retrospect.pdf",
+          "https://www.cfr.org/cyber-operations/chimera",
+          "https://attack.mitre.org/groups/G0114/"
+        ],
+        "synonyms": [
+          "Chimera",
+          "G0114"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "8c1f0187-0826-4320-bddc-5f326cfcfe2c",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "ca93af75-0ffa-4df4-b86a-92d4d50e496e",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        }
+      ],
       "uuid": "c8b961fe-3698-41ac-aba1-002ee3c19531",
       "value": "Red Charon"
     },
@@ -21281,13 +21321,25 @@
         "refs": [
           "https://hunt.io/blog/greenspot-apt-targets-163com-fake-downloads-spoofing",
           "https://www.antiy.net/p/greenspotoperations-grow-for-many-years/",
-          "https://www.virusbulletin.com/virusbulletin/2019/11/vb2019-paper-vine-climbing-over-great-firewall-longterm-attack-against-china/"
+          "https://www.virusbulletin.com/virusbulletin/2019/11/vb2019-paper-vine-climbing-over-great-firewall-longterm-attack-against-china/",
+          "https://www.cfr.org/cyber-operations/poison-ivy"
         ],
         "synonyms": [
           "PoisonVine",
-          "APT-Q-20"
+          "APT-Q-20",
+          "APT-C-01",
+          "Poison Ivy Group"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "98df38d1-f83c-5c28-ad11-75aa6b493fe7",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        }
+      ],
       "uuid": "cff9cc85-6f34-4deb-9239-730e34e639f3",
       "value": "GreenSpot"
     },
@@ -25490,7 +25542,362 @@
       },
       "uuid": "8c8f4d0e-ef58-4f3d-9936-2c29c53de947",
       "value": "DARK CARTOGRAPHER"
+    },
+    {
+      "description": "Velvet Ant is a China-linked espionage group active since at least 2021. In June 2024, Sygnia reported that the group had maintained access to an East Asian company for several years.",
+      "meta": {
+        "attribution-confidence": "50",
+        "cfr-suspected-state-sponsor": "China",
+        "cfr-suspected-victims": [
+          "An unnamed company in East Asia"
+        ],
+        "cfr-target-category": [
+          "Private sector"
+        ],
+        "cfr-type-of-incident": "Espionage",
+        "country": "CN",
+        "refs": [
+          "https://www.cfr.org/cyber-operations/velvet-ant",
+          "https://www.sygnia.co/blog/china-nexus-threat-group-velvet-ant/",
+          "https://attack.mitre.org/groups/G1047/"
+        ],
+        "synonyms": [
+          "G1047"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "e1fc262c-dad2-4b82-abda-5f08dd134971",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "f1c80880-e3ed-5223-90f5-840a3b89fe39",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        }
+      ],
+      "uuid": "030d4c5f-b5d1-4838-b4fb-74351a7012c5",
+      "value": "Velvet Ant"
+    },
+    {
+      "description": "CFR uses KillSomeOne for the China-linked activity targeting nongovernmental organizations in Myanmar that Sophos reported in November 2020. The name comes from a string found in the malware samples.",
+      "meta": {
+        "attribution-confidence": "50",
+        "cfr-suspected-state-sponsor": "China",
+        "cfr-suspected-victims": [
+          "Nongovernmental organizations in Myanmar"
+        ],
+        "cfr-target-category": [
+          "Civil society"
+        ],
+        "country": "CN",
+        "refs": [
+          "https://www.cfr.org/cyber-operations/killsomeone",
+          "https://www.cfr.org/cyber-operations/targeting-of-nongovernmental-organizations-in-myanmar",
+          "https://www.sophos.com/en-us/blog/a-new-apt-uses-dll-side-loads-to-killlsomeone",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.killsomeone"
+        ],
+        "synonyms": [
+          "KilllSomeOne"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "84668357-5a8c-4bdd-9f0f-6b50b24d4d52",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "targets"
+        },
+        {
+          "dest-uuid": "d2f31b1f-a9b1-4f5b-b2b3-1aa2732a0608",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "targets"
+        },
+        {
+          "dest-uuid": "4d431d90-9dd5-4a77-9084-c010d6504f78",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        }
+      ],
+      "uuid": "a7f3372f-987e-476d-8630-9fa1a06030a9",
+      "value": "KillSomeOne"
+    },
+    {
+      "description": "360 tracks Operation Sphinx as APT-C-15. This espionage operation targeted government and military organizations in Egypt and Israel.",
+      "meta": {
+        "cfr-suspected-victims": [
+          "Egypt",
+          "Israel"
+        ],
+        "cfr-target-category": [
+          "Government",
+          "Military"
+        ],
+        "cfr-type-of-incident": "Espionage",
+        "refs": [
+          "https://www.cfr.org/cyber-operations/operation-sphinx"
+        ],
+        "synonyms": [
+          "APT-C-15"
+        ],
+        "threat-actor-classification": [
+          "operation"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "55177506-57bf-503e-8a24-9ed06bd28f16",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "84668357-5a8c-4bdd-9f0f-6b50b2454759",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "targets"
+        },
+        {
+          "dest-uuid": "84668357-5a8c-4bdd-9f0f-6b50b2495352",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "targets"
+        },
+        {
+          "dest-uuid": "6012ecea-dcc8-490c-b368-e2e06b2cb62f",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "targets"
+        },
+        {
+          "dest-uuid": "5aec0d78-53b2-4fcf-b165-537494b866e4",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "targets"
+        }
+      ],
+      "uuid": "28b5f3ec-2f1f-4c8a-a65e-9f96d89180c5",
+      "value": "Operation Sphinx"
+    },
+    {
+      "description": "The Australian Signals Directorate (ASD) is an Australian government intelligence agency. In April 2020, Australia reported that ASD had disrupted infrastructure used by criminals targeting Australians during the COVID-19 pandemic.",
+      "meta": {
+        "attribution-confidence": "50",
+        "cfr-suspected-state-sponsor": "Australia",
+        "cfr-target-category": [
+          "Private sector"
+        ],
+        "cfr-type-of-incident": "Data destruction",
+        "country": "AU",
+        "refs": [
+          "https://www.cfr.org/cyber-operations/australian-signals-directorate",
+          "https://www.cfr.org/cyber-operations/operations-against-actors-targeting-australians-during-covid-19-pandemic"
+        ],
+        "synonyms": [
+          "ASD"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "c5f002bf-c4f7-5dfb-b20f-ad84167dd965",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        }
+      ],
+      "uuid": "583bed50-b2d6-440c-a7eb-e9887d64c22b",
+      "value": "Australian Signals Directorate"
+    },
+    {
+      "description": "Citizen Lab uses KINGDOM to identify a Pegasus operator linked to Saudi Arabia. Its investigations documented surveillance of Saudi dissidents abroad and an attempt to target journalist Ben Hubbard.",
+      "meta": {
+        "attribution-confidence": "50",
+        "cfr-suspected-state-sponsor": "Saudi Arabia",
+        "cfr-suspected-victims": [
+          "Saudi Arabian dissidents",
+          "Foreign journalists"
+        ],
+        "country": "SA",
+        "refs": [
+          "https://www.cfr.org/cyber-operations/kingdom",
+          "https://citizenlab.ca/research/the-kingdom-came-to-canada-how-saudi-linked-digital-espionage-reached-canadian-soil/",
+          "https://www.cfr.org/cyber-operations/targeting-of-new-york-times-journalist-ben-hubbard",
+          "https://attack.mitre.org/software/S0289/"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "33d9d91d-aad9-49d5-a516-220ce101ac8a",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "ea95dce2-c2fc-48cb-95c7-d9200811f030",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "targets"
+        }
+      ],
+      "uuid": "b289475f-f416-497a-b628-f0830d0273c6",
+      "value": "KINGDOM"
+    },
+    {
+      "description": "The IT Army of Ukraine is a volunteer group formed in February 2022. Ukrainian and international participants have conducted denial-of-service campaigns against Russian and Belarusian websites, including Russian financial institutions.",
+      "meta": {
+        "attribution-confidence": "50",
+        "cfr-suspected-state-sponsor": "Ukraine",
+        "cfr-suspected-victims": [
+          "Russian infrastructure and financial services"
+        ],
+        "cfr-target-category": [
+          "Government",
+          "Private sector"
+        ],
+        "cfr-type-of-incident": "Denial of service",
+        "country": "UA",
+        "refs": [
+          "https://www.cfr.org/cyber-operations/ukrainian-it-army",
+          "https://www.kmu.gov.ua/en/news/mincifri-it-armiya-blokuye-rosijski-sajti-za-dekilka-hvilin-golovni-peremogi-ukrayini-na-kiberfronti",
+          "https://www.cfr.org/cyber-operations/targeting-of-moscow-stock-exchange-and-sberbank-websites",
+          "https://www.cfr.org/cyber-operations/targeting-of-russian-and-belarusian-websites"
+        ],
+        "synonyms": [
+          "IT Army of Ukraine"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "84668357-5a8c-4bdd-9f0f-6b50b2525553",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "targets"
+        },
+        {
+          "dest-uuid": "84668357-5a8c-4bdd-9f0f-6b50b2424c52",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "targets"
+        },
+        {
+          "dest-uuid": "75597b7f-54e8-4f14-88c9-e81485ece483",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "targets"
+        }
+      ],
+      "uuid": "48967ac7-835f-49c3-9f79-635a93d36573",
+      "value": "Ukrainian IT Army"
+    },
+    {
+      "description": "The Jiangsu Province Ministry of State Security (JSSD) is a provincial arm of China’s Ministry of State Security based in Nanjing. In 2018, the U.S. Department of Justice charged JSSD officers and collaborators with conspiring to steal trade secrets from aerospace companies.",
+      "meta": {
+        "attribution-confidence": "50",
+        "cfr-suspected-state-sponsor": "China",
+        "cfr-target-category": [
+          "Private sector"
+        ],
+        "cfr-type-of-incident": "Espionage",
+        "country": "CN",
+        "refs": [
+          "https://www.cfr.org/cyber-operations/jiangsu-province-ministry-of-state-security-jssd",
+          "https://www.justice.gov/archives/opa/pr/chinese-intelligence-officers-and-their-recruited-hackers-and-insiders-conspired-steal",
+          "https://www.csoonline.com/article/567857/china-supported-c919-airliner-development-through-cyberespionage.html"
+        ],
+        "synonyms": [
+          "JSSD"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "742ff422-32e7-5517-af12-144a8977442d",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "part-of"
+        },
+        {
+          "dest-uuid": "12f90076-f03d-4a2d-9f33-7a274dc462bb",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "targets"
+        },
+        {
+          "dest-uuid": "c097471c-2405-4393-b6d7-afbcb5f0cd11",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "linked-to"
+        }
+      ],
+      "uuid": "3453bcca-ee55-45ac-b8d1-1045ec913407",
+      "value": "Jiangsu Province Ministry of State Security"
+    },
+    {
+      "description": "U.S. Cyber Command (USCYBERCOM) is a U.S. military command responsible for cyberspace operations. CFR attributes disruptions of the Internet Research Agency in 2018 and the TrickBot botnet in 2020 to the command.",
+      "meta": {
+        "attribution-confidence": "50",
+        "cfr-suspected-state-sponsor": "United States of America",
+        "cfr-suspected-victims": [
+          "Russia"
+        ],
+        "cfr-target-category": [
+          "Government"
+        ],
+        "cfr-type-of-incident": "Sabotage",
+        "country": "US",
+        "refs": [
+          "https://www.cfr.org/cyber-operations/us-cyber-command",
+          "https://www.cfr.org/cyber-operations/u-s-cyber-command-offensive-attack-of-russian-troll-farm",
+          "https://www.cfr.org/cyber-operations/targeting-of-trickbot-computer-networks",
+          "https://www.wired.com/story/cyber-command-ira-strike-sends-signal/"
+        ],
+        "synonyms": [
+          "USCYBERCOM",
+          "United States Cyber Command"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "00806466-754d-44ea-ad6f-0caf59cb8556",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "targets"
+        },
+        {
+          "dest-uuid": "84668357-5a8c-4bdd-9f0f-6b50b2525553",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "targets"
+        }
+      ],
+      "uuid": "5aaf1387-4089-4e09-a297-2e82e77a25d2",
+      "value": "U.S. Cyber Command"
     }
   ],
-  "version": 363
+  "version": 364
 }
