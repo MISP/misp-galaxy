@@ -118,6 +118,15 @@
                   "type": "string"
                 }
               },
+              "vulnerabilities-exploited": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^CVE-[0-9]{4}-[0-9]{4,}$"
+                }
+              },
               "status": {
                 "type": "string"
               },
