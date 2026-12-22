@@ -20,6 +20,25 @@ If you want to contribute to an existing galaxy cluster, we advise you to review
 Update the [curated entries](tools/ai/seed.json) and run `python3 tools/gen_ai.py`.
 The [generator guide](tools/ai/README.md) covers optional imports from Ollama, OpenRouter and models.dev, alias matching and offline regeneration.
 
+##### `android` and `ios` MISP Galaxies
+
+Run `python3 tools/review_mobile_malware.py > ../mobile-review.json` to
+identify potential additions and missing relationships without editing either
+cluster. The [review guide](tools/review_mobile_malware.md) explains how to
+include an MVT snapshot and leads from other research.
+
+These clusters are curated by platform. The [Mobile Verification Toolkit index](https://github.com/mvt-project/mvt-indicators/blob/main/indicators.yaml)
+links to investigations that can help identify new families. Check the original
+report for the malware name and affected platform before adding an entry.
+A collection can cover several families, a campaign or a vendor.
+
+Check existing values and synonyms before adding a name. Keep the UUID and
+tag of an existing entry and add alternate names to `meta.synonyms`. Cite the
+report in `meta.refs`. For cross-references, check the platform and identity
+against the local `mitre-software` and `malpedia` clusters. When both mobile
+variants are documented, link the iOS entry to its Android counterpart with
+`related-to`.
+
 ##### `dettect-data-source` MISP Galaxy
 
 Run `python3 tools/gen_dettect.py` from the repository root to refresh the
