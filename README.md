@@ -1084,7 +1084,7 @@ Category: *framework* - source: *https://github.com/vz-risk/veris* - total: *220
 
 [Wiper](https://www.misp-galaxy.org/wiper) - Wiper malware is an enumeration of destructive malware families designed to delete, overwrite, or otherwise irreversibly damage files and systems on compromised infrastructure.
 
-Category: *tool* - source: *MISP Project* - total: *25* elements
+Category: *tool* - source: *MISP Project* - total: *24* elements
 
 [[HTML](https://www.misp-galaxy.org/wiper)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/wiper.json)]
 
