@@ -56,7 +56,7 @@ Category: *firearm* - source: *https://ammo.com/* - total: *409* elements
 
 [Android](https://www.misp-galaxy.org/android) - Android malware galaxy based on multiple open sources.
 
-Category: *tool* - source: *Open Sources* - total: *457* elements
+Category: *tool* - source: *Open Sources* - total: *489* elements
 
 [[HTML](https://www.misp-galaxy.org/android)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/android.json)]
 
@@ -355,6 +355,14 @@ Category: *Intelligence Agencies* - source: *https://en.wikipedia.org/wiki/List_
 Category: *dwva* - source: *https://interpol-innovation-centre.github.io/DW-VA-Taxonomy/* - total: *94* elements
 
 [[HTML](https://www.misp-galaxy.org/interpol-dwva)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/interpol-dwva.json)]
+
+## iOS
+
+[iOS](https://www.misp-galaxy.org/ios) - Malware targeting Apple iOS, including spyware, banking trojans and information stealers documented in public research.
+
+Category: *tool* - source: *Open Sources* - total: *22* elements
+
+[[HTML](https://www.misp-galaxy.org/ios)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/ios.json)]
 
 ## IT Infrastructure Equipment
 

@@ -1,6 +1,7 @@
 {
   "authors": [
-    "Unknown"
+    "Unknown",
+    "MISP Project"
   ],
   "category": "tool",
   "description": "Android malware galaxy based on multiple open sources.",
@@ -4649,9 +4650,22 @@
       "meta": {
         "refs": [
           "https://www.threatfabric.com/blogs/vultur-v-for-vnc.html",
-          "https://twitter.com/_icebre4ker_/status/1485651238175846400"
+          "https://twitter.com/_icebre4ker_/status/1485651238175846400",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/apk.vultur"
+        ],
+        "synonyms": [
+          "Vultur"
+        ],
+        "type": [
+          "Banking trojan"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "49b1c344-ce13-48bf-9839-909ba57649c4",
+          "type": "related-to"
+        }
+      ],
       "uuid": "66026639-132f-436e-8348-1219714e9f62",
       "value": "Vulture"
     },
@@ -4659,9 +4673,24 @@
       "description": "Starting in June 2018, a number of new malware downloader samples that infect users with BankBot Anubis (aka Go_P00t) was discovered. The campaign features at least 10 malicious downloaders disguised as various applications, all of which fetch mobile banking Trojans that run on Android-based devices. Anubis Masquerades as Google Protect.",
       "meta": {
         "refs": [
-          "https://securityintelligence.com/anubis-strikes-again-mobile-malware-continues-to-plague-users-in-official-app-stores/"
+          "https://securityintelligence.com/anubis-strikes-again-mobile-malware-continues-to-plague-users-in-official-app-stores/",
+          "https://attack.mitre.org/software/S0422",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/apk.anubis"
+        ],
+        "type": [
+          "Banking trojan"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "a3c59d82-2c7c-44e5-a869-68e0a3e5935e",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "85975621-5126-40cb-8083-55cbfa75121b",
+          "type": "related-to"
+        }
+      ],
       "uuid": "d21ab582-2286-4827-9710-0eb283244ff1",
       "value": "Anubis"
     },
@@ -4669,7 +4698,12 @@
       "description": "The Android banking Trojan Godfather is currently being utilized by cybercriminals to attack users of popular financial services across the globe. Godfather is designed to allow threat actors to harvest login credentials for banking applications and other financial services, and drain the accounts. To date, its victims include users of over 400 international targets, including banking applications, cryptocurrency wallets, and crypto exchanges.\nFew people realize that hiding under Godfather’s hood is an old banking Trojan called Anubis, whose functionality has become outdated due to Android updates and the efforts of malware detection and prevention providers.\nGroup-IB first detected Godfather, a mobile banking Trojan that steals the banking and cryptocurrency exchange credentials of users, in June 2021. Almost a year later, in March 2022, researchers at Threat Fabric were the first to mention the banking Trojan publicly. A few months later, in June, the Trojan stopped being circulated. One of the reasons, Group-IB analysts believe, why Godfather was taken out of use was for developers to update the Trojan further. Sure enough, Godfather reappeared in September 2022, now with slightly modified WebSocket functionality.",
       "meta": {
         "refs": [
-          "https://blog.group-ib.com/godfather-trojan"
+          "https://blog.group-ib.com/godfather-trojan",
+          "https://attack.mitre.org/software/S1231",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/apk.godfather"
+        ],
+        "type": [
+          "Banking trojan"
         ]
       },
       "related": [
@@ -4679,6 +4713,14 @@
             "estimative-language:likelihood-probability=\"likely\""
           ],
           "type": "successor-of"
+        },
+        {
+          "dest-uuid": "bf064476-25b8-493c-a1e7-dd707b3f7f52",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "8e95a9d5-08fb-4f11-b70a-622148bd1e62",
+          "type": "related-to"
         }
       ],
       "uuid": "dddfa582-3df3-4832-bffe-c38e70b710ac",
@@ -4751,7 +4793,11 @@
           "https://www.bleepingcomputer.com/news/security/new-exo-android-trojan-sold-on-hacking-forums-dark-web/",
           "https://www.bleepingcomputer.com/news/security/new-android-banking-malware-remotely-takes-control-of-your-device/",
           "https://www.bleepingcomputer.com/news/security/source-code-for-exobot-android-banking-trojan-leaked-online/",
-          "https://any.run/malware-trends/Octo/"
+          "https://any.run/malware-trends/Octo/",
+          "https://attack.mitre.org/software/S0522"
+        ],
+        "type": [
+          "Banking trojan"
         ]
       },
       "related": [
@@ -4775,6 +4821,10 @@
             "estimative-language:likelihood-probability=\"likely\""
           ],
           "type": "variant-of"
+        },
+        {
+          "dest-uuid": "c91cec55-634c-4670-ba10-2dc7ceb28e98",
+          "type": "related-to"
         }
       ],
       "uuid": "18291752-7340-4478-8347-63e402429a42",
@@ -4815,9 +4865,24 @@
       "description": "Dendroid is an Android remote access trojan sold in underground forums with capabilities for data theft and device control.",
       "meta": {
         "refs": [
-          "https://en.wikipedia.org/wiki/Dendroid_(malware)"
+          "https://en.wikipedia.org/wiki/Dendroid_(malware)",
+          "https://attack.mitre.org/software/S0301",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/apk.dendroid"
+        ],
+        "type": [
+          "RAT"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "317a2c10-d489-431e-b6b2-f0251fddc88e",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "89989df2-e8bc-4074-a8a2-130a15d6625f",
+          "type": "related-to"
+        }
+      ],
       "uuid": "0af5b715-8923-4927-8d82-0c866f9f0e7a",
       "value": "Dendroid"
     },
@@ -4845,9 +4910,28 @@
       "description": "FluBot is an Android banking malware delivered via smishing campaigns that steals credentials and contact data.",
       "meta": {
         "refs": [
-          "https://en.wikipedia.org/wiki/FluBot"
+          "https://en.wikipedia.org/wiki/FluBot",
+          "https://www.europol.europa.eu/media-press/newsroom/news/takedown-of-sms-based-flubot-spyware-infecting-android-phones",
+          "https://attack.mitre.org/software/S1067",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/apk.flubot"
+        ],
+        "synonyms": [
+          "Cabassous"
+        ],
+        "type": [
+          "Banking trojan"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "f5ff006c-702f-4ded-8e60-ca6c540d91bc",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "ef91833f-3334-4955-9218-f106494e9fc0",
+          "type": "related-to"
+        }
+      ],
       "uuid": "11ce956e-2431-4a2c-9662-858340373886",
       "value": "FluBot"
     },
@@ -4865,9 +4949,25 @@
       "description": "Hermit is commercial Android spyware used in targeted attacks to exfiltrate messages, calls, and device data.",
       "meta": {
         "refs": [
-          "https://en.wikipedia.org/wiki/Hermit_(spyware)"
+          "https://en.wikipedia.org/wiki/Hermit_(spyware)",
+          "https://www.lookout.com/blog/hermit-spyware-discovery",
+          "https://blog.google/threat-analysis-group/italian-spyware-vendor-targets-users-in-italy-and-kazakhstan/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/apk.hermit"
+        ],
+        "type": [
+          "Spyware"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "b95f25a0-ba22-4320-95e3-323fbf852846",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "28ed79b6-a11d-4e41-af80-ece8f0e0c2d3",
+          "type": "related-to"
+        }
+      ],
       "uuid": "d708d50a-9601-49e0-82b3-fee6ae87f57b",
       "value": "Hermit"
     },
@@ -4886,9 +4986,36 @@
       "description": "Pegasus is advanced spyware with Android capabilities including exploit-based infection and extensive surveillance.",
       "meta": {
         "refs": [
-          "https://en.wikipedia.org/wiki/Pegasus_(spyware)"
+          "https://en.wikipedia.org/wiki/Pegasus_(spyware)",
+          "https://security.googleblog.com/2017/04/an-investigation-of-chrysaor-malware-on.html",
+          "https://attack.mitre.org/software/S0316",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/apk.chrysaor"
+        ],
+        "synonyms": [
+          "Chrysaor"
+        ],
+        "type": [
+          "Spyware"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "93799a9d-3537-43d8-b6f4-17215de1657c",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "52acea22-7d88-433c-99e6-8fef1657e3ad",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "49d8e89f-401d-4d3d-9155-5758a346a4a1",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "9d7c772b-43f1-49cf-bc70-7a7cd2ed34c8",
+          "type": "related-to"
+        }
+      ],
       "uuid": "99cb1983-f748-409b-a56f-bcb9ea970a4d",
       "value": "Pegasus"
     },
@@ -4896,9 +5023,19 @@
       "description": "Predator is Android spyware associated with Cytrox and Intellexa that supports stealthy surveillance and data collection.",
       "meta": {
         "refs": [
-          "https://en.wikipedia.org/wiki/Predator_(spyware)"
+          "https://en.wikipedia.org/wiki/Predator_(spyware)",
+          "https://blog.talosintelligence.com/mercenary-intellexa-predator/"
+        ],
+        "type": [
+          "Spyware"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "4dbfa61e-0cf5-4142-babf-3cdce348568d",
+          "type": "related-to"
+        }
+      ],
       "uuid": "20738b99-5805-4b9b-9470-3d47ba987d49",
       "value": "Predator"
     },
@@ -5026,7 +5163,11 @@
       "description": "CapraRAT is an Android remote access trojan used by Transparent Tribe (APT36, Earth Karkaddan). Trend Micro notes its design is clearly similar to the group's Windows malware, Crimson RAT.",
       "meta": {
         "refs": [
-          "https://www.trendmicro.com/en_us/research/22/a/investigating-apt36-or-earth-karkaddans-attack-chain-and-malware.html"
+          "https://www.trendmicro.com/en_us/research/22/a/investigating-apt36-or-earth-karkaddans-attack-chain-and-malware.html",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/apk.capra_rat"
+        ],
+        "type": [
+          "RAT"
         ]
       },
       "related": [
@@ -5036,11 +5177,710 @@
             "estimative-language:likelihood-probability=\"likely\""
           ],
           "type": "used-by"
+        },
+        {
+          "dest-uuid": "7cd1c5f3-7635-46d2-87f1-e638fb8d714c",
+          "type": "related-to"
         }
       ],
       "uuid": "912ed990-b4cf-4a99-a36c-c0fe88d921fb",
       "value": "CapraRAT"
+    },
+    {
+      "description": "Anatsa, also known as TeaBot, is an Android banking trojan that captures credentials and text messages. Cleafy first reported it targeting customers of European banks.",
+      "meta": {
+        "refs": [
+          "https://www.cleafy.com/cleafy-labs/teabot",
+          "https://www.threatfabric.com/blogs/smishing-campaign-in-nl-spreading-cabassous-and-anatsa.html",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/apk.anatsa"
+        ],
+        "synonyms": [
+          "TeaBot",
+          "Toddler"
+        ],
+        "type": [
+          "Banking trojan"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "147081b9-7e59-4613-ad55-bbc08141fee1",
+          "type": "related-to"
+        }
+      ],
+      "uuid": "c54dc94b-324c-5a69-a253-2c8f1a51a2ea",
+      "value": "Anatsa"
+    },
+    {
+      "description": "BadBazaar is Android spyware distributed in apps aimed at Uyghurs and other Turkic communities. Lookout documented collection of location, call logs and messages.",
+      "meta": {
+        "refs": [
+          "https://www.lookout.com/threat-intelligence/article/badbazaar-surveillanceware-apt15",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/apk.badbazaar"
+        ],
+        "type": [
+          "Spyware"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "80b30290-40d3-4ce3-a878-2e0af4b107d8",
+          "type": "related-to"
+        }
+      ],
+      "uuid": "3669976f-ffe7-5c5c-b7c3-660141320aa2",
+      "value": "BadBazaar"
+    },
+    {
+      "description": "BingoMod is an Android remote access trojan used for fraudulent bank transfers. Cleafy observed it wiping data from compromised phones after the fraud.",
+      "meta": {
+        "refs": [
+          "https://www.cleafy.com/cleafy-labs/bingomod-the-new-android-rat-that-steals-money-and-wipes-data",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/apk.bingomod"
+        ],
+        "type": [
+          "RAT"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "2778f61a-48e4-4585-8eff-983d5a4fd6ac",
+          "type": "related-to"
+        }
+      ],
+      "uuid": "e5a91da0-c64a-5945-bd00-1542040d55de",
+      "value": "BingoMod"
+    },
+    {
+      "description": "BRATA is an Android remote access trojan first reported in Brazil. It can stream the screen of an infected phone and has been used in banking fraud.",
+      "meta": {
+        "refs": [
+          "https://securelist.com/spying-android-rat-from-brazil-brata/92775/",
+          "https://www.cleafy.com/cleafy-labs/how-brata-is-monitoring-your-bank-account",
+          "https://attack.mitre.org/software/S1094",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/apk.brata"
+        ],
+        "type": [
+          "RAT"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "5aff44ab-5a41-49bb-b5d1-b4876d0437f4",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "d9ff080d-cde0-48da-89db-53435c99446b",
+          "type": "related-to"
+        }
+      ],
+      "uuid": "5797b010-4b1d-5918-94df-b628c9d8dcdd",
+      "value": "BRATA"
+    },
+    {
+      "description": "BTMOB is an Android remote access trojan distributed through phishing campaigns. ESET documented its use in Brazil to take control of phones and collect sensitive data.",
+      "meta": {
+        "refs": [
+          "https://www.welivesecurity.com/en/malware/btmob-stealthy-rat-burrowing-deep-android-devices",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/apk.btmob"
+        ],
+        "synonyms": [
+          "BTMOB RAT"
+        ],
+        "type": [
+          "RAT"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "3d244016-fa66-45ac-8f96-7ae7d158e931",
+          "type": "related-to"
+        }
+      ],
+      "uuid": "4ec2c87c-a3d3-54f8-a356-d2f01108131b",
+      "value": "BTMOB"
+    },
+    {
+      "description": "Chameleon is an Android banking trojan that impersonates legitimate apps and abuses accessibility services. Researchers observed campaigns targeting users in Australia and Poland.",
+      "meta": {
+        "refs": [
+          "https://www.threatfabric.com/blogs/android-banking-trojan-chameleon-is-back-in-action",
+          "https://attack.mitre.org/software/S1083",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/apk.chameleon"
+        ],
+        "type": [
+          "Banking trojan"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "2cf00c5a-857d-4cb6-8f03-82f15bee0f6f",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "90b3a256-311d-416b-b333-e02b910ba75d",
+          "type": "related-to"
+        }
+      ],
+      "uuid": "854ed23c-4931-5f2e-a606-0b16513e41ff",
+      "value": "Chameleon"
+    },
+    {
+      "description": "Crocodilus is an Android banking trojan that targets banking apps and cryptocurrency wallets. ThreatFabric documented campaigns in Europe and Latin America in 2025.",
+      "meta": {
+        "refs": [
+          "https://www.threatfabric.com/blogs/crocodilus-mobile-malware-evolving-fast-going-global",
+          "https://attack.mitre.org/software/S9004",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/apk.crocodilus"
+        ],
+        "type": [
+          "Banking trojan"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "eed7b988-0279-4c4f-bfa9-d81f5444a04b",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "a2b69930-86ad-47ab-a8a1-1601f30b7f0d",
+          "type": "related-to"
+        }
+      ],
+      "uuid": "75eb27ff-62ba-5006-be97-512032dc9933",
+      "value": "Crocodilus"
+    },
+    {
+      "description": "DCHSpy is Android surveillance software distributed as VPN clients and other seemingly legitimate apps. Lookout reported campaigns using political themes to lure users in Iran.",
+      "meta": {
+        "refs": [
+          "https://www.lookout.com/threat-intelligence/article/lookout-discovers-iranian-dchsy-surveillanceware",
+          "https://attack.mitre.org/software/S1243",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/apk.dchspy"
+        ],
+        "type": [
+          "Spyware"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "6d5c257d-e6de-4c95-a7e8-09ac9386007d",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "d70da110-3e0d-475d-8dd2-d8614f07a3ae",
+          "type": "related-to"
+        }
+      ],
+      "uuid": "fc8cb2ad-70fc-5d6d-bdfe-f57e97bb3199",
+      "value": "DCHSpy"
+    },
+    {
+      "description": "DragonEgg is modular Android spyware found in apps posing as keyboards and messaging clients. ThreatFabric linked it to the LightSpy surveillance framework.",
+      "meta": {
+        "refs": [
+          "https://www.lookout.com/threat-intelligence/article/wyrmspy-dragonegg-surveillanceware-apt41",
+          "https://www.threatfabric.com/blogs/lightspy-mapt-mobile-payment-system-attack",
+          "https://attack.mitre.org/software/S1185",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/apk.dragonegg"
+        ],
+        "type": [
+          "Spyware"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "5b5d1e6c-e7de-4b46-ab8f-8556e8745927",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "4ef28f14-17f4-4f87-a292-e63b42027c8c",
+          "type": "related-to"
+        }
+      ],
+      "uuid": "e9dfec82-3cf2-51e7-b71f-02f8508db77b",
+      "value": "DragonEgg"
+    },
+    {
+      "description": "EagleMsgSpy is Android surveillance software documented by Lookout in China. It collects messages from chat apps, screen recordings, call logs and location data.",
+      "meta": {
+        "refs": [
+          "https://www.lookout.com/threat-intelligence/article/eaglemsgspy-chinese-android-surveillanceware",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/apk.eagle_msg_spy"
+        ],
+        "type": [
+          "Spyware"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "1b53d17e-ab9c-4b9f-8c01-588bccac4dee",
+          "type": "related-to"
+        }
+      ],
+      "uuid": "58b3dd72-ed09-531c-a5c4-059165cee0ee",
+      "value": "EagleMsgSpy"
+    },
+    {
+      "description": "FjordPhantom is Android malware targeting banking customers in Southeast Asia. Promon identified it in counterfeit banking apps that run a legitimate app in a virtual environment.",
+      "meta": {
+        "refs": [
+          "https://promon.io/security-news/fjordphantom-android-malware",
+          "https://attack.mitre.org/software/S1208"
+        ],
+        "type": [
+          "Banking trojan"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "cfe91950-c01f-4e1f-ada1-7ac9b4f79fd4",
+          "type": "related-to"
+        }
+      ],
+      "uuid": "7f890c35-be06-5847-a9f1-c00d1afc99ee",
+      "value": "FjordPhantom"
+    },
+    {
+      "description": "GoldPickaxe.Android is a banking trojan that collects identity documents and facial images. Group-IB documented its use in financial fraud campaigns in Southeast Asia.",
+      "meta": {
+        "refs": [
+          "https://www.group-ib.com/blog/goldfactory-ios-trojan/"
+        ],
+        "synonyms": [
+          "GoldPickaxe.Android"
+        ],
+        "type": [
+          "Banking trojan"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "74268518-8dd9-4223-9f7f-54421463cdb3",
+          "type": "related-to"
+        }
+      ],
+      "uuid": "9dc63e2d-f0b1-5c5e-9c5e-de85baac191f",
+      "value": "GoldPickaxe"
+    },
+    {
+      "description": "Lipizzan is Android spyware that collects messages, location data and recordings of calls. Google identified it in a small set of targeted infections in 2017.",
+      "meta": {
+        "refs": [
+          "https://android-developers.googleblog.com/2017/07/from-chrysaor-to-lipizzan-blocking-new.html"
+        ],
+        "type": [
+          "Spyware"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "62082c88-58a2-4c12-b511-7719b3f010a3",
+          "type": "related-to"
+        }
+      ],
+      "uuid": "1c99d416-16d6-5bae-b487-b0442a7d1700",
+      "value": "Lipizzan"
+    },
+    {
+      "description": "Mandrake is an Android espionage platform distributed through seemingly legitimate apps. Its operators select a subset of users for surveillance.",
+      "meta": {
+        "refs": [
+          "https://attack.mitre.org/software/S0485",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/apk.mandrake"
+        ],
+        "type": [
+          "Spyware"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "52c994fa-b6c8-45a8-9586-a4275cf19307",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "0f587654-7f70-43be-9f1f-95e3a2cc2014",
+          "type": "related-to"
+        }
+      ],
+      "uuid": "71db9720-79e6-5690-9e52-b4008c2f433e",
+      "value": "Mandrake"
+    },
+    {
+      "description": "Osservatorio Nessuno documented Morpheus in 2026 as Android spyware that captures screenshots and monitors WhatsApp. The researchers linked part of its infrastructure to IPS Intelligence.",
+      "meta": {
+        "refs": [
+          "https://osservatorionessuno.org/blog/2026/04/morpheus-a-new-spyware-linked-to-ips-intelligence"
+        ],
+        "type": [
+          "Spyware"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "25ab634e-a20b-4b0b-8659-82119126f991",
+          "type": "related-to"
+        }
+      ],
+      "uuid": "3ee00af7-a338-5dfe-908a-3cbcb63da753",
+      "value": "Morpheus"
+    },
+    {
+      "description": "NGate is Android malware used in payment card fraud. ESET documented attacks on Czech bank customers in which it relayed near-field communication data from payment cards.",
+      "meta": {
+        "refs": [
+          "https://www.welivesecurity.com/en/eset-research/ngate-android-malware-relays-nfc-traffic-to-steal-cash/",
+          "https://attack.mitre.org/software/S9040"
+        ],
+        "type": [
+          "Banking trojan"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "9a3315e6-667d-4b64-b789-5e01653110a5",
+          "type": "related-to"
+        }
+      ],
+      "uuid": "57861e97-20c8-5720-836b-c723c99a99f8",
+      "value": "NGate"
+    },
+    {
+      "description": "NoviSpy is Android spyware identified by Amnesty International on the phones of journalists and activists in Serbia. It can capture screenshots and collect personal data.",
+      "meta": {
+        "refs": [
+          "https://securitylab.amnesty.org/latest/2024/12/serbia-a-digital-prison-spyware-and-cellebrite-used-on-journalists-and-activists/"
+        ],
+        "type": [
+          "Spyware"
+        ]
+      },
+      "uuid": "aab66c3a-06f6-514b-aad6-e4859112aca6",
+      "value": "NoviSpy"
+    },
+    {
+      "description": "ResidentBat is Android spyware documented by Reporters Without Borders in Belarus. It collects call logs, microphone recordings, screen captures and messages.",
+      "meta": {
+        "refs": [
+          "https://rsf.org/en/exclusive-rsf-uncovers-new-spyware-belarus",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/apk.residentbat"
+        ],
+        "type": [
+          "Spyware"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "8f239014-c9ef-4e98-97d2-174f7c7de740",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "a252cd34-f7cb-4c17-8db2-64464619ff4b",
+          "type": "related-to"
+        }
+      ],
+      "uuid": "6055ce9a-a5ac-5b8f-91ec-3ea162f48314",
+      "value": "ResidentBat"
+    },
+    {
+      "description": "SharkBot is an Android banking trojan that abuses accessibility services to initiate unauthorized transfers from compromised devices.",
+      "meta": {
+        "refs": [
+          "https://www.cleafy.com/cleafy-labs/sharkbot-a-new-generation-of-android-trojan-is-targeting-banks-in-europe",
+          "https://attack.mitre.org/software/S1055",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/apk.sharkbot"
+        ],
+        "type": [
+          "Banking trojan"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "9cd72f5c-bec0-4f7e-bb6d-296937116291",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "7b20fdb1-5aee-4f17-a88e-bcd72c893f0a",
+          "type": "related-to"
+        }
+      ],
+      "uuid": "7a4610c6-2a30-50ad-a58c-01dbe5860721",
+      "value": "SharkBot"
+    },
+    {
+      "description": "S.O.V.A. is an Android banking trojan first reported in 2021. It targets banking and shopping apps as well as cryptocurrency wallets.",
+      "meta": {
+        "refs": [
+          "https://www.cleafy.com/cleafy-labs/sova-malware-is-back-and-is-evolving-rapidly",
+          "https://attack.mitre.org/software/S1062",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/apk.sova"
+        ],
+        "synonyms": [
+          "SOVA"
+        ],
+        "type": [
+          "Banking trojan"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "4b53eb01-57d7-47b4-b078-22766b002b36",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "2aa95661-b63a-432e-8e5e-74ac93b42d57",
+          "type": "related-to"
+        }
+      ],
+      "uuid": "1c76dcc3-103c-5567-ae25-b43cd7e5c5a2",
+      "value": "S.O.V.A."
+    },
+    {
+      "description": "SparkCat is a malicious component found in Android apps, including some distributed through Google Play. It uses optical character recognition to find cryptocurrency wallet recovery phrases in images.",
+      "meta": {
+        "refs": [
+          "https://securelist.com/sparkcat-stealer-in-app-store-and-google-play/115385/"
+        ],
+        "type": [
+          "Information stealer"
+        ]
+      },
+      "uuid": "cf5d2bf1-5d59-58ca-8b8b-d43751b74253",
+      "value": "SparkCat"
+    },
+    {
+      "description": "SparkKitty is a trojan found in Android apps distributed through Google Play and unofficial channels. It steals images from the device photo gallery.",
+      "meta": {
+        "refs": [
+          "https://securelist.com/sparkkitty-ios-android-malware/116793/"
+        ],
+        "type": [
+          "Information stealer"
+        ]
+      },
+      "uuid": "dfeb151e-8b6f-5883-91b7-c5fa4af1e4ba",
+      "value": "SparkKitty"
+    },
+    {
+      "description": "Spyrtacus is Android spyware associated with the Italian company SIO. Researchers documented call recording, screen capture and collection of WhatsApp messages.",
+      "meta": {
+        "refs": [
+          "https://osservatorionessuno.org/blog/2026/04/italian-spyware-maker-sio-still-developing-and-distributing-spyrtacus/"
+        ],
+        "type": [
+          "Spyware"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "2cbe733e-cd7b-4c53-a41e-e4aafefc5f2c",
+          "type": "related-to"
+        }
+      ],
+      "uuid": "f1b2346c-6138-5c5b-98d5-9153985451e1",
+      "value": "Spyrtacus"
+    },
+    {
+      "description": "SpyC23 is Android spyware used by APT-C-23 against targets in the Middle East. ESET documented versions that collect notifications and record calls.",
+      "meta": {
+        "refs": [
+          "https://www.welivesecurity.com/2020/09/30/aptc23-group-evolves-its-android-spyware/",
+          "https://attack.mitre.org/software/S1195",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/apk.spyc23"
+        ],
+        "type": [
+          "Spyware"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "95811c0a-abe0-4e7f-a0cc-b0662ced5807",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "8fb4910f-e645-4465-a202-a20835416c87",
+          "type": "related-to"
+        }
+      ],
+      "uuid": "2a453234-0fd7-56e9-a3a2-2ab81a3ea16a",
+      "value": "SpyC23"
+    },
+    {
+      "description": "SpyNote is an Android remote access trojan with surveillance features. ThreatFabric documented variants targeting customers of financial institutions.",
+      "meta": {
+        "refs": [
+          "https://www.threatfabric.com/blogs/spynote-rat-targeting-financial-institutions.html",
+          "https://attack.mitre.org/software/S0305",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/apk.spynote"
+        ],
+        "synonyms": [
+          "SpyNote RAT"
+        ],
+        "type": [
+          "RAT"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "20dbaf05-59b8-4dc6-8777-0b17f4553a23",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "31592c69-d540-4617-8253-71ae0c45526c",
+          "type": "related-to"
+        }
+      ],
+      "uuid": "e804e710-6355-56c7-8b24-5235401c3a68",
+      "value": "SpyNote"
+    },
+    {
+      "description": "Sturnus is an Android banking trojan that targets financial apps and monitors messages displayed in WhatsApp, Telegram and Signal.",
+      "meta": {
+        "refs": [
+          "https://www.threatfabric.com/blogs/sturnus-banking-trojan-bypassing-whatsapp-telegram-and-signal",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/apk.sturnus"
+        ],
+        "type": [
+          "Banking trojan"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "5bd9ebca-e0dd-4d68-8ac9-7a384415d6e2",
+          "type": "related-to"
+        }
+      ],
+      "uuid": "2632a90e-3792-598e-81b2-a2dbaaa98c75",
+      "value": "Sturnus"
+    },
+    {
+      "description": "ToxicPanda is an Android banking trojan used to conduct fraudulent transactions from infected phones. Cleafy documented attacks on banking customers in Europe and Latin America.",
+      "meta": {
+        "refs": [
+          "https://www.cleafy.com/cleafy-labs/toxicpanda-a-new-banking-trojan-from-asia-hit-europe-and-latam",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/apk.toxic_panda"
+        ],
+        "type": [
+          "Banking trojan"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "7ac4865d-dc9d-468e-a462-67dfc63d118b",
+          "type": "related-to"
+        }
+      ],
+      "uuid": "d1c6cbb6-371f-5221-9b8c-3e2dd1c79955",
+      "value": "ToxicPanda"
+    },
+    {
+      "description": "Triada is a modular Android malware family first described by Kaspersky in 2016. Early variants interfered with SMS-based payments and installed additional malware.",
+      "meta": {
+        "refs": [
+          "https://securelist.com/attack-on-zygote-a-new-twist-in-the-evolution-of-mobile-threats/74032/",
+          "https://attack.mitre.org/software/S0424",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/apk.triada"
+        ],
+        "type": [
+          "Backdoor"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "f082fc59-0317-49cf-971f-a1b6296ebb52",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "fa5fdfd2-8142-43f5-9b48-d1033b5398c8",
+          "type": "related-to"
+        }
+      ],
+      "uuid": "3897bd45-a94d-51c8-a50f-dae87ef6cdb1",
+      "value": "Triada"
+    },
+    {
+      "description": "TrickMo is an Android banking trojan originally associated with TrickBot campaigns in Germany. It collects authentication codes and other sensitive information from infected phones.",
+      "meta": {
+        "refs": [
+          "https://www.cleafy.com/cleafy-labs/a-new-trickmo-saga-from-banking-trojan-to-victims-data-leak",
+          "https://attack.mitre.org/software/S0427",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/apk.trickmo"
+        ],
+        "type": [
+          "Banking trojan"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "21170624-89db-4e99-bf27-58d26be07c3a",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "cff89ce1-a133-48a6-b8bd-e4f97cf23d6a",
+          "type": "related-to"
+        }
+      ],
+      "uuid": "039e49bc-2327-53cb-a056-ebdd438a7d21",
+      "value": "TrickMo"
+    },
+    {
+      "description": "UltraMob is spyware distributed through phishing sites impersonating mobile operators in Italy. Osservatorio Nessuno identified an Android version branded as a carrier app.",
+      "meta": {
+        "refs": [
+          "https://osservatorionessuno.org/blog/2026/11/ultramob-android-and-ios-spyware-framework/"
+        ],
+        "type": [
+          "Spyware"
+        ]
+      },
+      "uuid": "2edd5134-30e4-58d6-b2d1-b684f0c1bb7e",
+      "value": "UltraMob"
+    },
+    {
+      "description": "VajraSpy is Android spyware found in messaging and news apps. ESET documented variants that collect contacts, text messages, call logs and files.",
+      "meta": {
+        "refs": [
+          "https://www.welivesecurity.com/en/eset-research/vajraspy-patchwork-espionage-apps/",
+          "https://attack.mitre.org/software/S9006",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/apk.vajraspy"
+        ],
+        "type": [
+          "Spyware"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "8205a875-3ed5-4be2-ab9b-14a7d29431d0",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "c328b30f-e076-47dc-8c93-4d20f62c72ab",
+          "type": "related-to"
+        }
+      ],
+      "uuid": "40f297f7-297f-502e-a639-fd6571c79bc6",
+      "value": "VajraSpy"
+    },
+    {
+      "description": "WyrmSpy is modular Android spyware that poses as a system app. Lookout linked it and DragonEgg to surveillance campaigns attributed to APT41.",
+      "meta": {
+        "refs": [
+          "https://www.lookout.com/threat-intelligence/article/wyrmspy-dragonegg-surveillanceware-apt41",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/apk.wyrmspy"
+        ],
+        "type": [
+          "Spyware"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "77f81373-bb3a-449d-82ff-b28fe31acef6",
+          "type": "related-to"
+        }
+      ],
+      "uuid": "bc040725-d331-5a80-8a67-a4a34aae73b7",
+      "value": "WyrmSpy"
     }
   ],
-  "version": 28
+  "version": 29
 }
