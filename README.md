@@ -30,6 +30,14 @@ Open the APT29 cluster’s **Matrix** tab to compare techniques observed in even
 
 ![MITRE ATT&CK Enterprise matrix with declared techniques for APT29 and similar clusters highlighted by tactic](doc/images/apt29-attack-matrix.png)
 
+## Explore relationships online
+
+Search the [MISP Galaxy relationship graph](https://misp-galaxy.org/graph/) by cluster name or UUID.
+In the [APT29 example](https://misp-galaxy.org/graph/?galaxy=threat-actor&cluster=APT29), select **SNOWYAMBER**
+and choose **View relationships** to see how the tool connects to both APT29 and UNC2452.
+
+![MISP Galaxy website showing APT29 linked to three tools, Midnight Blizzard, UNC2452 and MITRE ATT&CK group G0016](doc/images/apt29-website-graph.png)
+
 # Available Galaxy - clusters
 
 ## 360.net Threat Actors
