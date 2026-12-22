@@ -16930,18 +16930,37 @@
       "value": "DEV-0569"
     },
     {
-      "description": "From Russia with Love, is a threat actor group that emerged during the Russia-Ukraine war in 2022. They primarily engage in DDoS attacks and have targeted critical infrastructure, media, energy, and government entities. FRwL has been linked to the use of the Somnia ransomware, which they employ as a wiper rather than for financial gain. While there is no direct evidence linking FRwL to the Russian Main Intelligence Directorate, it is possible that they coordinate activities with state-aligned hacktivist groups.",
+      "description": "CERT-UA tracks From Russia with Love (FRwL), also known as Z-Team, as UAC-0118. The group has conducted denial-of-service attacks against government, media, energy and other critical infrastructure organizations. In November 2022, CERT-UA reported that the group had targeted Ukrainian organizations since spring 2022 and used Somnia as a wiper.",
       "meta": {
         "refs": [
+          "https://cert.gov.ua/article/2724253",
           "https://socprime.com/blog/somnia-malware-detection-uac-0118-aka-frwl-launches-cyber-attacks-against-organizations-in-ukraine-using-enhanced-malware-strains/",
           "https://spixnet.at/cybersecurity-blog/2022/11/15/russian-hacktivists-hit-ukrainian-orgs-with-ransomware-but-no-ransom-demands/",
           "https://outpost24.com/blog/ics-attack-classifications/"
         ],
         "synonyms": [
           "FRwL",
-          "FromRussiaWithLove"
+          "FromRussiaWithLove",
+          "From Russia with Love",
+          "Z-Team"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "907ed2ce-5407-4e4d-9b1a-596d5489b008",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "84668357-5a8c-4bdd-9f0f-6b50b2554b52",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "targets"
+        }
+      ],
       "uuid": "d869486a-ec70-4a74-897e-31aa7b3df48d",
       "value": "UAC-0118"
     },
@@ -25897,7 +25916,34 @@
       ],
       "uuid": "5aaf1387-4089-4e09-a297-2e82e77a25d2",
       "value": "U.S. Cyber Command"
+    },
+    {
+      "description": "In May 2024, CERT-UA and CSIRT-NBU reported that an actor used SuperOps RMM, a legitimate remote management tool, to target Ukrainian organizations. CERT-UA tracks this activity as UAC-0188. File names suggested possible additional targets in the financial and insurance sectors in Europe and the United States.",
+      "meta": {
+        "refs": [
+          "https://cert.gov.ua/article/6279419",
+          "https://cip.gov.ua/en/news/cert-ua-poperedzhaye-pro-kiberzagrozu-cilespryamovani-ataki-z-vikoristannyam-programi-viddalenogo-dostupu-superops-rmm"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "f50a98c0-c0e3-5303-82ef-887d151a96bc",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "84668357-5a8c-4bdd-9f0f-6b50b2554b52",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "targets"
+        }
+      ],
+      "uuid": "5348be3b-b3ef-42e4-bd25-b4839decf905",
+      "value": "UAC-0188"
     }
   ],
-  "version": 364
+  "version": 365
 }
