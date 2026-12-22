@@ -6,7 +6,7 @@ import json
 import re
 from collections import defaultdict
 from pathlib import Path
-from urllib.request import urlopen
+from urllib.request import HTTPRedirectHandler, build_opener
 from uuid import UUID, uuid5
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -26,10 +26,22 @@ DESCRIPTIONS = {
 }
 
 
+class NoRedirect(HTTPRedirectHandler):
+    """Keep downloads on the configured DeTT&CT mapping endpoint."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def download_mapping():
+    with build_opener(NoRedirect).open(DOWNLOAD, timeout=30) as response:
+        return json.load(response)
+
+
 def source_techniques(rows):
     """Invert DeTT&CT's technique mapping, keeping only its custom log sources."""
-    if not isinstance(rows, list):
-        raise ValueError("Expected a list of DeTT&CT mappings")
+    if not isinstance(rows, list) or not rows:
+        raise ValueError("Expected a non-empty list of DeTT&CT mappings")
     mapping = defaultdict(set)
     for row in rows:
         technique = row.get("technique_id") if isinstance(row, dict) else None
@@ -127,8 +139,7 @@ def main():
         if args.input:
             rows = json.loads(args.input.read_text(encoding="utf-8"))
         else:
-            with urlopen(DOWNLOAD, timeout=30) as response:
-                rows = json.load(response)
+            rows = download_mapping()
         generate(rows, args.output_dir)
     except (OSError, ValueError) as error:
         parser.error(str(error))

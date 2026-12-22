@@ -1,7 +1,11 @@
 import json
 import subprocess
 import sys
+from io import BytesIO
 from pathlib import Path
+from urllib.error import HTTPError
+from urllib.request import HTTPSHandler
+from urllib.response import addinfourl
 
 import pytest
 
@@ -19,6 +23,25 @@ def run(output, rows, check=True):
         [sys.executable, str(ROOT / "tools/gen_dettect.py"), "--input", str(snapshot), "--output-dir", str(output)],
         cwd=output, capture_output=True, text=True, check=check,
     )
+
+
+def test_mapping_redirect_is_not_followed(monkeypatch):
+    monkeypatch.syspath_prepend(str(ROOT))
+    from tools import gen_dettect
+
+    calls = []
+
+    def redirect(handler, request):
+        calls.append(request.full_url)
+        response = addinfourl(BytesIO(), {"location": "https://example.org/"}, request.full_url, 302)
+        response.msg = "Found"
+        return response
+
+    monkeypatch.setattr(HTTPSHandler, "https_open", redirect)
+    with pytest.raises(HTTPError) as error:
+        gen_dettect.download_mapping()
+    assert error.value.code == 302
+    assert calls == [gen_dettect.DOWNLOAD]
 
 
 def test_offline_update(tmp_path):
@@ -48,6 +71,7 @@ def test_offline_update(tmp_path):
 
 
 @pytest.mark.parametrize("rows", [
+    {},
     [],
     [{"technique_id": "T1003", "dettect_data_sources": [NETWORK]}],
     [{"technique_id": "T1572", "dettect_data_sources": WEB}],
