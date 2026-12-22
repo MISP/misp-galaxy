@@ -62,6 +62,7 @@ Rows listing only Network Traffic Content add no DeTT&CT mapping.
 
 - `refs` is an array of referenced URLs. We strongly recommend using the original source for the reference cluster. If you have additional URLs (not the original reference to the threat-actor name), we recommend using `additional_refs`.
 - Every meta field starting with `cfr-` must be related to information found on cfr.org.
+- Use `meta.vulnerabilities-exploited` for vulnerabilities that a source reports the actor exploited. List each CVE ID once in uppercase, for example `"vulnerabilities-exploited": ["CVE-2021-44228", "CVE-2022-30190"]`. Cite the supporting reports in `refs` or `additional_refs`. Omit the field when no exploitation is documented.
 - `attribution-confidence` is the confidence level for the threat actor's country of origin. The value ranges between `0` and `100`. By default, it's set to `50`.
 
 
