@@ -22,6 +22,11 @@ The [generator guide](tools/ai/README.md) covers optional imports from Ollama, O
 
 ##### `android` and `ios` MISP Galaxies
 
+Run `python3 tools/review_mobile_malware.py > ../mobile-review.json` to
+identify potential additions and missing relationships without editing either
+cluster. The [review guide](tools/review_mobile_malware.md) explains how to
+include an MVT snapshot and leads from other research.
+
 These clusters are curated by platform. The [Mobile Verification Toolkit index](https://github.com/mvt-project/mvt-indicators/blob/main/indicators.yaml)
 links to investigations that can help identify new families. Check the original
 report for the malware name and affected platform before adding an entry.
