@@ -724,7 +724,7 @@ Category: *meta* - source: *Project documentation* - total: *8* elements
 
 [SCOR Attack Paths](https://www.misp-galaxy.org/scor-attack-paths) - Informative galaxy: known attack paths through converged platforms. Every value uses the TEN form AN-ATT-Attack Path; individual paths are distinguished by meta.display_name and uuid. Each path describes initial access, lateral movement, and intended target (meta.initial-access, meta.lateral-movement, meta.intended-target), and lists the TENs it typically exploits in meta.toe-candidates (TOE reference notes in full TEN form). Relationships to TENs (the actual TOE relationship), Detection Signatures, and Resilience Measures are created by analysts in MISP, not precalculated here.
 
-Category: *attack-pattern* - source: *Open sources curated by the SCOR steward.* - total: *8* elements
+Category: *attack-pattern* - source: *Open sources curated by the SCOR steward.* - total: *9* elements
 
 [[HTML](https://www.misp-galaxy.org/scor-attack-paths)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/scor-attack-paths.json)]
 
@@ -732,7 +732,7 @@ Category: *attack-pattern* - source: *Open sources curated by the SCOR steward.*
 
 [SCOR Detection Signatures](https://www.misp-galaxy.org/scor-detection-signatures) - Reference vocabulary for SCOR AN-DET values. Every value uses the TEN form AN-DET-Detection Signature; individual signatures are distinguished by meta.display_name and uuid. Each signature is expressed as a full RootA (roota.io) rule embedded in meta.roota and carries a mandatory METEORSTORM layer mapping (meta.pce, meta.seg, meta.svc, meta.ast), each a METEORSTORM TAG value or NA. TDM relationships to TEN clusters are created by analysts in MISP, not precalculated here.
 
-Category: *scor* - source: *https://misp-galaxy.org/scor-detection-signatures/* - total: *1* elements
+Category: *scor* - source: *https://misp-galaxy.org/scor-detection-signatures/* - total: *2* elements
 
 [[HTML](https://www.misp-galaxy.org/scor-detection-signatures)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/scor-detection-signatures.json)]
 

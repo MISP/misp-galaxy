@@ -10,21 +10,10 @@
   "uuid": "6f4e2d9b-3c5a-4d7f-8b2c-1d3e4f5a6b02",
   "values": [
     {
-      "description": "Sustained UAS incursions over Gatwick Airport caused runway closures and disrupted operations across multiple days, illustrating low-altitude aerial threats to ground infrastructure without confirmed attribution.",
+      "description": "The airport closed its runway after drone sightings. About 1,000 flights were affected.\n\nNot known: Whether every sighting was a drone, and who flew them. The police closed the case without a charge.\n\nAnalyst note: The closure is real, the drones are not proven. Use it to show that a report alone can stop a site.",
       "meta": {
-        "an": [
-          "IOC (confirmed)",
-          "IOA",
-          "Threat",
-          "Resilience"
-        ],
-        "ast": [
-          "Hardware",
-          "Signals"
-        ],
-        "audit-pending": "true",
-        "confidence": "0",
-        "confidence-basis": "AUDIT-PENDING: historical incident inherited from the pre-refined SCOR seed. Confidence score and basis to be assigned by the SCOR steward as part of the first progressive content release; until then this entry exists for UUID stability and analyst discoverability.",
+        "confidence": "5",
+        "confidence-basis": "Witness reports only. The police received no photo or video.",
         "date": "2018-12",
         "exposure_domain": [
           "Kinetic"
@@ -33,14 +22,11 @@
           "Aerial"
         ],
         "refs": [
+          "https://www.theregister.com/2019/09/27/gatwick_drone_probe_closed_sussex_police",
           "https://en.wikipedia.org/wiki/Gatwick_Airport_drone_incident"
         ],
         "seg": [
-          "Low Altitude",
-          "Ground"
-        ],
-        "svc": [
-          "Control Plane"
+          "Low Altitude"
         ]
       },
       "related": [
@@ -57,55 +43,23 @@
             "scor:ten=\"SEG-LO-Low Altitude\""
           ],
           "type": "TOE"
-        },
-        {
-          "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-200000000003",
-          "tags": [
-            "scor:ten=\"SEG-GR-Ground\""
-          ],
-          "type": "TOE"
-        },
-        {
-          "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-300000000001",
-          "tags": [
-            "scor:ten=\"SVC-CP-Control Plane\""
-          ],
-          "type": "TOE"
-        },
-        {
-          "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-400000000001",
-          "tags": [
-            "scor:ten=\"AST-HW-Hardware\""
-          ],
-          "type": "TOE"
-        },
-        {
-          "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-400000000005",
-          "tags": [
-            "scor:ten=\"AST-SI-Signal\""
-          ],
-          "type": "TOE"
         }
       ],
       "uuid": "6f4e2d9b-3c5a-4d7f-8b2c-000000000001",
       "value": "Gatwick UAS Incursions"
     },
     {
-      "description": "Coordinated UAS and cruise-missile strikes on Saudi Aramco's Abqaiq processing facility and Khurais field temporarily removed roughly half of Saudi crude output, demonstrating cross-domain aerial kinetic effects against critical ground infrastructure.",
+      "description": "Drones and cruise missiles hit two Saudi oil sites and briefly stopped half of the country’s output.\n\nNot known: Who launched them. The UN traced the missiles to Iran by origin, which does not say who fired them.\n\nAnalyst note: The target was an oil site, not a space system. Use it only to compare drone and missile attacks on ground sites.",
       "meta": {
         "an": [
-          "IOC (confirmed)",
-          "IOA",
-          "Threat",
-          "Resilience"
+          "Attack Path"
         ],
         "ast": [
           "Hardware"
         ],
-        "audit-pending": "true",
-        "confidence": "0",
-        "confidence-basis": "AUDIT-PENDING: historical incident inherited from the pre-refined SCOR seed. Confidence score and basis to be assigned by the SCOR steward as part of the first progressive content release; until then this entry exists for UUID stability and analyst discoverability.",
-        "date": "2019-09",
+        "confidence": "7",
+        "confidence-basis": "The UN Secretariat examined the weapons, read in the press.",
+        "date": "2019-09-14",
         "exposure_domain": [
           "Kinetic"
         ],
@@ -114,14 +68,12 @@
           "Terrestrial"
         ],
         "refs": [
-          "https://en.wikipedia.org/wiki/Abqaiq%E2%80%93Khurais_attack"
+          "https://www.dawn.com/news/1563205",
+          "https://www.aljazeera.com/news/2019/12/11/un-says-unable-to-verify-iranian-weapons-used-in-saudi-oil-attack/"
         ],
         "seg": [
           "Low Altitude",
           "Ground"
-        ],
-        "svc": [
-          "Control Plane"
         ]
       },
       "related": [
@@ -154,9 +106,73 @@
           "type": "TOE"
         },
         {
-          "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-300000000001",
+          "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-400000000001",
           "tags": [
-            "scor:ten=\"SVC-CP-Control Plane\""
+            "scor:ten=\"AST-HW-Hardware\""
+          ],
+          "type": "TOE"
+        },
+        {
+          "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-000000000002",
+          "type": "related-to"
+        }
+      ],
+      "uuid": "6f4e2d9b-3c5a-4d7f-8b2c-000000000002",
+      "value": "Abqaiq-Khurais Strike"
+    },
+    {
+      "description": "A one-way attack drone hit a US outpost in Jordan and killed three soldiers.\n\nNot known: Nothing that changes how you tag it.\n\nAnalyst note: The target was a military outpost, not a space system. Use it only to show what one drone can do to a ground site.",
+      "meta": {
+        "an": [
+          "Attack Path"
+        ],
+        "ast": [
+          "Hardware"
+        ],
+        "confidence": "10",
+        "confidence-basis": "US Central Command confirms the attack.",
+        "date": "2024-01-28",
+        "exposure_domain": [
+          "Kinetic"
+        ],
+        "pce": [
+          "Aerial",
+          "Terrestrial"
+        ],
+        "refs": [
+          "https://www.airandspaceforces.com/3-us-troops-killed-jordan-iran-backed-milita-drone-attack/"
+        ],
+        "seg": [
+          "Low Altitude",
+          "Ground"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-100000000003",
+          "tags": [
+            "scor:ten=\"PCE-AE-Aerial\""
+          ],
+          "type": "TOE"
+        },
+        {
+          "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-100000000001",
+          "tags": [
+            "scor:ten=\"PCE-TE-Terrestrial\""
+          ],
+          "type": "TOE"
+        },
+        {
+          "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-200000000006",
+          "tags": [
+            "scor:ten=\"SEG-LO-Low Altitude\""
+          ],
+          "type": "TOE"
+        },
+        {
+          "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-200000000003",
+          "tags": [
+            "scor:ten=\"SEG-GR-Ground\""
           ],
           "type": "TOE"
         },
@@ -166,26 +182,24 @@
             "scor:ten=\"AST-HW-Hardware\""
           ],
           "type": "TOE"
+        },
+        {
+          "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-000000000002",
+          "type": "related-to"
         }
       ],
-      "uuid": "6f4e2d9b-3c5a-4d7f-8b2c-000000000002",
-      "value": "Abqaiq-Khurais Strike"
+      "uuid": "6f4e2d9b-3c5a-4d7f-8b2c-000000000003",
+      "value": "Tower 22 OWA Drone Strike"
     },
     {
-      "description": "One-way attack drone struck Tower 22, a US logistics outpost on the Jordan-Syria border, killing three service members. Illustrates low-altitude OWA UAS as a confirmed kinetic threat to forward ground infrastructure.",
+      "description": "Unknown drones flew over the air base on many nights in December 2023.\n\nNot known: Who flew them and why.\n\nAnalyst note: The base saw no hostile intent, so this is not an Indicator of Attack. It proves drones can reach a protected site.",
       "meta": {
         "an": [
-          "IOC (confirmed)",
-          "IOA",
-          "Threat"
+          "Attack Path"
         ],
-        "ast": [
-          "Hardware"
-        ],
-        "audit-pending": "true",
-        "confidence": "0",
-        "confidence-basis": "AUDIT-PENDING: historical incident inherited from the pre-refined SCOR seed. Confidence score and basis to be assigned by the SCOR steward as part of the first progressive content release; until then this entry exists for UUID stability and analyst discoverability.",
-        "date": "2024-01",
+        "confidence": "10",
+        "confidence-basis": "The base confirms the flights.",
+        "date": "2023-12",
         "exposure_domain": [
           "Kinetic"
         ],
@@ -193,14 +207,11 @@
           "Aerial"
         ],
         "refs": [
-          "https://en.wikipedia.org/wiki/Tower_22_drone_attack"
+          "https://www.twz.com/air/mysterious-drones-swarmed-langley-afb-for-weeks"
         ],
         "seg": [
           "Low Altitude",
           "Ground"
-        ],
-        "svc": [
-          "Control Plane"
         ]
       },
       "related": [
@@ -226,112 +237,24 @@
           "type": "TOE"
         },
         {
-          "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-300000000001",
-          "tags": [
-            "scor:ten=\"SVC-CP-Control Plane\""
-          ],
-          "type": "TOE"
-        },
-        {
-          "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-400000000001",
-          "tags": [
-            "scor:ten=\"AST-HW-Hardware\""
-          ],
-          "type": "TOE"
-        }
-      ],
-      "uuid": "6f4e2d9b-3c5a-4d7f-8b2c-000000000003",
-      "value": "Tower 22 OWA Drone Strike"
-    },
-    {
-      "description": "Persistent UAS incursions reported over Langley AFB and other US installations. Tracked as a modeled indicator of attack pending attribution; supports hypothesis tracking for sustained low-altitude reconnaissance and harassment patterns.",
-      "meta": {
-        "an": [
-          "IOC (modeled)",
-          "IOA",
-          "Threat",
-          "Detection"
-        ],
-        "ast": [
-          "Hardware",
-          "Signals"
-        ],
-        "audit-pending": "true",
-        "confidence": "0",
-        "confidence-basis": "AUDIT-PENDING: historical incident inherited from the pre-refined SCOR seed. Confidence score and basis to be assigned by the SCOR steward as part of the first progressive content release; until then this entry exists for UUID stability and analyst discoverability.",
-        "date": "2023-12",
-        "exposure_domain": [
-          "Kinetic"
-        ],
-        "pce": [
-          "Aerial"
-        ],
-        "refs": [
-          "https://www.airandspaceforces.com/langley-drone-incursions/"
-        ],
-        "seg": [
-          "Low Altitude"
-        ],
-        "svc": [
-          "Control Plane"
-        ]
-      },
-      "related": [
-        {
-          "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-100000000003",
-          "tags": [
-            "scor:ten=\"PCE-AE-Aerial\""
-          ],
-          "type": "TOE"
-        },
-        {
-          "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-200000000006",
-          "tags": [
-            "scor:ten=\"SEG-LO-Low Altitude\""
-          ],
-          "type": "TOE"
-        },
-        {
-          "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-300000000001",
-          "tags": [
-            "scor:ten=\"SVC-CP-Control Plane\""
-          ],
-          "type": "TOE"
-        },
-        {
-          "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-400000000001",
-          "tags": [
-            "scor:ten=\"AST-HW-Hardware\""
-          ],
-          "type": "TOE"
-        },
-        {
-          "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-400000000005",
-          "tags": [
-            "scor:ten=\"AST-SI-Signal\""
-          ],
-          "type": "TOE"
+          "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-000000000002",
+          "type": "related-to"
         }
       ],
       "uuid": "6f4e2d9b-3c5a-4d7f-8b2c-000000000004",
       "value": "Langley AFB UAS Incursions"
     },
     {
-      "description": "Two subsea cables connecting the Matsu Islands to Taiwan were severed within days of each other, attributed to vessel anchor activity. Cut off broadband service to roughly 14,000 residents and exposed the Aquatic-link segment to deniable kinetic disruption.",
+      "description": "Two cables to the Matsu islands were cut within days, and 14,000 residents lost their normal internet.\n\nNot known: Whether it was deliberate. Taiwan suspects two Chinese ships but had no direct evidence.\n\nAnalyst note: A cut cable shows damage, not an attack. Do not tag Indicator of Compromise unless intent is shown.",
       "meta": {
         "an": [
-          "IOC (confirmed)",
-          "IOA",
-          "Threat",
-          "Resilience"
+          "Attack Path"
         ],
         "ast": [
-          "Hardware",
-          "Data"
+          "Hardware"
         ],
-        "audit-pending": "true",
-        "confidence": "0",
-        "confidence-basis": "AUDIT-PENDING: historical incident inherited from the pre-refined SCOR seed. Confidence score and basis to be assigned by the SCOR steward as part of the first progressive content release; until then this entry exists for UUID stability and analyst discoverability.",
+        "confidence": "7",
+        "confidence-basis": "The Taiwanese regulator reports the damage, read in the press.",
         "date": "2023-02",
         "exposure_domain": [
           "Kinetic"
@@ -340,15 +263,14 @@
           "Aquatic"
         ],
         "refs": [
-          "https://www.reuters.com/world/asia-pacific/taiwan-suspects-chinese-ships-cut-islands-internet-cables-2023-03-08/"
+          "https://www.adn.com/nation-world/2023/03/08/taiwan-suspects-chinese-ships-cut-islands-internet-cables/"
         ],
         "seg": [
-          "Link",
-          "Aquatic"
+          "Aquatic",
+          "Link"
         ],
         "svc": [
-          "Data Plane",
-          "Hybrid"
+          "Data Plane"
         ]
       },
       "related": [
@@ -360,16 +282,16 @@
           "type": "TOE"
         },
         {
-          "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-200000000002",
+          "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-200000000005",
           "tags": [
-            "scor:ten=\"SEG-LI-Link\""
+            "scor:ten=\"SEG-AQ-Aquatic\""
           ],
           "type": "TOE"
         },
         {
-          "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-200000000005",
+          "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-200000000002",
           "tags": [
-            "scor:ten=\"SEG-AQ-Aquatic\""
+            "scor:ten=\"SEG-LI-Link\""
           ],
           "type": "TOE"
         },
@@ -381,23 +303,9 @@
           "type": "TOE"
         },
         {
-          "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-300000000003",
-          "tags": [
-            "scor:ten=\"SVC-HY-Hybrid\""
-          ],
-          "type": "TOE"
-        },
-        {
           "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-400000000001",
           "tags": [
             "scor:ten=\"AST-HW-Hardware\""
-          ],
-          "type": "TOE"
-        },
-        {
-          "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-400000000004",
-          "tags": [
-            "scor:ten=\"AST-DA-Data\""
           ],
           "type": "TOE"
         }
@@ -406,22 +314,17 @@
       "value": "Matsu Subsea Cable Severance"
     },
     {
-      "description": "Damage to AAE-1, EIG, Seacom, and TGN subsea cables in the Red Sea during regional escalation degraded internet capacity between Europe, the Middle East, and Asia. Confirmed kinetic exposure against the Aquatic-link segment with hybrid data-plane and signaling impact.",
+      "description": "Three cables were cut on the same morning, which slowed traffic between East Africa and South-East Asia.\n\nNot known: Whether the anchor of the sinking ship Rubymar cut them. It is the leading theory, not proven.\n\nAnalyst note: The ship was attacked. The cables were probably hit by accident as it drifted. Keep the two apart.",
       "meta": {
         "an": [
-          "IOC (confirmed)",
-          "IOA",
-          "Threat",
-          "Resilience"
+          "Attack Path"
         ],
         "ast": [
-          "Hardware",
-          "Data"
+          "Hardware"
         ],
-        "audit-pending": "true",
-        "confidence": "0",
-        "confidence-basis": "AUDIT-PENDING: historical incident inherited from the pre-refined SCOR seed. Confidence score and basis to be assigned by the SCOR steward as part of the first progressive content release; until then this entry exists for UUID stability and analyst discoverability.",
-        "date": "2024-02",
+        "confidence": "7",
+        "confidence-basis": "Kentik measured the loss and reports that Seacom confirmed the damage.",
+        "date": "2024-02-24",
         "exposure_domain": [
           "Kinetic"
         ],
@@ -429,15 +332,14 @@
           "Aquatic"
         ],
         "refs": [
-          "https://www.reuters.com/world/middle-east/four-undersea-cables-red-sea-have-been-cut-hgc-2024-03-04/"
+          "https://www.kentik.com/blog/what-caused-the-red-sea-submarine-cable-cuts/"
         ],
         "seg": [
-          "Link",
-          "Aquatic"
+          "Aquatic",
+          "Link"
         ],
         "svc": [
-          "Data Plane",
-          "Hybrid"
+          "Data Plane"
         ]
       },
       "related": [
@@ -449,16 +351,16 @@
           "type": "TOE"
         },
         {
-          "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-200000000002",
+          "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-200000000005",
           "tags": [
-            "scor:ten=\"SEG-LI-Link\""
+            "scor:ten=\"SEG-AQ-Aquatic\""
           ],
           "type": "TOE"
         },
         {
-          "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-200000000005",
+          "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-200000000002",
           "tags": [
-            "scor:ten=\"SEG-AQ-Aquatic\""
+            "scor:ten=\"SEG-LI-Link\""
           ],
           "type": "TOE"
         },
@@ -470,23 +372,9 @@
           "type": "TOE"
         },
         {
-          "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-300000000003",
-          "tags": [
-            "scor:ten=\"SVC-HY-Hybrid\""
-          ],
-          "type": "TOE"
-        },
-        {
           "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-400000000001",
           "tags": [
             "scor:ten=\"AST-HW-Hardware\""
-          ],
-          "type": "TOE"
-        },
-        {
-          "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-400000000004",
-          "tags": [
-            "scor:ten=\"AST-DA-Data\""
           ],
           "type": "TOE"
         }
@@ -495,21 +383,16 @@
       "value": "Red Sea Cable Damage (AAE-1/EIG/Seacom)"
     },
     {
-      "description": "BCS East-West and C-Lion1 subsea cables in the Baltic Sea were severed within hours of each other, coincident with the transit of the bulk carrier Yi Peng 3. Treated as a confirmed kinetic event with open attribution.",
+      "description": "Two data cables in the Baltic Sea were cut while the ship Yi Peng 3 passed.\n\nNot known: Whether it was an accident or sabotage. The Swedish authority could not say.\n\nAnalyst note: The ship is linked to the damage, but intent is open. Do not call it sabotage.",
       "meta": {
         "an": [
-          "IOC (confirmed)",
-          "IOA",
-          "Threat",
-          "Resilience"
+          "Attack Path"
         ],
         "ast": [
-          "Hardware",
-          "Data"
+          "Hardware"
         ],
-        "audit-pending": "true",
-        "confidence": "0",
-        "confidence-basis": "AUDIT-PENDING: historical incident inherited from the pre-refined SCOR seed. Confidence score and basis to be assigned by the SCOR steward as part of the first progressive content release; until then this entry exists for UUID stability and analyst discoverability.",
+        "confidence": "7",
+        "confidence-basis": "The Swedish accident authority investigated the damage, read in the press.",
         "date": "2024-11",
         "exposure_domain": [
           "Kinetic"
@@ -518,15 +401,14 @@
           "Aquatic"
         ],
         "refs": [
-          "https://www.reuters.com/world/europe/baltic-sea-cable-cut-was-act-sabotage-german-minister-says-2024-11-19/"
+          "https://therecord.media/sweden-report-chinese-ship-baltic-sea-cable"
         ],
         "seg": [
-          "Link",
-          "Aquatic"
+          "Aquatic",
+          "Link"
         ],
         "svc": [
-          "Data Plane",
-          "Hybrid"
+          "Data Plane"
         ]
       },
       "related": [
@@ -538,16 +420,16 @@
           "type": "TOE"
         },
         {
-          "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-200000000002",
+          "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-200000000005",
           "tags": [
-            "scor:ten=\"SEG-LI-Link\""
+            "scor:ten=\"SEG-AQ-Aquatic\""
           ],
           "type": "TOE"
         },
         {
-          "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-200000000005",
+          "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-200000000002",
           "tags": [
-            "scor:ten=\"SEG-AQ-Aquatic\""
+            "scor:ten=\"SEG-LI-Link\""
           ],
           "type": "TOE"
         },
@@ -559,23 +441,9 @@
           "type": "TOE"
         },
         {
-          "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-300000000003",
-          "tags": [
-            "scor:ten=\"SVC-HY-Hybrid\""
-          ],
-          "type": "TOE"
-        },
-        {
           "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-400000000001",
           "tags": [
             "scor:ten=\"AST-HW-Hardware\""
-          ],
-          "type": "TOE"
-        },
-        {
-          "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-400000000004",
-          "tags": [
-            "scor:ten=\"AST-DA-Data\""
           ],
           "type": "TOE"
         }
@@ -584,22 +452,17 @@
       "value": "Baltic Cable Severance (C-Lion1 / BCS East-West)"
     },
     {
-      "description": "The Estlink 2 power and communications cable between Finland and Estonia was damaged, with the tanker Eagle S subsequently boarded by Finnish authorities. Extends the Baltic pattern to mixed power-plus-data cable exposure on the Aquatic-link segment.",
+      "description": "The tanker Eagle S dragged its anchor for about 90 km and damaged the Estlink 2 power cable and four more cables.\n\nNot known: The outcome. In August 2026 the appeals court reopened the case against three officers.\n\nAnalyst note: The court accepts that the first anchor drop may be an accident, but not what followed. Check the final ruling before calling it an attack.",
       "meta": {
         "an": [
-          "IOC (confirmed)",
-          "IOA",
-          "Threat",
-          "Resilience"
+          "Attack Path"
         ],
         "ast": [
-          "Hardware",
-          "Data"
+          "Hardware"
         ],
-        "audit-pending": "true",
-        "confidence": "0",
-        "confidence-basis": "AUDIT-PENDING: historical incident inherited from the pre-refined SCOR seed. Confidence score and basis to be assigned by the SCOR steward as part of the first progressive content release; until then this entry exists for UUID stability and analyst discoverability.",
-        "date": "2024-12",
+        "confidence": "7",
+        "confidence-basis": "A Finnish appeals court describes the damage, read in the press.",
+        "date": "2024-12-25",
         "exposure_domain": [
           "Kinetic"
         ],
@@ -607,15 +470,14 @@
           "Aquatic"
         ],
         "refs": [
-          "https://www.reuters.com/world/europe/finland-seizes-tanker-suspected-cutting-power-cable-2024-12-26/"
+          "https://therecord.media/finland-appeals-court-revives-case-against-eagle-s"
         ],
         "seg": [
-          "Link",
-          "Aquatic"
+          "Aquatic",
+          "Link"
         ],
         "svc": [
-          "Data Plane",
-          "Hybrid"
+          "Data Plane"
         ]
       },
       "related": [
@@ -627,16 +489,16 @@
           "type": "TOE"
         },
         {
-          "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-200000000002",
+          "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-200000000005",
           "tags": [
-            "scor:ten=\"SEG-LI-Link\""
+            "scor:ten=\"SEG-AQ-Aquatic\""
           ],
           "type": "TOE"
         },
         {
-          "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-200000000005",
+          "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-200000000002",
           "tags": [
-            "scor:ten=\"SEG-AQ-Aquatic\""
+            "scor:ten=\"SEG-LI-Link\""
           ],
           "type": "TOE"
         },
@@ -648,23 +510,9 @@
           "type": "TOE"
         },
         {
-          "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-300000000003",
-          "tags": [
-            "scor:ten=\"SVC-HY-Hybrid\""
-          ],
-          "type": "TOE"
-        },
-        {
           "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-400000000001",
           "tags": [
             "scor:ten=\"AST-HW-Hardware\""
-          ],
-          "type": "TOE"
-        },
-        {
-          "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-400000000004",
-          "tags": [
-            "scor:ten=\"AST-DA-Data\""
           ],
           "type": "TOE"
         }
@@ -673,35 +521,29 @@
       "value": "Estlink 2 Cable Incident"
     },
     {
-      "description": "AcidRain wiper deployed against Viasat KA-SAT modems on the morning of the 2022 invasion of Ukraine, with collateral loss of wind-turbine telemetry across Europe. Canonical confirmed cyber-warfare event against orbital ground infrastructure and link-segment user terminals.",
+      "description": "An attacker entered the ground network through a misconfigured VPN appliance and used management commands to overwrite the memory of tens of thousands of modems. The satellite was not affected.\n\nNot known: SentinelLabs suggests a supply-chain attack. Viasat found no evidence that its update process was used.\n\nAnalyst note: Tag the breach as Ground and the damage as User. Do not tag Orbital or Firmware.",
       "meta": {
         "an": [
           "IOC (confirmed)",
-          "IOA",
-          "Attack Path",
-          "Threat",
-          "Detection",
-          "Resilience"
+          "Attack Path"
         ],
         "ast": [
           "Software",
-          "Firmware",
           "Data"
         ],
-        "audit-pending": "true",
-        "confidence": "0",
-        "confidence-basis": "AUDIT-PENDING: historical incident inherited from the pre-refined SCOR seed. Confidence score and basis to be assigned by the SCOR steward as part of the first progressive content release; until then this entry exists for UUID stability and analyst discoverability.",
-        "date": "2022-02",
+        "confidence": "10",
+        "confidence-basis": "The operator published its own report.",
+        "date": "2022-02-24",
         "exposure_domain": [
           "Cyber Warfare"
         ],
         "pce": [
-          "Orbital",
           "Terrestrial"
         ],
         "refs": [
-          "https://www.viasat.com/about/newsroom/blog/ka-sat-network-cyber-attack-overview/",
-          "https://www.sentinelone.com/labs/acidrain-a-modem-wiper-rains-down-on-europe/"
+          "https://web.archive.org/web/20221231105302/https://news.viasat.com/blog/corporate/ka-sat-network-cyber-attack-overview",
+          "https://www.sentinelone.com/labs/acidrain-a-modem-wiper-rains-down-on-europe/",
+          "https://www.gov.uk/government/news/russia-behind-cyber-attack-with-europe-wide-impact-an-hour-before-ukraine-invasion"
         ],
         "seg": [
           "Ground",
@@ -709,18 +551,10 @@
           "User"
         ],
         "svc": [
-          "Control Plane",
-          "Data Plane"
+          "Control Plane"
         ]
       },
       "related": [
-        {
-          "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-100000000004",
-          "tags": [
-            "scor:ten=\"PCE-OR-Orbital\""
-          ],
-          "type": "TOE"
-        },
         {
           "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-100000000001",
           "tags": [
@@ -753,13 +587,6 @@
           "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-300000000001",
           "tags": [
             "scor:ten=\"SVC-CP-Control Plane\""
-          ],
-          "type": "TOE"
-        },
-        {
-          "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-300000000002",
-          "tags": [
-            "scor:ten=\"SVC-DP-Data Plane\""
           ],
           "type": "TOE"
         },
@@ -771,51 +598,44 @@
           "type": "TOE"
         },
         {
-          "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-400000000002",
-          "tags": [
-            "scor:ten=\"AST-FW-Firmware\""
-          ],
-          "type": "TOE"
-        },
-        {
           "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-400000000004",
           "tags": [
             "scor:ten=\"AST-DA-Data\""
           ],
           "type": "TOE"
+        },
+        {
+          "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-000000000001",
+          "type": "related-to"
         }
       ],
       "uuid": "6f4e2d9b-3c5a-4d7f-8b2c-000000000009",
       "value": "Viasat KA-SAT AcidRain"
     },
     {
-      "description": "Persistent GNSS spoofing and jamming observed in the Black Sea, Eastern Mediterranean, and Strait of Hormuz, affecting maritime, aviation, and ground-based PNT-dependent systems. Long-running confirmed electronic-warfare exposure on the link-and-signals plane.",
+      "description": "Satellite navigation signals are jammed or faked near conflict zones, and aircraft lose or misread their position.\n\nNot known: The bulletin names the Black Sea and the Middle East, not the Strait of Hormuz. It does not name who does it.\n\nAnalyst note: The satellites work normally. The attack is on the radio link and the receiver, so tag Link and User, not Orbital.",
       "meta": {
         "an": [
-          "IOC (confirmed)",
           "IOA",
-          "Threat",
-          "Detection",
-          "Resilience"
+          "Attack Path"
         ],
         "ast": [
-          "Signals",
+          "Signal",
           "Data"
         ],
-        "audit-pending": "true",
-        "confidence": "0",
-        "confidence-basis": "AUDIT-PENDING: historical incident inherited from the pre-refined SCOR seed. Confidence score and basis to be assigned by the SCOR steward as part of the first progressive content release; until then this entry exists for UUID stability and analyst discoverability.",
-        "date": "ongoing",
+        "confidence": "7",
+        "confidence-basis": "The EU aviation safety regulator confirms the pattern. It treats jamming and spoofing as suspected causes in each case.",
+        "date": "ongoing since 2022-02",
         "exposure_domain": [
           "Electronic Warfare (EW)"
         ],
         "pce": [
-          "Orbital",
           "Terrestrial",
+          "Aerial",
           "Aquatic"
         ],
         "refs": [
-          "https://gpspatron.com/gps-spoofing-incidents-overview/"
+          "https://ad.easa.europa.eu/blob/EASA_SIB_2022_02_R3.pdf/SIB_2022-02R3_1"
         ],
         "seg": [
           "Link",
@@ -827,16 +647,16 @@
       },
       "related": [
         {
-          "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-100000000004",
+          "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-100000000001",
           "tags": [
-            "scor:ten=\"PCE-OR-Orbital\""
+            "scor:ten=\"PCE-TE-Terrestrial\""
           ],
           "type": "TOE"
         },
         {
-          "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-100000000001",
+          "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-100000000003",
           "tags": [
-            "scor:ten=\"PCE-TE-Terrestrial\""
+            "scor:ten=\"PCE-AE-Aerial\""
           ],
           "type": "TOE"
         },
@@ -881,28 +701,27 @@
             "scor:ten=\"AST-DA-Data\""
           ],
           "type": "TOE"
+        },
+        {
+          "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-000000000004",
+          "type": "related-to"
         }
       ],
       "uuid": "6f4e2d9b-3c5a-4d7f-8b2c-00000000000a",
       "value": "GNSS Spoofing and Jamming (Black Sea / Hormuz)"
     },
     {
-      "description": "Russian direct-ascent anti-satellite test destroyed Cosmos 1408, generating thousands of trackable debris fragments in low Earth orbit. Dual-classified as a confirmed kinetic event and an environmental hazard owing to the persistent debris cloud.",
+      "description": "Russia destroyed a satellite with a missile. The debris forced the space station crew to take shelter.\n\nNot known: The number of fragments. No primary source for it was checked.\n\nAnalyst note: Russia hit its own satellite, so this is not a compromise. It proves the attack path works, and the debris is a danger to others.",
       "meta": {
         "an": [
-          "IOC (confirmed)",
-          "IOA",
-          "Threat",
-          "Detection",
-          "Resilience"
+          "Attack Path"
         ],
         "ast": [
           "Hardware"
         ],
-        "audit-pending": "true",
-        "confidence": "0",
-        "confidence-basis": "AUDIT-PENDING: historical incident inherited from the pre-refined SCOR seed. Confidence score and basis to be assigned by the SCOR steward as part of the first progressive content release; until then this entry exists for UUID stability and analyst discoverability.",
-        "date": "2021-11",
+        "confidence": "10",
+        "confidence-basis": "NASA, whose crew had to take shelter, confirms the test and the debris.",
+        "date": "2021-11-15",
         "exposure_domain": [
           "Kinetic",
           "Other (environmental)"
@@ -911,14 +730,10 @@
           "Orbital"
         ],
         "refs": [
-          "https://en.wikipedia.org/wiki/2021_Russian_anti-satellite_weapon_test"
+          "https://www.nasa.gov/news-release/nasa-administrator-statement-on-russian-asat-test/"
         ],
         "seg": [
           "Space"
-        ],
-        "svc": [
-          "Control Plane",
-          "Data Plane"
         ]
       },
       "related": [
@@ -937,25 +752,15 @@
           "type": "TOE"
         },
         {
-          "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-300000000001",
-          "tags": [
-            "scor:ten=\"SVC-CP-Control Plane\""
-          ],
-          "type": "TOE"
-        },
-        {
-          "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-300000000002",
-          "tags": [
-            "scor:ten=\"SVC-DP-Data Plane\""
-          ],
-          "type": "TOE"
-        },
-        {
           "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-400000000001",
           "tags": [
             "scor:ten=\"AST-HW-Hardware\""
           ],
           "type": "TOE"
+        },
+        {
+          "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-000000000003",
+          "type": "related-to"
         }
       ],
       "uuid": "6f4e2d9b-3c5a-4d7f-8b2c-00000000000b",
@@ -991,6 +796,7 @@
           "type": "TOE"
         }
       ],
+      "revoked": true,
       "uuid": "3f69dedc-ccc0-5ddf-9179-451ae8b92944",
       "value": "INC-0001-DEMODISCLOSURE-GROUND-CRED-ABUSE"
     },
@@ -1024,6 +830,7 @@
           "type": "TOE"
         }
       ],
+      "revoked": true,
       "uuid": "59011f40-4bcb-5284-834a-81ce772d9fb2",
       "value": "INC-0002-DEMODISCLOSURE-PNT-SPOOFING"
     },
@@ -1050,6 +857,7 @@
           "type": "TOE"
         }
       ],
+      "revoked": true,
       "uuid": "e6142589-8930-5455-aa44-b1e2f1b1090b",
       "value": "INC-0003-DEMODISCLOSURE-SUPPLY-CHAIN"
     },
@@ -1076,9 +884,10 @@
           "type": "TOE"
         }
       ],
+      "revoked": true,
       "uuid": "516b8422-7547-580c-b4fc-3ced81db36e3",
       "value": "INC-0004-DEMODISCLOSURE-UPLINK-JAM"
     }
   ],
-  "version": 1
+  "version": 2
 }
