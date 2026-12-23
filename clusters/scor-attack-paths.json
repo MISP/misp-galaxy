@@ -10,7 +10,7 @@
   "uuid": "7e1c4a8b-3d5f-4e2a-9c8b-0d1e2f3a4b02",
   "values": [
     {
-      "description": "Generic attack path. An adversary obtains access to a ground-segment management appliance (such as a misconfigured edge VPN or remote-access gateway) and pivots into the platform's management VLAN. From there the adversary reaches a modem- or terminal-management plane that legitimately ships firmware updates to user-segment endpoints, and uses the existing update channel to deliver a destructive or persistent payload at scale. Initial access is on the ground segment; lateral movement is through control-plane infrastructure; the intended target is user-segment software and firmware via an authenticated, expected delivery mechanism.",
+      "description": "Generic attack path. An adversary obtains access to a ground-segment management appliance (such as a misconfigured edge VPN or remote-access gateway) and pivots into the platform's management VLAN. From there the adversary reaches a modem- or terminal-management plane that legitimately ships firmware updates to user-segment endpoints, and uses valid management commands to change or destroy data on many terminals at once. Initial access is on the ground segment; lateral movement is through control-plane infrastructure; the intended target is user-segment software and firmware via an authenticated, expected delivery mechanism.",
       "meta": {
         "an_layer_tag": "meteorstorm:an=\"ATT\"",
         "audit-pending": "true",
@@ -136,7 +136,9 @@
         "intended-target": "AUDIT-PENDING",
         "lateral-movement": "AUDIT-PENDING",
         "related-incidents": [
-          "6f4e2d9b-3c5a-4d7f-8b2c-000000000001"
+          "6f4e2d9b-3c5a-4d7f-8b2c-000000000003",
+          "6f4e2d9b-3c5a-4d7f-8b2c-000000000002",
+          "6f4e2d9b-3c5a-4d7f-8b2c-000000000004"
         ],
         "ten": "AN-ATT-Attack Path",
         "toe-candidates": []
@@ -207,7 +209,9 @@
         "initial-access": "AUDIT-PENDING",
         "intended-target": "AUDIT-PENDING",
         "lateral-movement": "AUDIT-PENDING",
-        "related-incidents": [],
+        "related-incidents": [
+          "6f4e2d9b-3c5a-4d7f-8b2c-00000000000b"
+        ],
         "ten": "AN-ATT-Attack Path",
         "toe-candidates": []
       },
@@ -260,10 +264,12 @@
         "exposure_domain": [
           "Electronic Warfare (EW)"
         ],
-        "initial-access": "AUDIT-PENDING",
-        "intended-target": "AUDIT-PENDING",
-        "lateral-movement": "AUDIT-PENDING",
-        "related-incidents": [],
+        "initial-access": "Within radio range of the user's receiver.",
+        "intended-target": "The user's position, navigation and timing.",
+        "lateral-movement": "The receiver's tracking moves from the real signals to the false ones.",
+        "related-incidents": [
+          "6f4e2d9b-3c5a-4d7f-8b2c-00000000000a"
+        ],
         "ten": "AN-ATT-Attack Path",
         "toe-candidates": []
       },
@@ -435,8 +441,13 @@
             "scor:ten=\"AST-SI-Signal\""
           ],
           "type": "TOE"
+        },
+        {
+          "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-000000000004",
+          "type": "revoked-by"
         }
       ],
+      "revoked": true,
       "uuid": "b0a43fb2-e3ff-5431-905c-1cb634c9e081",
       "value": "PNT deception path against user segment"
     },
@@ -473,7 +484,82 @@
       ],
       "uuid": "6e32cdeb-9f4c-5564-bad0-06ec949916f7",
       "value": "Mission data exfiltration via the data plane"
+    },
+    {
+      "description": "A vessel damages a subsea cable, for example by dragging its anchor, and cuts the traffic it carries. The cause may be deliberate or accidental, so intent must be shown separately.",
+      "meta": {
+        "an_layer_tag": "meteorstorm:an=\"ATT\"",
+        "display_name": "Subsea cable damage by a vessel",
+        "exposure_domain": [
+          "Kinetic"
+        ],
+        "initial-access": "A vessel above the cable route.",
+        "intended-target": "The cable and the traffic it carries.",
+        "lateral-movement": "The anchor or gear dragging across the seabed.",
+        "refs": [
+          "https://www.adn.com/nation-world/2023/03/08/taiwan-suspects-chinese-ships-cut-islands-internet-cables/",
+          "https://www.kentik.com/blog/what-caused-the-red-sea-submarine-cable-cuts/",
+          "https://therecord.media/sweden-report-chinese-ship-baltic-sea-cable",
+          "https://therecord.media/finland-appeals-court-revives-case-against-eagle-s"
+        ],
+        "related-incidents": [
+          "6f4e2d9b-3c5a-4d7f-8b2c-000000000005",
+          "6f4e2d9b-3c5a-4d7f-8b2c-000000000006",
+          "6f4e2d9b-3c5a-4d7f-8b2c-000000000007",
+          "6f4e2d9b-3c5a-4d7f-8b2c-000000000008"
+        ],
+        "ten": "AN-ATT-Attack Path",
+        "toe-candidates": []
+      },
+      "related": [
+        {
+          "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-100000000002",
+          "tags": [
+            "scor:ten=\"PCE-AQ-Aquatic\""
+          ],
+          "type": "TOE"
+        },
+        {
+          "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-200000000005",
+          "tags": [
+            "scor:ten=\"SEG-AQ-Aquatic\""
+          ],
+          "type": "TOE"
+        },
+        {
+          "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-200000000002",
+          "tags": [
+            "scor:ten=\"SEG-LI-Link\""
+          ],
+          "type": "TOE"
+        },
+        {
+          "dest-uuid": "7e1c4a8b-3d5f-4e2a-9c8b-400000000001",
+          "tags": [
+            "scor:ten=\"AST-HW-Hardware\""
+          ],
+          "type": "TOE"
+        },
+        {
+          "dest-uuid": "6f4e2d9b-3c5a-4d7f-8b2c-000000000005",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "6f4e2d9b-3c5a-4d7f-8b2c-000000000006",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "6f4e2d9b-3c5a-4d7f-8b2c-000000000007",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "6f4e2d9b-3c5a-4d7f-8b2c-000000000008",
+          "type": "related-to"
+        }
+      ],
+      "uuid": "badc3c74-7db6-5eb8-99f6-39d498fe1664",
+      "value": "Subsea cable damage by a vessel"
     }
   ],
-  "version": 1
+  "version": 2
 }
