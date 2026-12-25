@@ -20,6 +20,40 @@ If you want to contribute to an existing galaxy cluster, we advise you to review
 Update the [curated entries](tools/ai/seed.json) and run `python3 tools/gen_ai.py`.
 The [generator guide](tools/ai/README.md) covers optional imports from Ollama, OpenRouter and models.dev, alias matching and offline regeneration.
 
+##### `aof` MISP Galaxy
+
+Use an AOF tag when evidence identifies a framework or agent. Record the
+model and inference provider separately when known. A software name alone
+does not identify the operator or establish malicious use.
+
+Maintain [the cluster](clusters/aof.json) by hand. Check the project's name,
+aliases and publisher against the sources in `meta.refs`. Set `meta.provider`
+to the publishing organization, research authors or source repository owner
+and specify which in `meta.provider-type`. Use `Unknown` and `unknown`
+respectively when the sources do not identify a publisher. A repository
+owner may be a maintainer of a fork. Keep distinct projects separate even
+when their names match.
+
+Use `meta.type` to distinguish assessment frameworks from research projects,
+competition frameworks, assistants, integrations and general-purpose agents.
+Include a supporting component when reporting identifies it as part of an
+agent workflow. Omit standalone tool adapters, model gateways and collections
+of prompts. Keep observations about individual deployments in MISP events.
+
+For a matching [Plum Antibody](https://github.com/D4-project/Plum-Antibodies/tree/main/tags),
+add the YAML file's GitHub URL to `meta.refs`, its `name` to
+`meta.plum-antibody` and its `uuid` to `meta.plum-antibody-uuid`. All three
+fields are lists. Verify the product against the rule's references. A rule
+specific to a fork belongs on the fork's entry. Omit the Plum fields when
+there is no confirmed match.
+
+The initial selection uses the [offensive.agency catalog](https://www.offensive.agency/agents)
+of 25 December 2026, with data by [ONYPHE](https://www.onyphe.io/)
+under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The descriptions and classifications are original to this cluster.
+Check new catalog entries against incident reports, papers or vendor
+publications and preserve existing UUIDs when updating names or references.
+
 ##### `android` and `ios` MISP Galaxies
 
 Run `python3 tools/review_mobile_malware.py > ../mobile-review.json` to
