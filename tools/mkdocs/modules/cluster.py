@@ -49,6 +49,8 @@ class Cluster:
     def generate_entry(self):
         entry = ""
         entry += self._create_title_entry()
+        if self.uuid in self.galaxy.cards:
+            entry += f"[View illustrated card](./cards/{self.uuid}.svg)\n\n"
         entry += self._create_description_entry()
         entry += self._create_synonyms_entry()
         entry += self._create_uuid_entry()
