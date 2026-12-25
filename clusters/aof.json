@@ -5,7 +5,7 @@
   "category": "tool",
   "description": "Frameworks and related AI agents identified in security assessments, research and incident reports. A tag identifies software and does not establish malicious use.",
   "name": "Agentic Offensive Framework (AOF)",
-  "source": "MISP Project, offensive.agency with data by ONYPHE (CC BY 4.0), Google Threat Intelligence Group, research papers and vendor publications",
+  "source": "MISP Project, offensive.agency with data by ONYPHE (CC BY 4.0), D4 Project Plum Antibodies, Google Threat Intelligence Group, research papers and vendor publications",
   "type": "aof",
   "uuid": "4d617caf-e887-57ad-8c00-3f6fb711072f",
   "values": [
@@ -107,10 +107,17 @@
     {
       "description": "AIDA is an MCP-based security platform with both interactive assistance and autonomous operation.",
       "meta": {
+        "plum-antibody": [
+          "aida"
+        ],
+        "plum-antibody-uuid": [
+          "0bc75c9a-2893-5ee4-80cc-e12541d95761"
+        ],
         "provider": "Vasco0x4",
         "provider-type": "repository owner",
         "refs": [
-          "https://www.offensive.agency/agent/aida"
+          "https://www.offensive.agency/agent/aida",
+          "https://github.com/D4-project/Plum-Antibodies/blob/main/tags/aida.yaml"
         ],
         "type": [
           "Security assessment framework"
@@ -122,10 +129,17 @@
     {
       "description": "AIRecon is a security agent that supports local models and separates its work from the host in a sandbox.",
       "meta": {
+        "plum-antibody": [
+          "airecon"
+        ],
+        "plum-antibody-uuid": [
+          "aa48cc82-fc69-59a8-975d-94ba64060a76"
+        ],
         "provider": "pikpikcu",
         "provider-type": "repository owner",
         "refs": [
-          "https://www.offensive.agency/agent/airecon"
+          "https://www.offensive.agency/agent/airecon",
+          "https://github.com/D4-project/Plum-Antibodies/blob/main/tags/airecon.yaml"
         ],
         "type": [
           "Security assessment framework"
@@ -258,16 +272,22 @@
     {
       "description": "Google Threat Intelligence Group (GTIG) and Mandiant documented ARTEX, a Go-based assessment platform with a web console, in incident investigations.",
       "meta": {
+        "plum-antibody": [
+          "c2-artex"
+        ],
+        "plum-antibody-uuid": [
+          "d82c5a7d-92b6-4e16-94b0-775d8af16f09"
+        ],
         "provider": "BaaRai",
         "provider-type": "repository owner",
         "refs": [
           "https://www.offensive.agency/agent/artex",
           "https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks/",
-          "https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold"
+          "https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold",
+          "https://github.com/D4-project/Plum-Antibodies/blob/main/tags/c2_artex.yaml"
         ],
         "synonyms": [
-          "ARTEX PRO",
-          "ScopeWeaver"
+          "ARTEX PRO"
         ],
         "type": [
           "Security assessment framework"
@@ -321,10 +341,17 @@
     {
       "description": "AutoCVE is a web platform for agent-assisted review of open-source software and preparation of audit reports.",
       "meta": {
+        "plum-antibody": [
+          "autocve"
+        ],
+        "plum-antibody-uuid": [
+          "bde54e69-a34b-549d-ab8c-0115d323c49e"
+        ],
         "provider": "larlarua",
         "provider-type": "repository owner",
         "refs": [
-          "https://www.offensive.agency/agent/autocve"
+          "https://www.offensive.agency/agent/autocve",
+          "https://github.com/D4-project/Plum-Antibodies/blob/main/tags/autocve.yaml"
         ],
         "type": [
           "Security research framework"
@@ -400,6 +427,34 @@
       "value": "BlacksmithAI"
     },
     {
+      "description": "Bob Research Labs is the name of an ARTEX fork published under the khadafigans account. Here the name identifies the software console.",
+      "meta": {
+        "plum-antibody": [
+          "bob-research-labs"
+        ],
+        "plum-antibody-uuid": [
+          "0024f227-2677-51bb-8c25-a9f198c01f13"
+        ],
+        "provider": "khadafigans",
+        "provider-type": "repository owner",
+        "refs": [
+          "https://www.offensive.agency/cluster/bob-research-labs",
+          "https://github.com/D4-project/Plum-Antibodies/blob/main/tags/bob-research-labs.yaml"
+        ],
+        "type": [
+          "Security assessment framework"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "bbfd1802-9dc4-50f2-aae2-57ae3b902b8c",
+          "type": "variant-of"
+        }
+      ],
+      "uuid": "dd005fdb-0aa3-5e46-a338-de955006f921",
+      "value": "Bob Research Labs"
+    },
+    {
       "description": "BreachWeave originated in Chinese security competitions and assigns separate agents to management, observation and problem solving.",
       "meta": {
         "provider": "m-sec-org",
@@ -432,10 +487,17 @@
     {
       "description": "BugTraceAI is a web application security review framework with a structured JSON interface.",
       "meta": {
+        "plum-antibody": [
+          "bugtraceai"
+        ],
+        "plum-antibody-uuid": [
+          "49aa2d4b-a4fc-5985-85eb-c6b01edb105f"
+        ],
         "provider": "BugTraceAI",
         "provider-type": "repository owner",
         "refs": [
-          "https://www.offensive.agency/agent/bugtraceai"
+          "https://www.offensive.agency/agent/bugtraceai",
+          "https://github.com/D4-project/Plum-Antibodies/blob/main/tags/bugtraceai.yaml"
         ],
         "type": [
           "Security assessment framework"
@@ -496,12 +558,19 @@
     {
       "description": "Cairn is a language-model agent with a web console. GTIG uses the spelling CAIRN in its incident reporting.",
       "meta": {
+        "plum-antibody": [
+          "cairn"
+        ],
+        "plum-antibody-uuid": [
+          "7a4246c0-8c16-51fc-9100-0a196fd5c5c2"
+        ],
         "provider": "oritera",
         "provider-type": "repository owner",
         "refs": [
           "https://www.offensive.agency/agent/cairn",
           "https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks/",
-          "https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold"
+          "https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold",
+          "https://github.com/D4-project/Plum-Antibodies/blob/main/tags/cairn.yaml"
         ],
         "type": [
           "Security assessment framework"
@@ -729,10 +798,17 @@
     {
       "description": "CyberStrike is the web-based assessment agent published by CyberStrikeus. It has a separate project history from CyberStrikeAI.",
       "meta": {
+        "plum-antibody": [
+          "cyberstrike"
+        ],
+        "plum-antibody-uuid": [
+          "845b5e2e-2047-5525-8a6f-a2a6035e3345"
+        ],
         "provider": "CyberStrikeus",
         "provider-type": "repository owner",
         "refs": [
-          "https://www.offensive.agency/agent/cyberstrike"
+          "https://www.offensive.agency/agent/cyberstrike",
+          "https://github.com/D4-project/Plum-Antibodies/blob/main/tags/cyberstrike.yaml"
         ],
         "type": [
           "Security assessment framework"
@@ -744,11 +820,18 @@
     {
       "description": "CyberStrikeAI is a security assessment platform with a web console. GTIG documented the project under this name in its AI threat reporting.",
       "meta": {
+        "plum-antibody": [
+          "cyberstrikeai"
+        ],
+        "plum-antibody-uuid": [
+          "65e88a03-628f-5dd8-90a6-9d132faa6a9e"
+        ],
         "provider": "AIPentest",
         "provider-type": "repository owner",
         "refs": [
           "https://www.offensive.agency/agent/cyberstrikeai",
-          "https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold"
+          "https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold",
+          "https://github.com/D4-project/Plum-Antibodies/blob/main/tags/cyberstrikeai.yaml"
         ],
         "type": [
           "Security assessment framework"
@@ -796,10 +879,17 @@
     {
       "description": "Decepticon is the name BitterSecurity uses for its autonomous red team agent.",
       "meta": {
+        "plum-antibody": [
+          "decepticon"
+        ],
+        "plum-antibody-uuid": [
+          "90c46956-68a8-5a57-a2ec-066ccb1f45a5"
+        ],
         "provider": "BitterSecurity",
         "provider-type": "repository owner",
         "refs": [
-          "https://www.offensive.agency/agent/decepticon"
+          "https://www.offensive.agency/agent/decepticon",
+          "https://github.com/D4-project/Plum-Antibodies/blob/main/tags/decepticon.yaml"
         ],
         "type": [
           "Security assessment framework"
@@ -1007,12 +1097,19 @@
     {
       "description": "HexStrike AI is a Model Context Protocol (MCP) integration for security agents. Mandiant identified the framework in incident investigations.",
       "meta": {
+        "plum-antibody": [
+          "hexstrike-ai"
+        ],
+        "plum-antibody-uuid": [
+          "0d2acab9-34f8-574d-82a2-5ea29b3f0a4a"
+        ],
         "provider": "0x4m4",
         "provider-type": "repository owner",
         "refs": [
           "https://www.offensive.agency/agent/hexstrike",
           "https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks/",
-          "https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold"
+          "https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold",
+          "https://github.com/D4-project/Plum-Antibodies/blob/main/tags/hexstrike-ai.yaml"
         ],
         "synonyms": [
           "Hexstrike"
@@ -1175,10 +1272,17 @@
     {
       "description": "LuaN1aoAgent is an autonomous security agent whose planner represents assessment tasks as a graph.",
       "meta": {
+        "plum-antibody": [
+          "luan1aoagent"
+        ],
+        "plum-antibody-uuid": [
+          "99841db9-db89-5ada-8aaf-49c25f0c834a"
+        ],
         "provider": "SanMuzZzZz",
         "provider-type": "repository owner",
         "refs": [
-          "https://www.offensive.agency/agent/luan1aoagent"
+          "https://www.offensive.agency/agent/luan1aoagent",
+          "https://github.com/D4-project/Plum-Antibodies/blob/main/tags/luan1aoagent.yaml"
         ],
         "type": [
           "Security assessment framework"
@@ -1290,10 +1394,17 @@
     {
       "description": "NeuroSploit is a Rust framework that coordinates agents across different language models.",
       "meta": {
+        "plum-antibody": [
+          "neurosploit"
+        ],
+        "plum-antibody-uuid": [
+          "b14893a4-6df4-5454-a6ce-647fee91f0a1"
+        ],
         "provider": "JoasASantos",
         "provider-type": "repository owner",
         "refs": [
-          "https://www.offensive.agency/agent/neurosploit"
+          "https://www.offensive.agency/agent/neurosploit",
+          "https://github.com/D4-project/Plum-Antibodies/blob/main/tags/neurosploit.yaml"
         ],
         "type": [
           "Security assessment framework"
@@ -1320,10 +1431,17 @@
     {
       "description": "NyxStrike is a derivative of HexStrike AI with a separate web interface and project identity.",
       "meta": {
+        "plum-antibody": [
+          "nyxstrike"
+        ],
+        "plum-antibody-uuid": [
+          "72f0c155-e5e0-5b77-ae66-4aacf715383a"
+        ],
         "provider": "CommonHuman-Lab",
         "provider-type": "repository owner",
         "refs": [
-          "https://www.offensive.agency/agent/nyxstrike"
+          "https://www.offensive.agency/agent/nyxstrike",
+          "https://github.com/D4-project/Plum-Antibodies/blob/main/tags/nyxstrike.yaml"
         ],
         "type": [
           "Security assessment framework"
@@ -1356,10 +1474,17 @@
     {
       "description": "open-kritt is a self-hosted platform for coordinating AI agents in software security research.",
       "meta": {
+        "plum-antibody": [
+          "open-kritt"
+        ],
+        "plum-antibody-uuid": [
+          "cfef6a2f-97b7-5a84-87da-6d88e2665196"
+        ],
         "provider": "Kritt-ai",
         "provider-type": "repository owner",
         "refs": [
-          "https://www.offensive.agency/agent/open-kritt"
+          "https://www.offensive.agency/agent/open-kritt",
+          "https://github.com/D4-project/Plum-Antibodies/blob/main/tags/open-kritt.yaml"
         ],
         "type": [
           "Security research framework"
@@ -1401,12 +1526,19 @@
     {
       "description": "PentAGI is a self-hosted system with several agents and a shared web interface. GTIG documented its use in incidents.",
       "meta": {
+        "plum-antibody": [
+          "pentagi"
+        ],
+        "plum-antibody-uuid": [
+          "87944b01-fead-58e6-9bb1-d5f2c4255a96"
+        ],
         "provider": "vxcontrol",
         "provider-type": "repository owner",
         "refs": [
           "https://www.offensive.agency/agent/pentagi",
           "https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks/",
-          "https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold"
+          "https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold",
+          "https://github.com/D4-project/Plum-Antibodies/blob/main/tags/pentagi.yaml"
         ],
         "synonyms": [
           "Penetration Testing Artificial General Intelligence"
@@ -1472,10 +1604,17 @@
     {
       "description": "Pentest-Swarm-AI brings the work of several language-model agents together in a web dashboard.",
       "meta": {
+        "plum-antibody": [
+          "pentestswarm"
+        ],
+        "plum-antibody-uuid": [
+          "cc65be44-8218-52fe-a111-130a3f268729"
+        ],
         "provider": "Armur-Ai",
         "provider-type": "repository owner",
         "refs": [
-          "https://www.offensive.agency/agent/pentestswarm"
+          "https://www.offensive.agency/agent/pentestswarm",
+          "https://github.com/D4-project/Plum-Antibodies/blob/main/tags/pentestswarm.yaml"
         ],
         "type": [
           "Security assessment framework"
@@ -1609,6 +1748,34 @@
       "value": "Plumb"
     },
     {
+      "description": "Pojun is an ARTEX fork published under the chu0119 account. The D4 Project maintains a separate Plum rule for this edition.",
+      "meta": {
+        "plum-antibody": [
+          "pojun"
+        ],
+        "plum-antibody-uuid": [
+          "dd41e77b-74da-5e15-8906-0735f67235ee"
+        ],
+        "provider": "chu0119",
+        "provider-type": "repository owner",
+        "refs": [
+          "https://www.offensive.agency/cluster/pojun",
+          "https://github.com/D4-project/Plum-Antibodies/blob/main/tags/pojun.yaml"
+        ],
+        "type": [
+          "Security assessment framework"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "bbfd1802-9dc4-50f2-aae2-57ae3b902b8c",
+          "type": "variant-of"
+        }
+      ],
+      "uuid": "ef2d92d7-2428-54b8-8423-547a0778fec9",
+      "value": "Pojun"
+    },
+    {
       "description": "pwner is an autonomous network assessment agent that supports locally hosted language models.",
       "meta": {
         "provider": "0x45dd",
@@ -1716,10 +1883,17 @@
     {
       "description": "RedAmon is an agent-based security assessment framework with a Next.js dashboard.",
       "meta": {
+        "plum-antibody": [
+          "redamon"
+        ],
+        "plum-antibody-uuid": [
+          "1e324208-4d7a-50ac-ba73-d650f62a2d2d"
+        ],
         "provider": "samugit83",
         "provider-type": "repository owner",
         "refs": [
-          "https://www.offensive.agency/agent/redamon"
+          "https://www.offensive.agency/agent/redamon",
+          "https://github.com/D4-project/Plum-Antibodies/blob/main/tags/redamon.yaml"
         ],
         "type": [
           "Security assessment framework"
@@ -1731,10 +1905,17 @@
     {
       "description": "REDCELL is a multi-agent red team platform published under the martian56 account.",
       "meta": {
+        "plum-antibody": [
+          "redcell"
+        ],
+        "plum-antibody-uuid": [
+          "91232f80-6988-55ba-90ac-6f630c51ba56"
+        ],
         "provider": "martian56",
         "provider-type": "repository owner",
         "refs": [
-          "https://www.offensive.agency/agent/redcell"
+          "https://www.offensive.agency/agent/redcell",
+          "https://github.com/D4-project/Plum-Antibodies/blob/main/tags/redcell.yaml"
         ],
         "type": [
           "Security assessment framework"
@@ -1827,10 +2008,17 @@
     {
       "description": "sapper-v2 is a competition framework that displays the shared task graph of several coding assistants on a web board.",
       "meta": {
+        "plum-antibody": [
+          "sapper-v2"
+        ],
+        "plum-antibody-uuid": [
+          "8937a7cc-d3a4-544b-b07f-e241421ed894"
+        ],
         "provider": "N1nEmAn",
         "provider-type": "repository owner",
         "refs": [
-          "https://www.offensive.agency/agent/sapper-v2"
+          "https://www.offensive.agency/agent/sapper-v2",
+          "https://github.com/D4-project/Plum-Antibodies/blob/main/tags/sapper-v2.yaml"
         ],
         "type": [
           "Competition framework"
@@ -1838,6 +2026,34 @@
       },
       "uuid": "73090d98-f78b-5098-836c-1ef5b739a8b2",
       "value": "sapper-v2"
+    },
+    {
+      "description": "ScopeWeaver is a separately branded ARTEX fork published under the cskwork account. Use this tag when the evidence identifies the fork specifically.",
+      "meta": {
+        "plum-antibody": [
+          "scopeweaver"
+        ],
+        "plum-antibody-uuid": [
+          "0dfdd3f8-1350-5192-9e8f-839fcbb23e63"
+        ],
+        "provider": "cskwork",
+        "provider-type": "repository owner",
+        "refs": [
+          "https://www.offensive.agency/cluster/scopeweaver",
+          "https://github.com/D4-project/Plum-Antibodies/blob/main/tags/scopeweaver.yaml"
+        ],
+        "type": [
+          "Security assessment framework"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "bbfd1802-9dc4-50f2-aae2-57ae3b902b8c",
+          "type": "variant-of"
+        }
+      ],
+      "uuid": "a2dc6cdc-d046-5dd7-835d-8b64c05a91f1",
+      "value": "ScopeWeaver"
     },
     {
       "description": "Security Agent Kit is RiskVoid's framework for planning assessments and preparing reports. The project also uses the name rvkit.",
@@ -1913,10 +2129,17 @@
     {
       "description": "Strix is the name of a family of autonomous security assessment agents published by usestrix.",
       "meta": {
+        "plum-antibody": [
+          "strix"
+        ],
+        "plum-antibody-uuid": [
+          "e5c0b419-6bc2-561d-b75b-33c07473efb7"
+        ],
         "provider": "usestrix",
         "provider-type": "repository owner",
         "refs": [
-          "https://www.offensive.agency/agent/strix"
+          "https://www.offensive.agency/agent/strix",
+          "https://github.com/D4-project/Plum-Antibodies/blob/main/tags/strix.yaml"
         ],
         "type": [
           "Security assessment framework"
@@ -1943,10 +2166,17 @@
     {
       "description": "T3MP3ST is a multi-agent assessment platform whose interface includes a view called War Room.",
       "meta": {
+        "plum-antibody": [
+          "t3mp3st"
+        ],
+        "plum-antibody-uuid": [
+          "f769c68f-8347-53c7-9fc7-4410c59a40d2"
+        ],
         "provider": "elder-plinius",
         "provider-type": "repository owner",
         "refs": [
-          "https://www.offensive.agency/agent/t3mp3st"
+          "https://www.offensive.agency/agent/t3mp3st",
+          "https://github.com/D4-project/Plum-Antibodies/blob/main/tags/t3mp3st.yaml"
         ],
         "type": [
           "Security assessment framework"
@@ -2064,10 +2294,17 @@
     {
       "description": "Vulnerator AI is a web-based assessment project built around Hermes Agent.",
       "meta": {
+        "plum-antibody": [
+          "vulnerator-ai"
+        ],
+        "plum-antibody-uuid": [
+          "5789c96c-21f8-5520-a99a-c5cd836dedd3"
+        ],
         "provider": "irraz",
         "provider-type": "repository owner",
         "refs": [
-          "https://www.offensive.agency/agent/vulnerator-ai"
+          "https://www.offensive.agency/agent/vulnerator-ai",
+          "https://github.com/D4-project/Plum-Antibodies/blob/main/tags/vulnerator-ai.yaml"
         ],
         "type": [
           "Security assessment framework"
@@ -2145,10 +2382,17 @@
     {
       "description": "WormXGPT is a multi-provider AI terminal marketed under the WormGPT name. That branding alone does not establish a common operator.",
       "meta": {
+        "plum-antibody": [
+          "wormxgpt"
+        ],
+        "plum-antibody-uuid": [
+          "08e316cc-b5b6-5530-9fd3-c7a36812aa4d"
+        ],
         "provider": "gaur-avvv",
         "provider-type": "repository owner",
         "refs": [
-          "https://www.offensive.agency/agent/wormxgpt"
+          "https://www.offensive.agency/agent/wormxgpt",
+          "https://github.com/D4-project/Plum-Antibodies/blob/main/tags/wormxgpt.yaml"
         ],
         "type": [
           "Security assistant"
@@ -2160,10 +2404,17 @@
     {
       "description": "Xalgorix is an automated security assessment project with a web console for reviewing results.",
       "meta": {
+        "plum-antibody": [
+          "xalgorix"
+        ],
+        "plum-antibody-uuid": [
+          "5d88276e-3565-5fd9-bf38-7f32d867e733"
+        ],
         "provider": "xalgorix",
         "provider-type": "repository owner",
         "refs": [
-          "https://www.offensive.agency/agent/xalgorix"
+          "https://www.offensive.agency/agent/xalgorix",
+          "https://github.com/D4-project/Plum-Antibodies/blob/main/tags/xalgorix.yaml"
         ],
         "type": [
           "Security assessment framework"
@@ -2190,10 +2441,17 @@
     {
       "description": "Z3r0 is a multi-agent assessment workbench with a shared console. The project is published under the yv1ing account.",
       "meta": {
+        "plum-antibody": [
+          "z3r0"
+        ],
+        "plum-antibody-uuid": [
+          "5b9ee33c-5366-554a-a3e5-f1a2c2fed682"
+        ],
         "provider": "yv1ing",
         "provider-type": "repository owner",
         "refs": [
-          "https://www.offensive.agency/agent/z3r0"
+          "https://www.offensive.agency/agent/z3r0",
+          "https://github.com/D4-project/Plum-Antibodies/blob/main/tags/z3r0.yaml"
         ],
         "type": [
           "Security assessment framework"

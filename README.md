@@ -84,7 +84,7 @@ Category: *tool* - source: *Open Sources* - total: *489* elements
 
 [Agentic Offensive Framework (AOF)](https://www.misp-galaxy.org/aof) - Frameworks and related AI agents identified in security assessments, research and incident reports. A tag identifies software and does not establish malicious use.
 
-Category: *tool* - source: *MISP Project, offensive.agency with data by ONYPHE (CC BY 4.0), Google Threat Intelligence Group, research papers and vendor publications* - total: *139* elements
+Category: *tool* - source: *MISP Project, offensive.agency with data by ONYPHE (CC BY 4.0), D4 Project Plum Antibodies, Google Threat Intelligence Group, research papers and vendor publications* - total: *142* elements
 
 [[HTML](https://www.misp-galaxy.org/aof)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/aof.json)]
 

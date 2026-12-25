@@ -40,6 +40,13 @@ Include a supporting component when reporting identifies it as part of an
 agent workflow. Omit standalone tool adapters, model gateways and collections
 of prompts. Keep observations about individual deployments in MISP events.
 
+For a matching [Plum Antibody](https://github.com/D4-project/Plum-Antibodies/tree/main/tags),
+add the YAML file's GitHub URL to `meta.refs`, its `name` to
+`meta.plum-antibody` and its `uuid` to `meta.plum-antibody-uuid`. All three
+fields are lists. Verify the product against the rule's references. A rule
+specific to a fork belongs on the fork's entry. Omit the Plum fields when
+there is no confirmed match.
+
 The initial selection uses the [offensive.agency catalog](https://www.offensive.agency/agents)
 of 25 December 2026, with data by [ONYPHE](https://www.onyphe.io/)
 under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
