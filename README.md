@@ -80,6 +80,14 @@ Category: *tool* - source: *Open Sources* - total: *489* elements
 
 [[HTML](https://www.misp-galaxy.org/android)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/android.json)]
 
+## Agentic Offensive Framework (AOF)
+
+[Agentic Offensive Framework (AOF)](https://www.misp-galaxy.org/aof) - Frameworks and related AI agents identified in security assessments, research and incident reports. A tag identifies software and does not establish malicious use.
+
+Category: *tool* - source: *MISP Project, offensive.agency with data by ONYPHE (CC BY 4.0), Google Threat Intelligence Group, research papers and vendor publications* - total: *139* elements
+
+[[HTML](https://www.misp-galaxy.org/aof)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/aof.json)]
+
 ## Azure Threat Research Matrix
 
 [Azure Threat Research Matrix](https://www.misp-galaxy.org/atrm) - The purpose of the Azure Threat Research Matrix (ATRM) is to educate readers on the potential of Azure-based tactics, techniques, and procedures (TTPs). It is not to teach how to weaponize or specifically abuse them. For this reason, some specific commands will be obfuscated or parts will be omitted to prevent abuse.
