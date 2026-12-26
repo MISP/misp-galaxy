@@ -39,6 +39,6 @@ The limit caps new requests per invocation. Both modes skip every existing JPEG,
 
 The [MkDocs generator](../mkdocs/generator.py) and standalone tool share the [renderer](../mkdocs/modules/cards.py). A regular website build is offline for artwork and never changes the portrait cache. The full gallery lives at `/threat-actor/cards/`, with links from `/threat-actor/` and its actor entries. Missing art does not block publication of the cluster.
 
-Attribution uses the galaxy country field. Focus uses the first CFR incident type or motive. Missing focus is replaced by a reference count. Names matching ATT&CK group IDs come from synonyms. Extra values are marked with a plus count. Descriptions are abbreviated. The galaxy entry remains the source for full context.
+Attribution uses the galaxy country field. Focus uses the first CFR incident type or motive. When neither is available, attribution takes the full row. Names matching ATT&CK group IDs come from synonyms. Extra values are marked with a plus count. Descriptions are abbreviated. See the galaxy entry for references and full context.
 
 The initial JPEGs are individual AI-generated illustrations, including the three original sample portraits. The [white horizontal MISP logo](https://github.com/MISP/visual-identity/blob/main/2.0/misp/1_horizontal/3_monochrome/svg/misp-logo-main-rvb-_hori-%20white.svg) is © MISP Project, CC BY, embedded unmodified. See the [visual identity guidelines](https://github.com/MISP/visual-identity).
