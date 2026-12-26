@@ -26,8 +26,30 @@ Use an AOF tag when evidence identifies a framework or agent. Record the
 model and inference provider separately when known. A software name alone
 does not identify the operator or establish malicious use.
 
-Maintain [the cluster](clusters/aof.json) by hand. Check the project's name,
-aliases and publisher against the sources in `meta.refs`. Set `meta.provider`
+Use Python 3.10+ and PyYAML (in `tools/requirements.txt`) to refresh
+[the cluster](clusters/aof.json) from the repository root.
+
+```sh
+python3 tools/update_aof.py --dry-run --list-candidates
+python3 tools/update_aof.py
+```
+
+The updater reads the [agent catalog](https://www.offensive.agency/api/v1/agents)
+and the Plum Antibodies `main` archive. It adds tracked projects and projects
+with a matching rule. Review other candidates before adding them with
+`--include SLUG` (repeatable). To work offline, pass both
+`--catalog /path/to/agents.json` and `--plum-tags /path/to/Plum-Antibodies/tags`.
+Use `--cluster /path/to/aof.json` to update a separate copy in place.
+
+The script preserves existing tags, UUIDs, descriptions and relationships.
+It adds renamed projects' new names as aliases and refreshes repository
+owners only when the provider is unknown or already a repository owner.
+It increments the cluster version only on change and regenerates the README
+when the repository cluster's entry count changes. Review the diff and
+refine the initial descriptions and classifications for new entries.
+
+Check the project's name, aliases and publisher against the sources in
+`meta.refs`. Set `meta.provider`
 to the publishing organization, research authors or source repository owner
 and specify which in `meta.provider-type`. Use `Unknown` and `unknown`
 respectively when the sources do not identify a publisher. A repository
@@ -40,9 +62,13 @@ Include a supporting component when reporting identifies it as part of an
 agent workflow. Omit standalone tool adapters, model gateways and collections
 of prompts. Keep observations about individual deployments in MISP events.
 
-For a matching [Plum Antibody](https://github.com/D4-project/Plum-Antibodies/tree/main/tags),
-add the YAML file's GitHub URL to `meta.refs`, its `name` to
-`meta.plum-antibody` and its `uuid` to `meta.plum-antibody-uuid`. All three
+The updater matches [Plum Antibodies](https://github.com/D4-project/Plum-Antibodies/tree/main/tags)
+by the exact offensive.agency agent or fork profile in the rule references.
+If there is no profile, it accepts a unique GitHub repository match. It
+stops on conflicting matches and reports missing rules for manual review
+without deleting them. For each match, it adds the YAML file's GitHub URL
+to `meta.refs`, its `name` to `meta.plum-antibody` and its `uuid` to
+`meta.plum-antibody-uuid`. All three
 fields are lists. Verify the product against the rule's references. A rule
 specific to a fork belongs on the fork's entry. Omit the Plum fields when
 there is no confirmed match.
