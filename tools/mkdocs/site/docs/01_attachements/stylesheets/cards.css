@@ -1,0 +1,45 @@
+.actor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  gap: 1.25rem 1rem;
+  margin: 1rem 0;
+  text-align: center;
+  font-size: .85rem;
+  overflow-wrap: anywhere;
+}
+
+.actor-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: .35rem;
+}
+
+.actor-grid a:first-child {
+  display: block;
+  border-radius: 5%;
+}
+
+.actor-grid a:first-child:is(:hover, :focus-visible) {
+  outline: 2px solid var(--misp-accent, #e6c482);
+  outline-offset: 3px;
+}
+
+.actor-filter:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .5rem;
+}
+
+.actor-filter input {
+  display: block;
+  border: 1px solid var(--misp-border, #888);
+  background: var(--md-default-bg-color, #222633);
+  color: inherit;
+  font: inherit;
+  padding: .5rem;
+  width: min(60vw, 23rem);
+  border-radius: .3rem;
+}

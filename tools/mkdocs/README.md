@@ -133,3 +133,14 @@ run the generation and build commands above.
 - If `mkdocs` is not found, ensure your venv is activated and `mkdocs` is installed: `pip install -r requirements.txt`.
 - If content seems outdated, re-run: `python3 generator.py` before `mkdocs serve` or `mkdocs build`.
 - If plugin errors occur, verify plugin versions match `requirements.txt` and reinstall.
+
+## Threat actor cards
+
+The generator renders a searchable gallery at `/threat-actor/cards/` and links
+each illustrated entry on `/threat-actor/` to its standalone SVG. Images load
+lazily. The links and gallery work without JavaScript. The filter uses the
+names, aliases, countries and UUIDs embedded in the page.
+
+This step uses [cached illustrations](../threat-actor-cards/README.md) only.
+A new actor without a portrait still gets its regular entry. After adding
+its JPEG, run the usual generator and MkDocs build to include the new card.

@@ -1,5 +1,6 @@
 from modules.universe import Universe
 from modules.catalog import write_search_index
+from modules.cards import write_gallery
 from modules.explorer import write_explorer
 from modules.site import IndexSite, StatisticsSite
 from utils.helper import generate_relations_table, relationship_colors
@@ -146,6 +147,9 @@ if __name__ == "__main__":
     colors = relationship_colors(galaxies)
     write_explorer(SITE_PATH, universe, colors)
     for galaxy in universe.galaxies.values():
+        if galaxy.slug == "threat-actor":
+            with open(os.path.join(CLUSTER_PATH, galaxy.json_file_name), encoding="utf-8") as source:
+                galaxy.cards = write_gallery(json.load(source)["values"], SITE_PATH)
         galaxy.write_entry(SITE_PATH)
 
     for galaxy in universe.galaxies.values():
