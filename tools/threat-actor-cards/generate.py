@@ -7,12 +7,19 @@ import os
 import subprocess
 import sys
 from pathlib import Path
-from urllib.request import Request, urlopen
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 ROOT = Path(__file__).resolve().parent
 MKDOCS = ROOT.parent / "mkdocs"
 sys.path.insert(0, str(MKDOCS))
 from modules.cards import actor_index, gallery, write_cards, write_changed
+
+
+class NoRedirect(HTTPRedirectHandler):
+    """Keep the authenticated request on the fixed HTTPS image endpoint."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
 
 
 def request_portrait(name):
@@ -31,7 +38,7 @@ def request_portrait(name):
                           "Content-Type": "application/json",
                           "Authorization": "Bearer " + os.environ["OPENAI_API_KEY"],
                       })
-    with urlopen(request, timeout=300) as response:
+    with build_opener(NoRedirect).open(request, timeout=300) as response:
         return base64.b64decode(json.load(response)["data"][0]["b64_json"], validate=True)
 
 
@@ -76,7 +83,27 @@ a {{color:#e6c482}}
 """
 
 
-def main():
+def archive_retired(root, retired):
+    for uid in retired:
+        if not uid or not all(c in "0123456789abcdef-" for c in uid):
+            continue
+        for ext in (".svg", ".png"):
+            old = root / "cards" / (uid + ext)
+            if old.exists():
+                (root / "archive").mkdir(exist_ok=True)
+                old.replace(root / "archive" / old.name)
+
+
+def export_pngs(output, cards):
+    for uid in cards:
+        svg = output / f"{uid}.svg"
+        png = svg.with_suffix(".png")
+        if not png.exists() or png.stat().st_mtime < svg.stat().st_mtime:
+            subprocess.run(["inkscape", str(svg), "--export-width=1260",
+                            "--export-filename=" + str(png)], check=True)
+
+
+def argument_parser():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--galaxy", type=Path, default=ROOT.parents[1] / "clusters/threat-actor.json")
     parser.add_argument("--output", type=Path, default=ROOT, help="Deck root containing cards/ and portraits/")
@@ -84,9 +111,16 @@ def main():
     parser.add_argument("--actor", help="Limit paid generation to this UUID")
     parser.add_argument("--png", action="store_true", help="Also export PNGs using Inkscape")
     parser.add_argument("--check", action="store_true", help="Fail if any actor lacks a portrait")
+    return parser
+
+
+def main():
+    parser = argument_parser()
     args = parser.parse_args()
     if args.ai < 0 or (args.actor and not args.ai):
         parser.error("Use --actor with a positive --ai limit.")
+    if args.ai and not os.getenv("OPENAI_API_KEY"):
+        parser.error("Set OPENAI_API_KEY for paid image generation.")
     root = args.output.resolve()
     actors = json.loads(args.galaxy.read_text(encoding="utf-8"))["values"]
     index = actor_index(actors)
@@ -97,27 +131,13 @@ def main():
     numbers = serials.read_text().splitlines() if serials.exists() else []
     numbers.extend(sorted(index.keys() - set(numbers)))
     write_changed(serials, "".join(uid + "\n" for uid in numbers))
-    if args.ai and not os.getenv("OPENAI_API_KEY"):
-        parser.error("Set OPENAI_API_KEY for paid image generation.")
     created = fill_missing(index, root / "portraits", args.ai, args.actor)
     output = root / "cards"
     cards, updated = write_cards(actors, output, root)
     write_changed(output / "index.html", standalone(cards))
-    for uid in set(numbers) - cards.keys():
-        if not uid or not all(c in "0123456789abcdef-" for c in uid):
-            continue
-        for ext in (".svg", ".png"):
-            old = output / (uid + ext)
-            if old.exists():
-                (root / "archive").mkdir(exist_ok=True)
-                old.replace(root / "archive" / old.name)
+    archive_retired(root, set(numbers) - cards.keys())
     if args.png:
-        for uid in cards:
-            svg = output / f"{uid}.svg"
-            png = svg.with_suffix(".png")
-            if not png.exists() or png.stat().st_mtime < svg.stat().st_mtime:
-                subprocess.run(["inkscape", str(svg), "--export-width=1260",
-                                "--export-filename=" + str(png)], check=True)
+        export_pngs(output, cards)
     missing = index.keys() - cards.keys()
     print(f"{len(cards)} cards, {created} new portraits, {updated} SVGs updated, {len(missing)} pending")
     if args.check and missing:

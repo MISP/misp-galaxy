@@ -1,9 +1,13 @@
 import importlib.util
 import json
+from io import BytesIO
 from pathlib import Path
-from xml.etree import ElementTree
+from urllib.error import HTTPError
+from urllib.request import HTTPSHandler
+from urllib.response import addinfourl
 
 import pytest
+from defusedxml import ElementTree
 
 TOOLS = Path(__file__).resolve().parents[1] / "tools"
 FIRST = "5b4ee3ea-eee3-4c8e-8323-85ae32658754"
@@ -56,6 +60,24 @@ def test_invalid_records_are_rejected(generator):
         generator.actor_index([actor, actor])
     with pytest.raises(ValueError):
         generator.actor_index([dict(actor, uuid="../outside")])
+
+
+def test_portrait_request_rejects_redirect(generator, tmp_path, monkeypatch):
+    calls = []
+
+    def redirect(handler, request):
+        calls.append(request.full_url)
+        response = addinfourl(BytesIO(), {"location": "https://example.org/"}, request.full_url, 302)
+        response.msg = "Found"
+        return response
+
+    monkeypatch.setenv("OPENAI_API_KEY", "test-only")
+    monkeypatch.setattr(HTTPSHandler, "https_open", redirect)
+    with pytest.raises(HTTPError) as error:
+        generator.fill_missing({FIRST: {"value": "Example"}}, tmp_path, 1)
+    assert error.value.code == 302
+    assert calls == ["https://api.openai.com/v1/images/generations"]
+    assert not list(tmp_path.iterdir())
 
 
 def test_failed_generation_does_not_poison_cache(generator, tmp_path, monkeypatch):
