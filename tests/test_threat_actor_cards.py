@@ -100,6 +100,22 @@ def test_gallery_links_and_cached_artwork(generator, tmp_path):
     assert len({(ROOT / "portraits" / f"{uid}.jpg").read_bytes() for uid in keys}) == len(keys)
 
 
+@pytest.mark.parametrize("meta, expected", [
+    ({}, []),
+    ({"refs": ["https://example.org"]}, []),
+    ({"references": ["one", "two"]}, []),
+    ({"motive": "Espionage"}, ["FOCUS", "Espionage"]),
+    ({"cfr-type-of-incident": ["Espionage", "Sabotage"]}, ["FOCUS", "Espionage +1"]),
+])
+def test_card_omits_reference_counts(generator, meta, expected):
+    from modules.cards import render
+
+    svg = render({"uuid": FIRST, "value": "Example", "meta": meta}, 1, "", "")
+    row = [text.text for text in ElementTree.fromstring(svg).findall("{*}text")
+           if text.get("y") in ("557", "599")]
+    assert row == ["ATTRIBUTION", "Unspecified", *expected]
+
+
 def test_long_name_uses_both_title_lines(generator):
     from modules.cards import render
 

@@ -74,6 +74,17 @@ def field(x, width, label, value, accent):
             + text(x, 599, fitted, size, bold=True))
 
 
+def attribution_and_focus(meta, accent):
+    country = clean(meta.get("country"))
+    country = COUNTRIES.get(country, country) if country else "Unspecified"
+    topics = strings(meta.get("cfr-type-of-incident") or meta.get("motive"))
+    if not topics:
+        return field(45, 540, "ATTRIBUTION", country, accent)
+    focus = topics[0] + (f" +{len(topics)-1}" if len(topics) > 1 else "")
+    return (field(45, 235, "ATTRIBUTION", country, accent)
+            + "\n" + field(302, 277, "FOCUS", focus, accent))
+
+
 def encoded(path):
     return base64.b64encode(path.read_bytes()).decode("ascii")
 
@@ -86,13 +97,6 @@ def render(actor, serial, portrait, logo):
     aliases = [a for a in dict.fromkeys([canonical, *synonyms]) if a.casefold() != name.casefold()]
     groups = [a for a in aliases if re.fullmatch(r"G[0-9]{4}", a)]
     names = [a for a in aliases if a not in groups]
-    country = clean(meta.get("country"))
-    country = COUNTRIES.get(country, country) if country else "Unspecified"
-    topics = strings(meta.get("cfr-type-of-incident") or meta.get("motive"))
-    refs = len(strings(meta.get("refs") or meta.get("references")))
-    right = ("REFERENCES", str(refs))
-    if topics:
-        right = ("FOCUS", topics[0] + (f" +{len(topics)-1}" if len(topics) > 1 else ""))
     footer = "TA / " + actor["uuid"][:8].upper()
     if groups:
         footer = "ATT&CK / " + groups[0] + (f" +{len(groups)-1}" if len(groups) > 1 else "")
@@ -133,8 +137,7 @@ def render(actor, serial, portrait, logo):
 {headings}
 <path d="M43 517 H299 M331 517 H587 M43 629 H587 M43 793 H587" stroke="#a78b5f" stroke-width="1.5"/>
 <path d="M315 507 l10 10 -10 10 -10 -10Z" fill="{accent}"/>
-{field(45, 235, "ATTRIBUTION", country, accent)}
-{field(302, 277, *right, accent)}
+{attribution_and_focus(meta, accent)}
 {text(45, 665, "ALSO KNOWN AS" if also else "PROFILE", 16, accent, True, tracking=2)}
 {text(45, 700, also, 23) if also else ""}
 {body}
