@@ -26,7 +26,10 @@ import tempfile
 from pathlib import Path
 import uuid
 
-from generator_output import write_output
+if __package__:
+    from .generator_output import write_output
+else:
+    from generator_output import write_output
 
 
 pdf_url = 'https://www.gsma.com/solutions-and-impact/technologies/security/wp-content/uploads/2024/04/FS.57-MoTIF-Principles-v1.0.pdf'

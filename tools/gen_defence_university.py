@@ -2,7 +2,10 @@
 import requests
 import json
 from pathlib import Path
-from generator_output import write_output
+if __package__:
+    from .generator_output import write_output
+else:
+    from generator_output import write_output
 from bs4 import BeautifulSoup
 import bs4
 import uuid
