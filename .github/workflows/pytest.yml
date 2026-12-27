@@ -40,6 +40,13 @@ jobs:
     - name: Validate files
       run: ./validate_all.sh
 
+    - name: Check related dest-uuid integrity
+      env:
+        BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+      run: |
+        git fetch --no-tags --depth=1 origin "$BASE_SHA"
+        python3 tools/chk_related_integrity.py --baseline "$BASE_SHA"
+
     - name: Install Python dependencies
       run: python -m pip install poetry
 
