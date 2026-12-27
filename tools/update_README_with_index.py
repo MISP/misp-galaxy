@@ -56,27 +56,31 @@ for f in galaxies_fnames:
     output.append(f"\n[[HTML](https://www.misp-galaxy.org/{link})] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/{f})]\n\n")
 
 # update the README.md
-readme_out = []
 readme_marker_start = '# Available Galaxy - clusters'
 readme_marker_end = '# Online documentation'
-with open('../README.md', 'r') as f:
-    skip = False
-    for line in f:
-        if not skip:
-            readme_out.append(line)
-        if line.strip() == readme_marker_start:
-            skip = True
-        if line.strip() == readme_marker_end:
-            # append the index
-            readme_out.append("\n")
-            readme_out += output
-            readme_out.append("\n")
-            readme_out.append(line)
-            # stop skipping
-            skip = False
+with open('../README.md', 'r', encoding='utf-8') as f:
+    readme_lines = f.readlines()
+
+# Duplicate headings make the replacement range ambiguous.
+def marker_index(heading):
+    indices = [i for i, line in enumerate(readme_lines) if line.strip() == heading]
+    if len(indices) != 1:
+        raise SystemExit(f"Expected one {heading!r} in README.md, found {len(indices)}. File unchanged.")
+    return indices[0]
 
 
-with open('../README.md', 'w') as f:
+start_idx = marker_index(readme_marker_start)
+end_idx = marker_index(readme_marker_end)
+if start_idx >= end_idx:
+    raise SystemExit("README.md index headings are out of order. File unchanged.")
+
+readme_out = readme_lines[:start_idx + 1]
+readme_out.append("\n")
+readme_out += output
+readme_out.append("\n")
+readme_out += readme_lines[end_idx:]
+
+with open('../README.md', 'w', encoding='utf-8') as f:
     f.write(''.join(readme_out))
 
 print("README.md updated with the index of the galaxies.")
