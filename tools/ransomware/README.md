@@ -12,12 +12,16 @@ python3 tools/ransomware/ransomlook_update.py --snapshot /tmp/ransomlook.json
 git diff --stat
 ```
 
-With no arguments the script fetches and applies a live update directly to
-[`clusters/ransomware.json`](../../clusters/ransomware.json). Use `--cluster PATH`
-to work on a copy. A snapshot is a JSON object keyed by public group name,
+With no arguments the script updates [ransomware](../../clusters/ransomware.json)
+from the public API and reconciles links with
+[threat-actor](../../clusters/threat-actor.json). Each changed cluster gets
+one version increment. To work on copies, supply `--cluster PATH` and
+`--threat-actors PATH`. A custom ransomware file alone updates only that file.
+
+A snapshot is a JSON object keyed by public group name,
 containing filtered group metadata and activity summaries. Keep it outside the
 repository. Replay it in full because several groups can share an entry.
-A dry run can save a snapshot but leaves the cluster alone.
+A dry run can save a snapshot but leaves both clusters alone.
 
 ## Matching and updates
 
@@ -30,7 +34,10 @@ are left alone.
 
 For each matched entry, the updater adds missing links, references and synonyms
 and refreshes the source fields below. A failed fetch, malformed response or
-failed serialization leaves the original file in place. The cluster version
+failed serialization leaves the original files in place. All outputs are staged
+before the first replacement. Each replacement is atomic per file. If the
+process stops between replacements, rerun with the same inputs to reconcile
+the files. The cluster version
 increases once per changed refresh. Replaying the same snapshot is a no-op.
 Two live runs can differ because RansomLook updates site observation times.
 
@@ -88,3 +95,40 @@ The updater preserves existing links to a destination. It refreshes or removes
 a generated link only when both entries are in the snapshot and the link
 carries only the evidence tags above. Adding a separate review tag keeps a
 manually reviewed link under curator control.
+
+## Linking ransomware groups to threat actors
+
+Run the following command to rebuild only the cross-galaxy relationships using
+the checked-in citations. It makes no network requests and preserves site
+observation times.
+
+```sh
+python3 tools/ransomware/ransomlook_update.py --actor-links-only --dry-run
+python3 tools/ransomware/ransomlook_update.py --actor-links-only
+python3 tools/chk_related_integrity.py --baseline origin/main
+```
+
+The live and snapshot modes also run this step. On a ransomware entry,
+`meta.ransomlook-reference` contains the pages imported for its
+`meta.ransomlook-group` names. On a threat actor, the same field is a
+**curated list** of group pages that document an association. The updater
+matches these URLs and emits a reciprocal `related-to` relationship tagged
+`ransomlook:relationship="threat-actor"`. A link supports investigation.
+It does not establish ownership or exclusive use of a ransomware family.
+
+To review a new mapping, check the group page against the actor's description,
+aliases and cited reporting. For example, the RansomLook pages for
+[AtomSilo](https://www.ransomlook.io/group/atomsilo) and
+[Cheers](https://www.ransomlook.io/group/cheers) both name BRONZE STARLIGHT.
+The [Akira](https://www.ransomlook.io/group/akira) operation is documented in
+the Storm-1567 actor profile. Once verified, copy the exact group URL from the
+ransomware entry into the actor's `meta.ransomlook-reference` array. Run the
+offline command and inspect both diffs. If a citation edit leaves the actor's
+relationships unchanged, bump its version for the manual metadata edit.
+
+The updater ignores generic references, name collisions, affiliate handles
+and revoked entries. It rejects a group page assigned to multiple ransomware
+UUIDs. Multiple citations for one pair produce a single link in each direction.
+The updater preserves existing links to the same destination. It removes stale
+links only when their type is `related-to` and their only tag is the generated
+threat-actor tag. Adding a separate curator tag protects a reviewed link.
