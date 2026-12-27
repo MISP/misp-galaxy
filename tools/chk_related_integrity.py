@@ -56,37 +56,30 @@ def _iter_json(root, subdir, ref=None):
             yield path, json.loads(blob)
 
 
-def collect(root, ref=None):
-    """Return (known uuids, dangling edges) for a revision.
+def _records(doc):
+    for value in doc.get("values") or []:
+        if isinstance(value, dict):
+            yield value
 
-    An edge is (source file, source value, source uuid, dest-uuid).
-    """
+
+def collect(root, ref=None):
+    """Report each unresolved target with its source path, name and UUID."""
     known = set()
-    docs = {}
+    edges = []
     for subdir in UUID_DIRS:
         for rel, doc in _iter_json(root, subdir, ref):
-            docs[rel] = doc
-            if isinstance(doc, dict):
-                if doc.get("uuid"):
-                    known.add(doc["uuid"])
-                for value in doc.get("values") or []:
-                    if isinstance(value, dict) and value.get("uuid"):
-                        known.add(value["uuid"])
-
-    dangling = []
-    for rel, doc in docs.items():
-        if not rel.startswith(tuple(d + "/" for d in EDGE_DIRS)):
-            continue
-        for value in doc.get("values") or []:
-            if not isinstance(value, dict):
+            if not isinstance(doc, dict):
                 continue
-            for edge in value.get("related") or []:
-                if not isinstance(edge, dict):
-                    continue
-                dest = edge.get("dest-uuid")
-                if not dest or dest not in known:
-                    dangling.append((rel, value.get("value"), value.get("uuid"), dest))
-    return known, dangling
+            if doc.get("uuid"):
+                known.add(doc["uuid"])
+            for value in _records(doc):
+                if value.get("uuid"):
+                    known.add(value["uuid"])
+                if subdir in EDGE_DIRS:
+                    for edge in value.get("related") or []:
+                        if isinstance(edge, dict):
+                            edges.append((rel, value.get("value"), value.get("uuid"), edge.get("dest-uuid")))
+    return known, [edge for edge in edges if edge[3] not in known]
 
 
 def report(title, edges, limit):
@@ -97,8 +90,8 @@ def report(title, edges, limit):
     per_file = collections.Counter(e[0] for e in edges)
     for rel, count in per_file.most_common():
         print("  %-52s %5d" % (rel, count))
-    print("  %stotal: %d edge(s), %d distinct missing uuid(s)"
-          % ("", len(edges), len({e[3] for e in edges})))
+    print("  total: %d edge(s), %d distinct missing uuid(s)"
+          % (len(edges), len({e[3] for e in edges})))
     print()
     for rel, value, _src, dest in edges[:limit]:
         print("    %s: %r -> %s" % (rel, value, dest or "<empty>"))

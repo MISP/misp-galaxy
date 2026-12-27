@@ -19,12 +19,17 @@ def test_only_new_unresolved_edges_fail(tmp_path):
             {"dest-uuid": "existing-gap"}, {"dest-uuid": "present"}
         ]}
     ]}))
-    for args in (["init", "-q"], ["add", "."], ["-c", "user.name=Test", "-c", "user.email=test@example.org",
-                                             "commit", "-qm", "base"]):
+    commands = [
+        ["init", "-q"],
+        ["add", "."],
+        ["-c", "user.name=Test", "-c", "user.email=test@example.org", "commit", "-qm", "base"],
+    ]
+    for args in commands:
         subprocess.run(["git", *args], cwd=tmp_path, check=True)
 
     def check(ref):
-        return subprocess.run([sys.executable, script, "--baseline", ref], cwd=tmp_path).returncode
+        command = [sys.executable, script, "--baseline", ref]
+        return subprocess.run(command, cwd=tmp_path, check=False).returncode
 
     assert check("missing") == 2
     assert check("HEAD") == 0
