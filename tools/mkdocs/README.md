@@ -118,6 +118,9 @@ The `build.sh` script checks installed packages vs `requirements.txt`, runs the 
 bash build.sh
 ```
 
+Maintainers can opt in to [threat actor cards](#threat-actor-cards) with
+`bash build.sh --with-threat-actor-cards`. Both commands deploy the site.
+
 Deployment via `rsync` requires access to the target host. For a local build,
 run the generation and build commands above.
 
@@ -133,3 +136,25 @@ run the generation and build commands above.
 - If `mkdocs` is not found, ensure your venv is activated and `mkdocs` is installed: `pip install -r requirements.txt`.
 - If content seems outdated, re-run: `python3 generator.py` before `mkdocs serve` or `mkdocs build`.
 - If plugin errors occur, verify plugin versions match `requirements.txt` and reinstall.
+
+## Threat actor cards
+
+Cards are disabled by default. To include them, run these commands from
+`tools/mkdocs` each time you regenerate the site.
+
+```sh
+python3 generator.py --with-threat-actor-cards
+cd site
+mkdocs build
+```
+
+This adds a searchable gallery at `/threat-actor/cards/` and links from
+`/threat-actor/` to each illustrated entry's SVG. The generator only uses
+[cached portraits](../threat-actor-cards/README.md). Actors without portraits
+still get their regular entries. The gallery loads images lazily. Its links
+work without JavaScript, and its filter supports names, aliases, countries
+and UUIDs.
+
+To disable cards again, run `python3 generator.py` without the flag and
+rebuild with `mkdocs build`. This removes the generated gallery and card
+links. The standalone deck and portrait cache remain available.
