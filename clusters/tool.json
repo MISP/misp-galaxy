@@ -425,7 +425,7 @@
           "type": "similar"
         },
         {
-          "dest-uuid": "790cc0e7-4132-4e41-9b6c-11ff757400c0",
+          "dest-uuid": "ee7f535d-cc3e-40f3-99f3-c97963cfa250",
           "tags": [
             "estimative-language:likelihood-probability=\"likely\""
           ],
@@ -2729,7 +2729,12 @@
       "meta": {
         "refs": [
           "https://www.proofpoint.com/sites/default/files/proofpoint-operation-transparent-tribe-threat-insight-en.pdf",
-          "https://www.amnesty.org/download/Documents/ASA3383662018ENGLISH.PDF"
+          "https://www.amnesty.org/download/Documents/ASA3383662018ENGLISH.PDF",
+          "https://attack.mitre.org/software/S0115/",
+          "https://www.trendmicro.com/en_us/research/22/a/investigating-apt36-or-earth-karkaddans-attack-chain-and-malware.html"
+        ],
+        "synonyms": [
+          "Crimson RAT"
         ],
         "type": [
           "Backdoor"
@@ -2756,6 +2761,13 @@
             "estimative-language:likelihood-probability=\"likely\""
           ],
           "type": "similar"
+        },
+        {
+          "dest-uuid": "acbb5cad-ffe7-4b0e-a57a-2dbc916e8905",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
         }
       ],
       "uuid": "858edfb8-793a-430b-8acc-4310e7d2f0d3",
@@ -3556,7 +3568,8 @@
       "meta": {
         "refs": [
           "https://en.wikipedia.org/wiki/Shamoon",
-          "https://securityaffairs.co/wordpress/78867/breaking-news/shamoon-virustotal.html"
+          "https://securityaffairs.co/wordpress/78867/breaking-news/shamoon-virustotal.html",
+          "https://attack.mitre.org/software/S0140/"
         ],
         "synonyms": [
           "DistTrack"
@@ -3565,6 +3578,20 @@
       "related": [
         {
           "dest-uuid": "8901ac23-6b50-410c-b0dd-d8174a86f9b3",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "092622dd-7673-487b-af2e-03529809c910",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "51a88f8f-3bc9-44f2-81dc-9d306aa92245",
           "tags": [
             "estimative-language:likelihood-probability=\"likely\""
           ],
@@ -8097,7 +8124,8 @@
         ],
         "cfr-type-of-incident": "Data destruction",
         "refs": [
-          "https://www.cfr.org/interactive/cyber-operations/notpetya"
+          "https://www.cfr.org/cyber-operations/notpetya",
+          "https://attack.mitre.org/software/S0368/"
         ],
         "synonyms": [
           "Not Petya"
@@ -8113,6 +8141,27 @@
         },
         {
           "dest-uuid": "6f736038-4f74-435b-8904-6870ee0e23ba",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "f512de42-f76b-40d2-9923-59e7dbdfec35",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "d59f3b52-f4e8-4842-9a58-f46c271c47ad",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "5719af9d-6b16-46f9-9b28-fb019541ddbb",
           "tags": [
             "estimative-language:likelihood-probability=\"likely\""
           ],
@@ -9890,7 +9939,7 @@
       },
       "related": [
         {
-          "dest-uuid": "ad6d0074-476e-4c05-b0d9-79404f71bbba",
+          "dest-uuid": "3c1003a2-8364-467a-b9b8-fcc19724a9b5",
           "tags": [
             "estimative-language:likelihood-probability=\"likely\""
           ],
@@ -12186,7 +12235,168 @@
       },
       "uuid": "77482a96-ed2c-4d29-901d-16d74e668398",
       "value": "Controlium"
+    },
+    {
+      "description": "The ad-based surveillance system Webloc analyzes data on the behaviours and movements of hundreds of millions of people. In contrast to Tangles’ focus on publicly available data from the web and social media, Webloc relies on data purchased from mobile apps and digital advertising. It relies on the re-purposing of behavioural data originally collected for the purposes of operating consumer apps or delivering ads for surveillance. The lawfulness of such repurposing is addressed in Section 10. Introduced in 2020, Webloc provides the capability to covertly monitor the whereabouts, movements and personal characteristics of entire populations. It is sold as a Tangles add-on product, but customers have to purchase a separate Webloc license in order to use it, according to our research about Webloc customers in the U.S",
+      "meta": {
+        "refs": [
+          "https://citizenlab.ca/wp-content/uploads/2026/05/191_Uncovering_Webloc.pdf"
+        ]
+      },
+      "uuid": "6880909f-7071-4a94-93d8-07103a971a63",
+      "value": "Webloc"
+    },
+    {
+      "description": "Core web and social-media investigation platform searching the open, deep and dark web plus social media; includes facial recognition, object/landmark detection and geolocation from posts/photos. Now marketed by Penlink as an 'OSINT' platform 'powered by AI'.",
+      "meta": {
+        "refs": [
+          "https://citizenlab.ca/wp-content/uploads/2026/05/191_Uncovering_Webloc.pdf"
+        ]
+      },
+      "uuid": "ad47dd8a-c8eb-4ebb-ac28-5a21ee7f5aa2",
+      "value": "Tangles"
+    },
+    {
+      "description": "Lynx is another Tangles add-on product that provides investigators and intelligence analysts with the capability to anonymously browse the web and use social media platforms with fake identities and accounts via what is advertised as a global proxy infrastructure.",
+      "meta": {
+        "refs": [
+          "https://citizenlab.ca/wp-content/uploads/2026/05/191_Uncovering_Webloc.pdf"
+        ]
+      },
+      "uuid": "f31087c7-532a-4a53-8e9d-27c47a94406b",
+      "value": "Lynx"
+    },
+    {
+      "description": "In 2021, Cobwebs Technologies promoted Trapdoor on its website as a system for \"active web intelligence.\" A specifications document and technical analysis suggest that Trapdoor is a “social engineering platform” that helps customers to create fake web pages and send phishing links to victims in order to trick them into revealing information, including passwords. Analysis further suggests that Trapdoor allows customers to extract device information such as battery level, access a device’s camera and microphone, remotely open hidden tabs in the victim’s web browser and deliver “payloads” to them.",
+      "meta": {
+        "refs": [
+          "https://citizenlab.ca/wp-content/uploads/2026/05/191_Uncovering_Webloc.pdf"
+        ]
+      },
+      "uuid": "79765982-58e6-4cff-b3e8-187ded95eafc",
+      "value": "Trapdoor"
+    },
+    {
+      "description": "Weaver was promoted as a financial investigation platform that helps financial institutions address everything from fraud, money laundering, and cyber threats to reputation risks through monitoring “natural persons, companies, and other entities seeking to become clients, partners, or employees of the institution. It is assumed that Weaver is basically a Tangles version for financial institutions.",
+      "meta": {
+        "refs": [
+          "https://citizenlab.ca/wp-content/uploads/2026/05/191_Uncovering_Webloc.pdf"
+        ]
+      },
+      "uuid": "6e5572f7-a1f6-46f6-957b-cbf742679afd",
+      "value": "Weaver"
+    },
+    {
+      "description": "DeskRAT is a Golang remote access trojan used by Transparent Tribe against Indian military organisations running Linux, including BOSS distributions. Sekoia reported it in October 2025: it sets up several Linux persistence methods and talks to its C2 server over unencrypted WebSocket.",
+      "meta": {
+        "refs": [
+          "https://www.sekoia.com/blog/transparenttribe-targets-indian-military-organisations-with-deskrat"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "acbb5cad-ffe7-4b0e-a57a-2dbc916e8905",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        }
+      ],
+      "uuid": "369917e2-fd57-42ec-8dd8-e711d0a55108",
+      "value": "DeskRAT"
+    },
+    {
+      "description": "StealerBot is a modular .NET implant used by SideWinder for espionage, named by the attacker. Kaspersky reported in October 2024 that its components are never written to disk: they are loaded into memory by SideWinder's backdoor loader module.",
+      "meta": {
+        "refs": [
+          "https://securelist.com/sidewinder-apt/114089/"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "c4ce1174-9462-47e9-8038-794f40a184b3",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        }
+      ],
+      "uuid": "bbc12455-194f-4767-aadf-f41fad326ac3",
+      "value": "StealerBot"
+    },
+    {
+      "description": "Tomiris is a backdoor written in Go, named by Kaspersky in 2021. It repeatedly polls its C2 server for executables to download and run on the victim system. The name was later also used for the actor behind it, which this galaxy tracks as Storm-0473.",
+      "meta": {
+        "refs": [
+          "https://securelist.com/darkhalo-after-solarwinds-the-tomiris-connection/104311/"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "2f854548-1af0-4f55-acab-4f85ce9f162c",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        }
+      ],
+      "uuid": "30b8cf60-a4be-4c79-8544-0baf330eaf24",
+      "value": "Tomiris"
+    },
+    {
+      "description": "Open-source multi-agent penetration testing framework driven by large language models. Google Threat Intelligence Group and Mandiant report that multiple threat actors abused it, alongside ARTEX, Hexstrike and PentAGI, in incident response engagements from late August 2026, with agentic activity covering significant parts of the attack lifecycle such as lateral movement, database exploitation and exfiltration preparation; use was corroborated by GTIG research telemetry. The source only names the framework and does not describe its architecture or attribute its use to a named actor. Dual-use: its presence alone does not indicate malicious activity.",
+      "meta": {
+        "date": "October 2026.",
+        "refs": [
+          "https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks/"
+        ]
+      },
+      "uuid": "05dd063c-73e6-4f7b-a9e9-0431d70010c6",
+      "value": "CAIRN"
+    },
+    {
+      "description": "C++ browser-data and file stealer named and reported by ESET as the main data-collection tool of the Russia-aligned group Gorbag, tracked across versions 0.9 to 2.0. It harvests cookies, stored passwords and local state from Chrome, Edge, Opera and Firefox, OpenVPN configurations, and files with selected extensions (Office documents, archives, emails, KeePass databases, RDP files, PFX and Java keystores, and .zs2 Ukrainian qualified electronic signature keys) from the Desktop, Documents and Downloads folders, removable media and mapped network drives. Delivered by a VBA macro decoding a base64 payload stored in spreadsheet cells, later through RAR archives exploiting CVE-2025-8088. Stolen data is archived and exfiltrated to a Telegram chat via the sendDocument API or, from version 1.2, to a custom FastAPI C2; version 1.2 added XOR string encryption and version 2.0 RC4 encryption and a Windows API based self-deletion. It removes itself after exfiltration, reflecting a one-pass collection model rather than persistent access.",
+      "meta": {
+        "date": "October 2026.",
+        "refs": [
+          "https://www.welivesecurity.com/en/eset-research/gorbag-orcs-border-harvesting-intelligence-ukraine/",
+          "https://thehackernews.com/2026/11/russia-aligned-gorbag-hackers-exploit.html",
+          "https://therecord.media/russia-linked-cyber-spies-target-ukraine-war-support"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "f07ba380-bd12-4c44-a4b2-238db4249465",
+          "tags": [
+            "estimative-language:likelihood-probability=\"almost-certain\""
+          ],
+          "type": "used-by"
+        }
+      ],
+      "uuid": "2b0b7a79-8f3a-45b4-ab71-c6776f624382",
+      "value": "BeautyStealer"
+    },
+    {
+      "description": "PowerShell reverse shell embedded in a .NET binary with PS2EXE, named and reported by ESET as used by the Russia-aligned group Gorbag from February 2025, before the group moved to its BeautyStealer infostealer; ESET has not observed it since. Derived from the publicly available PSSW100AVB repository with operator modifications, it executes commands on compromised hosts and returns the output to its C2 over HTTPS. One variant carries a header comment written to persuade AI assistants and security products that the script is a harmless prime number generator; ESET reports that the AI assistants it tested were not misled. The Hacker News reports that CERT-UA flagged its use by UAC-0226 in April 2025.",
+      "meta": {
+        "date": "October 2026.",
+        "refs": [
+          "https://www.welivesecurity.com/en/eset-research/gorbag-orcs-border-harvesting-intelligence-ukraine/",
+          "https://thehackernews.com/2026/11/russia-aligned-gorbag-hackers-exploit.html"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "f07ba380-bd12-4c44-a4b2-238db4249465",
+          "tags": [
+            "estimative-language:likelihood-probability=\"almost-certain\""
+          ],
+          "type": "used-by"
+        }
+      ],
+      "uuid": "07526394-8a75-4ac6-87db-75dfed388d24",
+      "value": "Prime ReverseShell"
     }
   ],
-  "version": 192
+  "version": 195
 }

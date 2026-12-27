@@ -15,6 +15,8 @@ import re
 
 import yaml
 
+from validate_atlas_matrix import FILENAME, MATRIX, validate_matrix
+
 ATLAS_URL = 'https://atlas.mitre.org'
 
 # object-type -> (cluster file suffix, atlas.mitre.org route)
@@ -34,6 +36,19 @@ ATTACK_CLUSTER = {
 }
 
 TAG_ALMOST_CERTAIN = 'estimative-language:likelihood-probability="almost-certain"'
+
+# Techniques ATLAS retired after its own changelog says their content moved to
+# another ID.  Relations in other clusters that point at a retired technique
+# follow it to the new ID instead of being dropped.  Retired IDs not listed
+# here have no stated successor, and relations to them are still dropped.
+# Source: https://github.com/mitre-atlas/atlas-data/blob/main/CHANGELOG.md
+RETIRED_SUCCESSOR = {
+    'AML.T0024.000': 'AML.T0137.000',  # 2026.10: Infer Training Data Membership -> Infer Membership
+    'AML.T0024.001': 'AML.T0137.002',  # 2026.10: Invert AI Model
+    'AML.T0056': 'AML.T0085.003',      # 2026.10: Extract LLM System Prompt -> System Instructions
+    'AML.T0057': 'AML.T0085.002',      # 2026.10: LLM Data Leakage -> Conversation Context and Memory
+    'AML.T0018.002': 'AML.T0148',      # 2026.11: Embed Malware -> Embed Malicious Code in AI Artifacts
+}
 
 parser = argparse.ArgumentParser(
     description='Create the MITRE ATLAS galaxies/clusters from the ATLAS knowledge base.\n'
@@ -162,7 +177,7 @@ for section, object_type in (('techniques', 'technique'),
 
         if object_type == 'technique':
             meta['kill_chain'] = sorted(
-                'mitre-atlas:{}'.format(tactic_slug[rel['target']])
+                f"{MATRIX}:{tactic_slug[rel['target']]}"
                 for rel in relationships.get(atlas_id, {}).get('achieves', []))
             meta['mitre_platforms'] = obj['platforms']
             meta['maturity'] = obj['maturity']
@@ -170,11 +185,28 @@ for section, object_type in (('techniques', 'technique'),
             meta['categories'] = obj['categories']
             meta['lifecycle_phases'] = obj['lifecycle-phases']
         elif object_type == 'case-study':
+            # ATLAS data format 6.1.0 (release 2026.10) made the free-text
+            # actor optional and replaced date/date-granularity with
+            # start-date/start-date-granularity plus an optional end date
+            # (no end date means the activity is ongoing).  `date` keeps
+            # carrying the start date, so existing consumers see no change.
+            # Most case studies now name the actor through `attributed-to`
+            # relationships to ATLAS entities instead of the free text, so
+            # `actor` falls back to the names of those entities.
             meta['case_study_type'] = obj['type']
-            meta['actor'] = obj['actor']
+            actor = obj.get('actor') or ', '.join(
+                atlas['entities'][rel['target']]['name']
+                for rel in relationships.get(atlas_id, {}).get('attributed-to', [])
+                if rel['target'] in atlas.get('entities', {}))
+            if actor:
+                meta['actor'] = actor
             meta['target'] = obj['target']
-            meta['date'] = obj['date']
-            meta['date_granularity'] = obj['date-granularity']
+            meta['date'] = obj.get('start-date', obj.get('date'))
+            meta['date_granularity'] = obj.get('start-date-granularity',
+                                               obj.get('date-granularity'))
+            if obj.get('end-date'):
+                meta['end_date'] = obj['end-date']
+                meta['end_date_granularity'] = obj['end-date-granularity']
 
         attack_reference = obj.get('attack-reference')
         if attack_reference:
@@ -212,6 +244,18 @@ for section, object_type in (('techniques', 'technique'),
 
         values_by_type[object_type].append(value)
 
+# Use ATLAS sequence positions for the columns and verify technique assignments
+# before writing any generated files.
+galaxy_file = os.path.join(misp_dir, 'galaxies', FILENAME)
+with open(galaxy_file) as f:
+    galaxy_data = json.load(f)
+sequences = sorted(relationships[atlas['matrix']['id']]['sequences'],
+                   key=lambda x: x['position'])
+galaxy_data['kill_chain_order'] = {
+    MATRIX: [tactic_slug[rel['target']] for rel in sequences]
+}
+validate_matrix(galaxy_data['kill_chain_order'], values_by_type['technique'])
+
 # ------------------------------------------------------------------ output ---
 for object_type, (suffix, _route) in OBJECT_TYPES.items():
     fname = cluster_path(suffix)
@@ -229,16 +273,6 @@ for object_type, (suffix, _route) in OBJECT_TYPES.items():
         f.write('\n')
     print('{}: {} values'.format(fname, len(file_data['values'])))
 
-# The kill chain order comes from the matrix itself rather than being kept by
-# hand, so a reordered or extended matrix follows automatically.
-galaxy_file = os.path.join(misp_dir, 'galaxies', 'mitre-atlas-attack-pattern.json')
-with open(galaxy_file) as f:
-    galaxy_data = json.load(f)
-sequences = sorted(relationships[atlas['matrix']['id']]['sequences'],
-                   key=lambda x: x['position'])
-galaxy_data['kill_chain_order'] = {
-    'mitre-atlas': [tactic_slug[rel['target']] for rel in sequences]
-}
 galaxy_data['version'] += 1
 with open(galaxy_file, 'w') as f:
     json.dump(galaxy_data, f, indent=2, sort_keys=True, ensure_ascii=False)
@@ -247,16 +281,23 @@ print('{}: {} tactics'.format(galaxy_file, len(sequences)))
 
 # ------------------------------------------- remap relations in other clusters ---
 # The uuids above are ATLAS's own; where a value used to carry a different one,
-# every relation pointing at it has to follow.  Relations to entries ATLAS has
-# retired are dropped.
+# every relation pointing at it has to follow.  Relations to a retired entry
+# follow its successor (RETIRED_SUCCESSOR) when ATLAS names one, and are
+# dropped otherwise.
 remap = {old_uuid: uuid_by_id[atlas_id]
          for atlas_id, old_uuid in old_uuid_by_id.items()
          if atlas_id in uuid_by_id and uuid_by_id[atlas_id] != old_uuid}
-retired = {old_uuid for atlas_id, old_uuid in old_uuid_by_id.items()
-           if atlas_id not in uuid_by_id}
-if retired:
-    print('Retired upstream: {}'.format(sorted(
-        atlas_id for atlas_id in old_uuid_by_id if atlas_id not in uuid_by_id)))
+retired = set()
+for atlas_id, old_uuid in sorted(old_uuid_by_id.items()):
+    if atlas_id in uuid_by_id:
+        continue
+    successor = RETIRED_SUCCESSOR.get(atlas_id)
+    if successor in uuid_by_id:
+        remap[old_uuid] = uuid_by_id[successor]
+        print('Retired upstream: {} -> {}'.format(atlas_id, successor))
+    else:
+        retired.add(old_uuid)
+        print('Retired upstream: {} (no successor, relations dropped)'.format(atlas_id))
 
 atlas_files = {os.path.basename(cluster_path(suffix)) for suffix, _ in OBJECT_TYPES.values()}
 for fname in sorted(os.listdir(os.path.join(misp_dir, 'clusters'))):
@@ -278,6 +319,10 @@ for fname in sorted(os.listdir(os.path.join(misp_dir, 'clusters'))):
             if rel['dest-uuid'] in remap:
                 rel['dest-uuid'] = remap[rel['dest-uuid']]
                 changed += 1
+                # a value may already point at the successor as well
+                if any(k['dest-uuid'] == rel['dest-uuid'] and k['type'] == rel['type']
+                       for k in kept):
+                    continue
             kept.append(rel)
         value['related'] = kept
     if changed or dropped:
