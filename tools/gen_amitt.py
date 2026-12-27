@@ -1,8 +1,26 @@
 import pandas as pd
-import os
+from pathlib import Path
 import json
 import uuid
-import xlrd
+
+if __package__:
+    from .galaxy_uuid import UuidAssigner, load_committed_cluster, check_unique_uuids, update_version
+else:
+    from galaxy_uuid import UuidAssigner, load_committed_cluster, check_unique_uuids, update_version
+
+# An AM!TT entry's identity is its framework id (TA01, T0001, ...), carried
+# through as meta.external_id. uuid4() minted a fresh uuid on every run, so
+# regenerating replaced every entry and orphaned every inbound `related`
+# edge. Derive from the id instead, and reuse whatever is already committed.
+UUID_NAMESPACE = uuid.uuid5(
+    uuid.NAMESPACE_URL,
+    'https://github.com/misinfosecproject/amitt_framework')
+ROOT = Path(__file__).resolve().parents[1]
+CLUSTER_PATH = ROOT / 'clusters/misinfosec-amitt-misinformation-pattern.json'
+GALAXY_PATH = ROOT / 'galaxies' / CLUSTER_PATH.name
+GALAXY = load_committed_cluster(GALAXY_PATH) or {}
+ASSIGNER = UuidAssigner(UUID_NAMESPACE,
+                        load_committed_cluster(CLUSTER_PATH))
 
 
 class Amitt:
@@ -39,11 +57,11 @@ class Amitt:
         return pd.Series(df.name.values, index=df.id).to_dict()
 
     def make_amitt_galaxy(self):
-        galaxy = {}
+        galaxy = dict(GALAXY)
         galaxy['name'] = 'Misinformation Pattern'
         galaxy['type'] = 'amitt-misinformation-pattern'
         galaxy['description'] = 'AM!TT Tactic'
-        galaxy['uuid'] = str(uuid.uuid4())
+        galaxy['uuid'] = GALAXY.get('uuid') or ASSIGNER.derive('galaxy')
         galaxy['version'] = 3
         galaxy['icon'] = 'map'
         galaxy['namespace'] = 'misinfosec'
@@ -58,7 +76,8 @@ class Amitt:
         return galaxy
 
     def write_amitt_file(self, fname, file_data):
-        with open(fname, 'w') as f:
+        update_version(file_data, load_committed_cluster(fname))
+        with open(fname, 'w', encoding='utf-8') as f:
             json.dump(file_data, f, indent=2, sort_keys=True, ensure_ascii=False)
             f.write('\n')
 
@@ -70,7 +89,7 @@ class Amitt:
         cluster['name'] = 'Misinformation Pattern'
         cluster['source'] = 'https://github.com/misinfosecproject/amitt_framework'
         cluster['type'] = 'amitt-misinformation-pattern'
-        cluster['uuid'] = str(uuid.uuid4())
+        cluster['uuid'] = ASSIGNER.for_cluster('cluster', 'technique')
         cluster['values'] = []
         cluster['version'] = 3
 
@@ -91,7 +110,8 @@ class Amitt:
             if technique[1] == technique[2] == technique[3] == '':
                 continue
 
-            t['uuid'] = str(uuid.uuid4())
+            t['uuid'] = ASSIGNER.for_value(technique[1],
+                                           seed=('technique', technique[0]), external_id=technique[0])
             t['value'] = technique[1]
             t['description'] = technique[3]
             t['meta'] = {
@@ -117,7 +137,7 @@ class Amitt:
         cluster['name'] = 'Misinformation Task'
         cluster['source'] = 'https://github.com/misinfosecproject/amitt_framework'
         cluster['type'] = 'amitt-misinformation-pattern'
-        cluster['uuid'] = str(uuid.uuid4())
+        cluster['uuid'] = ASSIGNER.derive('cluster', 'task')
         cluster['values'] = []
         cluster['version'] = '3'
 
@@ -138,7 +158,7 @@ class Amitt:
             if technique[1] == technique[2] == technique[3] == '':
                 continue
 
-            t['uuid'] = str(uuid.uuid4())
+            t['uuid'] = ASSIGNER.derive('task', technique[0])
             t['value'] = technique[1]
             t['description'] = technique[3]
             t['meta'] = {
@@ -161,10 +181,11 @@ def main():
     amitt = Amitt()
 
     galaxy = amitt.make_amitt_galaxy()
-    amitt.write_amitt_file('../galaxies/misinfosec-amitt-misinformation-pattern.json', galaxy)
+    amitt.write_amitt_file(GALAXY_PATH, galaxy)
 
     cluster = amitt.make_amitt_cluster()
-    amitt.write_amitt_file('../clusters/misinfosec-amitt-misinformation-pattern.json', cluster)
+    check_unique_uuids(cluster['values'])
+    amitt.write_amitt_file(CLUSTER_PATH, cluster)
 
 
 if __name__ == '__main__':

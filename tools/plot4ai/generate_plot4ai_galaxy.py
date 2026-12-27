@@ -13,6 +13,9 @@ import re
 import sys
 import uuid
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from galaxy_uuid import UuidAssigner, load_committed_cluster, check_unique_uuids, update_version  # noqa: E402
 from typing import Any
 from urllib.request import urlopen
 
@@ -147,7 +150,14 @@ def _cluster_value(label: str, category_name: str, label_counts: collections.Cou
     return label
 
 
-def build_cluster(deck: list[dict[str, Any]]) -> dict[str, Any]:
+def build_cluster(deck: list[dict[str, Any]], cluster_path: Path | None = None) -> dict[str, Any]:
+    # A card's uuid was seeded with its position in the deck, so inserting or
+    # reordering a single card reminted every uuid after it. Seed on the card
+    # label -- which is its identity -- and prefer the committed uuid.
+    assigner = UuidAssigner(
+        UUID_NAMESPACE,
+        load_committed_cluster(cluster_path) if cluster_path else None,
+    )
     values: list[dict[str, Any]] = []
     source_cards = _deck_cards(deck)
     label_counts = collections.Counter(clean_text(card["label"]) for _category, card in source_cards)
@@ -197,7 +207,7 @@ def build_cluster(deck: list[dict[str, Any]]) -> dict[str, Any]:
         entry: dict[str, Any] = {
             "description": description,
             "meta": meta,
-            "uuid": uuid_for("card", f"{sequence:03d}", label),
+            "uuid": assigner.for_value(value, seed=("card", value)),
             "value": value,
         }
         related = RELATED_BY_LABEL.get(label)
@@ -211,13 +221,14 @@ def build_cluster(deck: list[dict[str, Any]]) -> dict[str, Any]:
         "name": NAME,
         "source": SOURCE_DECK_URL,
         "type": TYPE,
-        "uuid": CLUSTER_UUID,
+        "uuid": assigner.for_cluster("cluster"),
         "values": values,
         "version": 1,
     }
 
 
 def write_json(path: Path, data: dict[str, Any]) -> None:
+    update_version(data, load_committed_cluster(path))
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(data, indent=2, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
 
@@ -246,8 +257,10 @@ def main() -> int:
 
     galaxy_path = args.output_dir / "galaxies" / f"{TYPE}.json"
     cluster_path = args.output_dir / "clusters" / f"{TYPE}.json"
+    cluster = build_cluster(deck, cluster_path)
+    check_unique_uuids(cluster["values"])
     write_json(galaxy_path, build_galaxy())
-    write_json(cluster_path, build_cluster(deck))
+    write_json(cluster_path, cluster)
     if args.validate:
         validate(cluster_path, galaxy_path, args.output_dir)
     print(f"Wrote {galaxy_path}")

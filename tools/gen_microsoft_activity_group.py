@@ -15,6 +15,11 @@ import json
 import re
 import uuid
 from pathlib import Path
+
+if __package__:
+    from .galaxy_uuid import UuidAssigner, check_unique_uuids, update_version
+else:
+    from galaxy_uuid import UuidAssigner, check_unique_uuids, update_version
 from typing import Any
 from urllib.request import urlopen
 
@@ -28,7 +33,6 @@ DEFAULT_INPUT = Path("clusters/microsoft-activity-group.json")
 THREAT_ACTOR_CLUSTER = Path("clusters/threat-actor.json")
 REL_PROBABLE = 'estimative-language:likelihood-probability="likely"'
 UUID_NAMESPACE = uuid.UUID("28b5e55d-acba-4748-a79d-0afa3512689a")
-
 
 COUNTRY_CODES = {
     "austria": "AT",
@@ -158,7 +162,7 @@ def extract_country_code(origin_threat: str) -> str | None:
     return COUNTRY_CODES.get(first_token)
 
 
-def create_entry(record: dict[str, str], source_url: str) -> dict[str, Any]:
+def create_entry(record: dict[str, str], source_url: str, assigner: UuidAssigner) -> dict[str, Any]:
     value = record["Threat actor name"].strip()
     origin = record.get("Origin/Threat", "").strip()
     aliases = split_aliases(record.get("Other names", ""))
@@ -170,7 +174,7 @@ def create_entry(record: dict[str, str], source_url: str) -> dict[str, Any]:
     entry: dict[str, Any] = {
         "value": value,
         "description": description,
-        "uuid": str(uuid.uuid5(UUID_NAMESPACE, value.casefold())),
+        "uuid": assigner.for_value(value, synonyms=aliases),
         "meta": {
             "refs": [source_url],
             "synonyms": aliases,
@@ -257,7 +261,11 @@ def main() -> None:
         threat_actor_index = build_threat_actor_index(threat_actor_cluster)
 
     existing_values = microsoft_cluster.get("values", [])
-    by_name = {item.get("value", ""): item for item in existing_values}
+    assigner = UuidAssigner(UUID_NAMESPACE, microsoft_cluster)
+    by_uuid = {item["uuid"]: item for item in existing_values}
+    check_unique_uuids(existing_values)
+    active_names = {r["Threat actor name"].strip().casefold() for r in mapping_records if "Threat actor name" in r}
+    seen = set()
 
     created = 0
     updated = 0
@@ -265,18 +273,28 @@ def main() -> None:
     for record in mapping_records:
         if "Threat actor name" not in record:
             continue
-        candidate = create_entry(record, args.url)
-        actor_name = candidate["value"]
-
-        if actor_name in by_name:
-            merged = merge_entry(by_name[actor_name], candidate)
-            by_name[actor_name] = merged
+        candidate = create_entry(record, args.url, assigner)
+        identifier = candidate["uuid"]
+        previous = by_uuid.get(identifier)
+        name = candidate["value"]
+        if previous and previous["value"].casefold() != name.casefold():
+            if previous["value"].casefold() in active_names:
+                # A still-active name is not a rename.
+                identifier = candidate["uuid"] = assigner.derive(name.casefold())
+                previous = by_uuid.get(identifier)
+        if identifier in seen:
+            raise ValueError(f"Conflicting mapping for {name}: {identifier}")
+        seen.add(identifier)
+        if previous:
+            merged = merge_entry(previous, candidate)
+            merged["value"] = name
+            by_uuid[identifier] = merged
             updated += 1
         else:
-            by_name[actor_name] = candidate
+            by_uuid[identifier] = candidate
             created += 1
 
-    final_values = list(by_name.values())
+    final_values = list(by_uuid.values())
 
     if args.link_threat_actors:
         for entry in final_values:
@@ -284,6 +302,7 @@ def main() -> None:
 
     microsoft_cluster["values"] = sorted(final_values, key=lambda item: item.get("value", "").casefold())
 
+    update_version(microsoft_cluster, load_json(args.input))
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with args.output.open("w", encoding="utf-8") as fh:
         if args.pretty:
