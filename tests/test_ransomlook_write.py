@@ -158,3 +158,36 @@ def test_cli_replay(tmp_path, monkeypatch, cluster, updater):
     monkeypatch.setattr(updater, "write_json", Mock(side_effect=AssertionError))
     updater.main()
     assert target.read_bytes() == output
+
+
+@pytest.mark.parametrize("alias", ["Second", "Earlier"])
+@pytest.mark.parametrize("existing", [True, False])
+def test_alias_discovered_in_same_refresh(updater, cluster, alias, existing):
+    if existing:
+        cluster["values"].append({"value": "First", "uuid": "stable"})
+    groups = {
+        alias.upper(): {"post-count": 3, "captcha": True},
+        f"First ({alias})": {"post-count": 2, "raas": True},
+    }
+    assert updater.update_cluster(cluster, groups)
+    (entry,) = cluster["values"]
+    assert entry["value"] == "First"
+    if existing:
+        assert entry["uuid"] == "stable"
+    meta = entry["meta"]
+    assert [s.casefold() for s in meta["synonyms"]] == [alias.casefold()]
+    assert meta["ransomlook-group"] == sorted(groups)
+    assert meta["ransomlook-post-count"] == ["5"]
+    assert meta["ransomlook-captcha"] == meta["ransomlook-raas"] == ["true"]
+    assert not updater.update_cluster(cluster, dict(reversed(groups.items())))
+    assert cluster["version"] == 2
+
+
+def test_new_alias_does_not_override_source_reference(updater, cluster):
+    first = {"value": "First", "uuid": "one"}
+    other = {"value": "Other", "uuid": "two", "meta": {"refs": [updater.GROUP_URL + "Second"]}}
+    cluster["values"] = [first, other]
+    groups = {"First (Second)": {"post-count": 2}, "Second": {"post-count": 3}}
+    assert updater.update_cluster(cluster, groups)
+    assert first["meta"]["ransomlook-post-count"] == ["2"]
+    assert other["meta"]["ransomlook-post-count"] == ["3"]

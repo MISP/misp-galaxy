@@ -262,8 +262,13 @@ class GroupIndex:
         meta = entry.get("meta", {})
         for ref in meta.get("refs", []):
             self.refs[unquote(ref).casefold()].append(entry)
-        for alias in meta.get("synonyms", []):
-            self.aliases[alias.casefold()].append(entry)
+        self.add_aliases(entry, meta.get("synonyms", []))
+
+    def add_aliases(self, entry, aliases):
+        for alias in aliases:
+            key = alias.casefold()
+            if key not in self.names and all(other is not entry for other in self.aliases[key]):
+                self.aliases[key].append(entry)
 
     @staticmethod
     def unique(matches, name):
@@ -293,10 +298,12 @@ def update_cluster(cluster, groups):
     original = json.dumps(entries, sort_keys=True)
     index = GroupIndex(entries)
     records = defaultdict(list)
-    for name, raw in sorted(groups.items()):
+    # Resolve names with explicit aliases before standalone names, even when
+    # the alias sorts first. Keep metadata aggregation in source-name order.
+    for name in sorted(groups, key=lambda n: (-len(group_names(n)), n)):
         if not name.strip():
             raise ValueError("Empty RansomLook group name")
-        group = public_metadata(raw)
+        group = public_metadata(groups[name])
         entry = index.match(name, group)
         if entry is None:
             entry = {"value": group_names(name)[0]}
@@ -304,10 +311,11 @@ def update_cluster(cluster, groups):
             index.add(entry)
         if not entry.get("uuid"):
             entry["uuid"] = str(uuid.uuid5(uuid.UUID(cluster["uuid"]), entry["value"]))
+        index.add_aliases(entry, group_names(name))
         records[entry["uuid"]].append((name, group))
     for entry in entries:
         if entry.get("uuid") in records:
-            enrich(entry, records[entry["uuid"]])
+            enrich(entry, sorted(records[entry["uuid"]]))
     if original == json.dumps(entries, sort_keys=True):
         return False
     cluster["version"] += 1
