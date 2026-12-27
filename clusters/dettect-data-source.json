@@ -1,0 +1,544 @@
+{
+  "authors": [
+    "Marcus Bakker",
+    "Ruben Bouman",
+    "MISP Project"
+  ],
+  "category": "data-source",
+  "description": "Log sources that DeTT&CT maps to MITRE ATT&CK techniques and sub-techniques for detection and threat hunting.",
+  "name": "DeTT&CT Data Sources",
+  "source": "https://github.com/rabobank-cdc/DeTTECT",
+  "type": "dettect-data-source",
+  "uuid": "63a6a09b-65cc-4abe-9d9b-0cf9e930153a",
+  "values": [
+    {
+      "description": "Messages received and sent by DHCP servers, including address requests and lease offers.",
+      "meta": {
+        "mitre_attack_id": [
+          "T1200"
+        ],
+        "refs": [
+          "https://github.com/rabobank-cdc/DeTTECT/blob/master/data/dettect_data_sources.json",
+          "https://github.com/rabobank-cdc/DeTTECT/wiki/DeTT&CT-data-sources"
+        ],
+        "synonyms": [
+          "DHCP [DeTT&CT data source]"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "d40239b3-05ff-46d8-9bdd-b46d13463ef9",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "3772e279-27d6-477a-9fe3-c6beb363594c",
+          "type": "related-to"
+        }
+      ],
+      "uuid": "1e8948a6-a0ea-520c-95a3-3fcc89c2fcfc",
+      "value": "DHCP"
+    },
+    {
+      "description": "Inbound and outbound mail logs, including message headers, URLs, attachment metadata and filtering events.",
+      "meta": {
+        "mitre_attack_id": [
+          "T1020",
+          "T1048",
+          "T1048.003",
+          "T1071",
+          "T1071.003",
+          "T1132",
+          "T1132.001",
+          "T1132.002",
+          "T1204",
+          "T1204.001",
+          "T1534",
+          "T1566",
+          "T1566.001",
+          "T1566.002",
+          "T1589",
+          "T1598",
+          "T1598.002",
+          "T1598.003"
+        ],
+        "refs": [
+          "https://github.com/rabobank-cdc/DeTTECT/blob/master/data/dettect_data_sources.json",
+          "https://github.com/rabobank-cdc/DeTTECT/wiki/DeTT&CT-data-sources"
+        ],
+        "synonyms": [
+          "Email [DeTT&CT data source]"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "774a3188-6ba9-4dc4-879d-d54ee48a5ce9",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "a19e86f8-1c0a-4fea-8407-23b73d615776",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "fb8d023d-45be-47e9-bc51-f56bcae6435b",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "355be19c-ffc9-46d5-8d50-d6a036c675b6",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "54b4c251-1f0e-4eba-ba6b-dbc7a6f6f06b",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "cc7b8c4e-9be0-47ca-b0bb-83915ec3ee2f",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "04fd5427-79c7-44ea-ae13-11b24778ff1c",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "d467bc38-284b-4a00-96ac-125f447799fc",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "8c32eb4d-805f-4fc5-bf60-c4d476c131b5",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "ef67e13e-5598-4adc-bdb2-998225874fa9",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "9e7452df-5144-4b6e-b04a-b66dd4016747",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "a62a8db3-f23a-4d8f-afd6-9dbc77e7813b",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "2e34237d-8574-43f6-aace-ae2915de8597",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "2b742742-28c3-4e1b-bab7-8350d6300fa7",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "5282dd9a-d26d-4e16-88b7-7c0f4553daf4",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "cca0ccb6-a068-4574-a722-b1556f86833a",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "8982a661-d84c-48c0-b4ec-1db29c6cf3bc",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "2d3f5b3c-54ca-4f4d-bb1f-849346d31230",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "3772e279-27d6-477a-9fe3-c6beb363594c",
+          "type": "related-to"
+        }
+      ],
+      "uuid": "f8cb4c40-5272-51a9-b386-0369edb1469e",
+      "value": "Email"
+    },
+    {
+      "description": "Queries and responses logged by internal DNS resolvers for both internal and external domains.",
+      "meta": {
+        "mitre_attack_id": [
+          "T1001",
+          "T1001.001",
+          "T1001.002",
+          "T1001.003",
+          "T1020",
+          "T1041",
+          "T1048",
+          "T1048.003",
+          "T1071",
+          "T1071.004",
+          "T1105",
+          "T1132",
+          "T1132.001",
+          "T1132.002",
+          "T1204",
+          "T1204.001",
+          "T1568",
+          "T1568.002",
+          "T1568.003",
+          "T1571",
+          "T1572"
+        ],
+        "refs": [
+          "https://github.com/rabobank-cdc/DeTTECT/blob/master/data/dettect_data_sources.json",
+          "https://github.com/rabobank-cdc/DeTTECT/wiki/DeTT&CT-data-sources"
+        ],
+        "synonyms": [
+          "Internal DNS [DeTT&CT data source]"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "ad255bfe-a9e6-4b52-a258-8d3462abe842",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "f7c0689c-4dbd-489b-81be-7cb7c7079ade",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "eec23884-3fa1-4d8a-ac50-6f104d51e235",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "c325b232-d5bc-4dde-a3ec-71f3db9e8adc",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "774a3188-6ba9-4dc4-879d-d54ee48a5ce9",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "92d7da27-2d91-488e-a00c-059dc162766d",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "a19e86f8-1c0a-4fea-8407-23b73d615776",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "fb8d023d-45be-47e9-bc51-f56bcae6435b",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "355be19c-ffc9-46d5-8d50-d6a036c675b6",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "1996eef1-ced3-4d7f-bf94-33298cabbf72",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "e6919abc-99f9-4c6c-95a5-14761e7b2add",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "cc7b8c4e-9be0-47ca-b0bb-83915ec3ee2f",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "04fd5427-79c7-44ea-ae13-11b24778ff1c",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "d467bc38-284b-4a00-96ac-125f447799fc",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "8c32eb4d-805f-4fc5-bf60-c4d476c131b5",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "ef67e13e-5598-4adc-bdb2-998225874fa9",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "7bd9c723-2f78-4309-82c5-47cad406572b",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "118f61a5-eb3e-4fb6-931f-2096647f4ecd",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "83a766f8-1501-4b3a-a2de-2e2849e8dfc1",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "b18eae87-b469-4e14-b454-b171b416bc18",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "4fe28b27-b13c-453e-a386-c2ef362a573b",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "3772e279-27d6-477a-9fe3-c6beb363594c",
+          "type": "related-to"
+        }
+      ],
+      "uuid": "186451dc-d89e-590f-a8f2-940d0838d535",
+      "value": "Internal DNS"
+    },
+    {
+      "description": "Outbound HTTP requests and responses logged by a forward proxy or equivalent sensor. Excludes reverse proxy logs.",
+      "meta": {
+        "mitre_attack_id": [
+          "T1001",
+          "T1001.001",
+          "T1001.002",
+          "T1001.003",
+          "T1020",
+          "T1041",
+          "T1048",
+          "T1048.001",
+          "T1048.002",
+          "T1048.003",
+          "T1071",
+          "T1071.001",
+          "T1090",
+          "T1090.002",
+          "T1090.003",
+          "T1090.004",
+          "T1102",
+          "T1102.001",
+          "T1102.002",
+          "T1102.003",
+          "T1105",
+          "T1132",
+          "T1132.001",
+          "T1132.002",
+          "T1133",
+          "T1187",
+          "T1189",
+          "T1204",
+          "T1204.001",
+          "T1219",
+          "T1566",
+          "T1566.002",
+          "T1566.003",
+          "T1567",
+          "T1567.001",
+          "T1567.002",
+          "T1567.003",
+          "T1568",
+          "T1568.002",
+          "T1571",
+          "T1572",
+          "T1573",
+          "T1573.001",
+          "T1573.002",
+          "T1598",
+          "T1598.001",
+          "T1598.003",
+          "T1612"
+        ],
+        "refs": [
+          "https://github.com/rabobank-cdc/DeTTECT/blob/master/data/dettect_data_sources.json",
+          "https://github.com/rabobank-cdc/DeTTECT/wiki/DeTT&CT-data-sources"
+        ],
+        "synonyms": [
+          "Web [DeTT&CT data source]"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "ad255bfe-a9e6-4b52-a258-8d3462abe842",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "f7c0689c-4dbd-489b-81be-7cb7c7079ade",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "eec23884-3fa1-4d8a-ac50-6f104d51e235",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "c325b232-d5bc-4dde-a3ec-71f3db9e8adc",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "774a3188-6ba9-4dc4-879d-d54ee48a5ce9",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "92d7da27-2d91-488e-a00c-059dc162766d",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "a19e86f8-1c0a-4fea-8407-23b73d615776",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "79a4052e-1a89-4b09-aea6-51f1d11fe19c",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "8e350c1d-ac79-4b5c-bd4e-7476d7e84ec5",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "fb8d023d-45be-47e9-bc51-f56bcae6435b",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "355be19c-ffc9-46d5-8d50-d6a036c675b6",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "df8b2a25-8bdf-4856-953c-a04372b1c161",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "731f4f55-b6d0-41d1-a7a9-072a66389aea",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "69b8fd78-40e8-4600-ae4d-662c9d7afdb3",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "a782ebe2-daba-42c7-bc82-e8e9d923162d",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "ca9d3402-ada3-484d-876a-d717bd6e05f2",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "830c9528-df21-472c-8c14-a036bf17d665",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "f7827069-0bf2-4764-af4f-23fae0d181b7",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "be055942-6e63-49d7-9fa1-9cb7d8a8f3f4",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "9c99724c-a483-4d60-ad9d-7f004e42e8e8",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "e6919abc-99f9-4c6c-95a5-14761e7b2add",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "cc7b8c4e-9be0-47ca-b0bb-83915ec3ee2f",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "04fd5427-79c7-44ea-ae13-11b24778ff1c",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "d467bc38-284b-4a00-96ac-125f447799fc",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "10d51417-ee35-4589-b1ff-b6df1c334e8d",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "b77cf5f3-6060-475d-bd60-40ccbf28fdc2",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "d742a578-d70e-4d0e-96a6-02a9c30204e6",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "8c32eb4d-805f-4fc5-bf60-c4d476c131b5",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "ef67e13e-5598-4adc-bdb2-998225874fa9",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "4061e78c-1284-44b4-9116-73e4ac3912f7",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "a62a8db3-f23a-4d8f-afd6-9dbc77e7813b",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "2b742742-28c3-4e1b-bab7-8350d6300fa7",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "f6ad61ee-65f3-4bd0-a3f5-2f0accb36317",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "40597f16-0963-4249-bf4c-ac93b7fb9807",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "86a96bf6-cf8b-411c-aaeb-8959944d64f7",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "bf1b6176-597c-4600-bfcd-ac989670f96b",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "ba04e672-da86-4e69-aa15-0eca5db25f43",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "7bd9c723-2f78-4309-82c5-47cad406572b",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "118f61a5-eb3e-4fb6-931f-2096647f4ecd",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "b18eae87-b469-4e14-b454-b171b416bc18",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "4fe28b27-b13c-453e-a386-c2ef362a573b",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "b8902400-e6c5-4ba2-95aa-2d35b442b118",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "24bfaeba-cb0d-4525-b3dc-507c77ecec41",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "bf176076-b789-408e-8cba-7275e81c0ada",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "cca0ccb6-a068-4574-a722-b1556f86833a",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "f870408c-b1cd-49c7-a5c7-0ef0fc496cc6",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "2d3f5b3c-54ca-4f4d-bb1f-849346d31230",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "800f9819-7007-4540-a520-40e655876800",
+          "type": "detects"
+        },
+        {
+          "dest-uuid": "3772e279-27d6-477a-9fe3-c6beb363594c",
+          "type": "related-to"
+        }
+      ],
+      "uuid": "33abbf00-18ee-5f1f-8018-171c83a6f47b",
+      "value": "Web"
+    }
+  ],
+  "version": 1
+}

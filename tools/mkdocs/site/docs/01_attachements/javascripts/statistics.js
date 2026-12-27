@@ -143,25 +143,18 @@ document$.subscribe(function () {
     }
 
 
-    document.querySelectorAll("table").forEach((table, index) => {
-        var pieChart = table.querySelector("th.pie-chart");
-        var barChart = table.querySelector("th.bar-chart");
-        var logBarChart = table.querySelector("th.log-bar-chart");
-        graphId = "graph" + index;
-        var div = document.createElement("div");
+    document.querySelectorAll("th.pie-chart, th.bar-chart, th.log-bar-chart").forEach((header, index) => {
+        const table = header.closest("table");
+        const graphId = "graph" + index;
+        const div = document.createElement("div");
         div.id = graphId;
         table.parentNode.insertBefore(div, table);
-        if (pieChart) {
-            var data = parseTable(table);
+        const data = parseTable(table);
+        if (header.classList.contains("pie-chart")) {
             createPieChart(data, "#" + graphId);
-        }
-        if (barChart) {
-            var data = parseTable(table);
-            createBarChart(data, "#" + graphId, "linear");
-        }
-        if (logBarChart) {
-            var data = parseTable(table);
-            createBarChart(data, "#" + graphId, "log");
+        } else {
+            const mode = header.classList.contains("log-bar-chart") ? "log" : "linear";
+            createBarChart(data, "#" + graphId, mode);
         }
     })
 

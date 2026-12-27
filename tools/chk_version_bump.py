@@ -50,11 +50,11 @@ def main():
     args = parser.parse_args()
     root = _repo_root()
 
-    changed = _git(root, "diff", "--name-only", args.baseline, "--", *WATCHED_DIRS)
+    changed = _git(root, "diff", "--name-only", "-z", args.baseline, "--", *WATCHED_DIRS)
     if changed.returncode != 0:
         print("Could not diff against %r:\n%s" % (args.baseline, changed.stderr.strip()))
-        return 0
-    paths = [p for p in changed.stdout.split() if p.endswith(".json")]
+        return 2
+    paths = [p for p in changed.stdout.split("\0") if p.endswith(".json")]
 
     if not paths:
         print("No cluster or galaxy files changed against %s." % args.baseline)
@@ -73,10 +73,9 @@ def main():
             continue
         old = json.loads(blob.stdout)
 
-        if _content_without_version(old) == _content_without_version(new):
-            continue  # only the version (or nothing) changed
-
         old_v, new_v = old.get("version"), new.get("version")
+        if old_v == new_v and _content_without_version(old) == _content_without_version(new):
+            continue  # formatting only
         if isinstance(old_v, (int, float)) and isinstance(new_v, (int, float)) and new_v > old_v:
             ok.append((rel, "bumped", old_v, new_v))
         else:
@@ -85,10 +84,10 @@ def main():
     for rel, why, old_v, new_v in ok:
         print("  OK    %-56s %s (%s -> %s)" % (rel, why, old_v, new_v))
     for rel, old_v, new_v in problems:
-        print("  FAIL  %-56s content changed, version %s -> %s" % (rel, old_v, new_v))
+        print("  FAIL  %-56s version %s -> %s" % (rel, old_v, new_v))
 
     if problems:
-        print("\n%d file(s) changed content without increasing `version`.\n"
+        print("\n%d file(s) changed content or regressed without increasing `version`.\n"
               "MISP only re-imports a galaxy whose version is higher than the one an\n"
               "instance already holds, so these edits will not reach existing instances."
               % len(problems))

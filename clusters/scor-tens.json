@@ -10,27 +10,37 @@
   "uuid": "7e1c4a8b-3d5f-4e2a-9c8b-0d1e2f3a4b04",
   "values": [
     {
-      "description": "Surface-based operational zones on planetary bodies.",
+      "description": "Operational zones on or under land, on Earth or beyond.\n\nAnalyst note: Use this for anything on or in the ground, on Earth, the Moon or another planet. Ports and cable landing stations count as land. If it stands in or floats on water, or works in underground water, use Aquatic.",
       "meta": {
         "label": "Terrestrial",
         "layer": "PCE",
+        "refs": [
+          "https://www.un.org/depts/los/convention_agreements/texts/unclos/unclos_e.pdf",
+          "https://www.unoosa.org/oosa/en/ourwork/spacelaw/treaties/moon-agreement.html"
+        ],
         "tag": "TE"
       },
       "uuid": "7e1c4a8b-3d5f-4e2a-9c8b-100000000001",
       "value": "PCE-TE-Terrestrial"
     },
     {
-      "description": "Water-based operational zones, including maritime domains.",
+      "description": "Operational zones on, in, or under water, including the seabed and water beneath land or ice, on Earth or any other planet or moon.\n\nAnalyst note: Use this for ships, subsea cables, offshore platforms, rivers and lakes, and for a probe in an ocean under the ice of a moon. Underground water counts too. A seaplane on the water is Aquatic, and in flight it is Aerial. A port is Terrestrial.",
       "meta": {
         "label": "Aquatic",
         "layer": "PCE",
+        "refs": [
+          "https://www.un.org/depts/los/convention_agreements/texts/unclos/unclos_e.pdf",
+          "https://legal.un.org/ilc/texts/instruments/english/conventions/8_3_1997.pdf",
+          "https://www.law.cornell.edu/cfr/text/33/83.03",
+          "https://science.nasa.gov/saturn/moons/enceladus/"
+        ],
         "tag": "AQ"
       },
       "uuid": "7e1c4a8b-3d5f-4e2a-9c8b-100000000002",
       "value": "PCE-AQ-Aquatic"
     },
     {
-      "description": "Atmospheric operational zones spanning low, high, and near-space regions.",
+      "description": "Atmospheric operational zones spanning low-altitude, high-altitude, and near-space regions.\n\nAnalyst note: Use this for anything flying in the atmosphere, such as drones, aircraft and balloons. Then pick the segment: Low Altitude, High Altitude or Near Space. Once it is in orbit, use Orbital.",
       "meta": {
         "label": "Aerial",
         "layer": "PCE",
@@ -40,27 +50,34 @@
       "value": "PCE-AE-Aerial"
     },
     {
-      "description": "Operational zones within planetary or satellite orbits.",
+      "description": "Operational zones in orbit around a planet or moon, or in Earth-Moon space.\n\nAnalyst note: Use this for satellites and stations around Earth, the Moon or another planet, and for anything travelling between Earth and the Moon. A base on the Moon is Terrestrial.",
       "meta": {
         "label": "Orbital",
         "layer": "PCE",
+        "refs": [
+          "https://www.unoosa.org/oosa/en/ourwork/spacelaw/treaties/moon-agreement.html",
+          "https://bidenwhitehouse.archives.gov/wp-content/uploads/2022/11/11-2022-NSTC-National-Cislunar-ST-Strategy.pdf"
+        ],
         "tag": "OR"
       },
       "uuid": "7e1c4a8b-3d5f-4e2a-9c8b-100000000004",
       "value": "PCE-OR-Orbital"
     },
     {
-      "description": "Operational zones beyond planetary orbital regimes.",
+      "description": "Operational zones beyond Earth-Moon space, outside any planet or moon orbit.\n\nAnalyst note: Use this for a spacecraft travelling between planets. When it enters orbit around a planet, change to Orbital. When it lands, change to Terrestrial.",
       "meta": {
         "label": "Deep Space",
         "layer": "PCE",
+        "refs": [
+          "https://www.law.cornell.edu/cfr/text/47/2.1"
+        ],
         "tag": "DS"
       },
       "uuid": "7e1c4a8b-3d5f-4e2a-9c8b-100000000005",
       "value": "PCE-DS-Deep Space"
     },
     {
-      "description": "Surface-based services and assets for primary launch operations.",
+      "description": "Services and assets for primary launch operations, from land, water, or air.\n\nAnalyst note: Use this for what puts a platform into space: pads, launch ships, carrier aircraft and range systems. Once the platform is separated and working, use the segment where it operates.",
       "meta": {
         "label": "Launch",
         "layer": "SEG",
@@ -80,10 +97,13 @@
       "value": "SEG-LI-Link"
     },
     {
-      "description": "Surface-based services and assets for primary platform operations; primary locus of control-plane activity.",
+      "description": "Services and assets on or under land for primary platform operations, where most control plane activity takes place.\n\nAnalyst note: Use this for control centres, ground antennas and their networks. A customer terminal is User, not Ground. In the Viasat case the VPN appliance is Ground and the modems are User.",
       "meta": {
         "label": "Ground",
         "layer": "SEG",
+        "refs": [
+          "https://www.un.org/depts/los/convention_agreements/texts/unclos/unclos_e.pdf"
+        ],
         "tag": "GR"
       },
       "uuid": "7e1c4a8b-3d5f-4e2a-9c8b-200000000003",
@@ -100,10 +120,15 @@
       "value": "SEG-US-User"
     },
     {
-      "description": "Water-based services and assets for primary platform operations.",
+      "description": "Services and assets on, in, or under water, including the seabed and water beneath land or ice, on Earth or any other planet or moon, for primary platform operations.\n\nAnalyst note: Use this when the ship, cable, platform or underwater probe does work for the space system. For a cable that carries its data, add Link as well.",
       "meta": {
         "label": "Aquatic",
         "layer": "SEG",
+        "refs": [
+          "https://www.un.org/depts/los/convention_agreements/texts/unclos/unclos_e.pdf",
+          "https://www.law.cornell.edu/cfr/text/33/83.03",
+          "https://science.nasa.gov/saturn/moons/enceladus/"
+        ],
         "tag": "AQ"
       },
       "uuid": "7e1c4a8b-3d5f-4e2a-9c8b-200000000005",
@@ -140,17 +165,20 @@
       "value": "SEG-NE-Near Space"
     },
     {
-      "description": "Services and assets operating in planetary or satellite orbits.",
+      "description": "Services and assets in orbit around a planet or moon, or in Earth-Moon space.\n\nAnalyst note: Use this only when the satellite itself is involved. In the Viasat case the satellite was not affected, so this tag would be wrong.",
       "meta": {
         "label": "Space",
         "layer": "SEG",
+        "refs": [
+          "https://bidenwhitehouse.archives.gov/wp-content/uploads/2022/11/11-2022-NSTC-National-Cislunar-ST-Strategy.pdf"
+        ],
         "tag": "SP"
       },
       "uuid": "7e1c4a8b-3d5f-4e2a-9c8b-200000000009",
       "value": "SEG-SP-Space"
     },
     {
-      "description": "Services and assets operating beyond planetary orbital regimes.",
+      "description": "Services and assets beyond Earth-Moon space, outside any planet or moon orbit.\n\nAnalyst note: Use this for a probe or its equipment between planets. The antennas on Earth that talk to it are Ground.",
       "meta": {
         "label": "Deep Space",
         "layer": "SEG",
@@ -250,65 +278,85 @@
       "value": "AST-HY-Hybrid"
     },
     {
-      "description": "Verifiable indication that the platform has been compromised.",
+      "description": "Confirmed indication that a converged space system has been compromised.\n\nAnalyst note: Evidence of a breach that has already happened, traced to a real incident or to operator telemetry. This is narrower than the NIST term, which also covers attacks that are imminent or under way. For an attack under way, use Indicator of Attack.",
       "meta": {
         "label": "Indicator of Compromise",
         "layer": "AN",
+        "refs": [
+          "https://csrc.nist.gov/glossary/term/indicator_of_compromise",
+          "https://www.rfc-editor.org/rfc/rfc9424.html#section-3.1"
+        ],
         "tag": "IOC"
       },
       "uuid": "7e1c4a8b-3d5f-4e2a-9c8b-500000000001",
       "value": "AN-IOC-Indicator of Compromise"
     },
     {
-      "description": "Verifiable indication that the platform has been targeted.",
+      "description": "Confirmed indication that a converged space system is under attack.\n\nAnalyst note: Use this while the attack is going on and you have evidence of it. If the attacker already succeeded, use Indicator of Compromise. One unexplained alert is not enough.",
       "meta": {
         "label": "Indicator of Attack",
         "layer": "AN",
+        "refs": [
+          "https://www.rapid7.com/fundamentals/indicators-of-attack/"
+        ],
         "tag": "IOA"
       },
       "uuid": "7e1c4a8b-3d5f-4e2a-9c8b-500000000002",
       "value": "AN-IOA-Indicator of Attack"
     },
     {
-      "description": "Known or modeled attack path for a converged space system.",
+      "description": "Confirmed attack path for a converged space system.\n\nAnalyst note: The steps an attacker can take from entry to target. Confirmed means the route is shown to work against the platform. It does not mean an attacker has used it.",
       "meta": {
         "label": "Attack Path",
         "layer": "AN",
+        "refs": [
+          "https://www.iso.org/standard/70918.html",
+          "https://www.rfc-editor.org/rfc/rfc4949.html"
+        ],
         "tag": "ATT"
       },
       "uuid": "7e1c4a8b-3d5f-4e2a-9c8b-500000000003",
       "value": "AN-ATT-Attack Path"
     },
     {
-      "description": "Known adversarial threat to the platform.",
+      "description": "Confirmed and active threat against a converged space system.\n\nAnalyst note: A known adversary or campaign directed at the platform, based on attributed reporting. This is narrower than the NIST term, which needs only the potential for harm. For how they would get in, use Attack Path.",
       "meta": {
         "label": "Threat",
         "layer": "AN",
+        "refs": [
+          "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-30r1.pdf"
+        ],
         "tag": "THR"
       },
       "uuid": "7e1c4a8b-3d5f-4e2a-9c8b-500000000004",
       "value": "AN-THR-Threat"
     },
     {
-      "description": "Pattern, signal, or logic that triggers on contextualized threat behavior.",
+      "description": "Validated and operational pattern, signal, or logic that triggers on contextualized threat behavior for a converged space system.\n\nAnalyst note: Use this for a rule that has been tested and is in use. An untested rule is an idea, not a signature.",
       "meta": {
         "label": "Detection Signature",
         "layer": "AN",
+        "refs": [
+          "https://csrc.nist.gov/glossary/term/signature"
+        ],
         "tag": "DET"
       },
       "uuid": "7e1c4a8b-3d5f-4e2a-9c8b-500000000005",
       "value": "AN-DET-Detection Signature"
     },
     {
-      "description": "Protective capability ensuring resistance or recovery from threats, for either immediate implementation or as feedback for future platform engineering efforts.",
+      "description": "Protective capability, operational or planned for a future design, ensuring converged space system resistance or recovery from confirmed threats.\n\nAnalyst note: Use this for a protection that answers a confirmed threat. Say whether it works today or is planned for the next design, because a planned one protects nobody yet.",
       "meta": {
         "label": "Resilience Measure",
         "layer": "AN",
+        "refs": [
+          "https://csrc.nist.gov/glossary/term/cyber_resiliency"
+        ],
         "tag": "RES"
       },
       "uuid": "7e1c4a8b-3d5f-4e2a-9c8b-500000000006",
       "value": "AN-RES-Resilience Measure"
     }
   ],
-  "version": 1
+  "version": 2
 }
