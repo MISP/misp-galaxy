@@ -216,13 +216,34 @@ def gallery(cards, standalone=False):
 """
 
 
+def prune_card_files(output, keep=()):
+    for path in output.glob("*.svg"):
+        if path.stem in keep or not path.is_file():
+            continue
+        if re.fullmatch(r"[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}", path.stem):
+            path.unlink()
+
+
+def remove_gallery(docs):
+    """Prevent MkDocs from republishing cards left by an earlier opt-in build."""
+    output = Path(docs) / "threat-actor" / "cards"
+    if not output.is_dir() or output.is_symlink() or output.parent.is_symlink():
+        return
+    index = output / "index.md"
+    if index.is_file() and index.read_text(encoding="utf-8").startswith("---\ntemplate: cards.html\n"):
+        index.unlink()
+    pages = output / ".pages"
+    if pages.is_file() and pages.read_text(encoding="utf-8") == "hide: true\n":
+        pages.unlink()
+    prune_card_files(output)
+    if not any(output.iterdir()):
+        output.rmdir()
+
+
 def write_gallery(actors, docs):
     output = Path(docs) / "threat-actor" / "cards"
     cards, _ = write_cards(actors, output)
-    # This directory contains generated assets only. Retired portraits stay in the cache.
-    for path in output.glob("*.svg"):
-        if re.fullmatch(r"[a-f0-9-]{36}", path.stem) and path.stem not in cards:
-            path.unlink()
+    prune_card_files(output, cards)
     write_changed(output / ".pages", "hide: true\n")
     write_changed(output / "index.md", (
         "---\ntemplate: cards.html\n---\n\n# Threat actor cards\n\n[All threat actors](../index.md)\n\n"
