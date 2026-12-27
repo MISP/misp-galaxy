@@ -3,7 +3,9 @@
 ![misp galaxy logo](https://raw.githubusercontent.com/MISP/misp-galaxy/refs/heads/main/doc/images/misp-galaxy-logo.png)
 ![Python application](https://github.com/MISP/misp-galaxy/workflows/Python%20application/badge.svg)
 
-![Screenshot - MISP galaxy integeration in MISP threat intelligence platform](https://raw.githubusercontent.com/MISP/misp-galaxy/aa41337fd78946a60aef3783f58f337d2342430a/doc/images/galaxy.png)
+![MISP Pivot Explorer graph linking APT29 to Midnight Blizzard, MITRE ATT&CK group G0016 and the tools SNOWYAMBER, HALFRIG and QUARTERRIG](doc/images/apt29-pivot-explorer.png)
+
+*In [MISP 3.0.1](https://github.com/MISP/MISP/releases/tag/v3.0.1), Pivot Explorer shows how the APT29 threat actor cluster relates to other actor records and tools.*
 
 MISP galaxy is a simple method to express a large object called cluster that can be attached to MISP events or
 attributes. A cluster can be composed of one or more elements. Elements are expressed as key-values. There
@@ -17,6 +19,24 @@ Galaxies can be also used to expressed existing matrix-like standards such as MI
 
 The objective is to have a comment set of clusters for organizations starting analysis but that can be expanded
 to localized information (which is not shared) or additional information (that can be shared).
+
+## Galaxy clusters in MISP
+
+The **Context** panel of this sample SolarWinds event groups seven clusters by attribution and behaviour.
+
+![Event context showing APT29, the SolarWinds campaign, SUNBURST, TEARDROP and three MITRE ATT&CK techniques](doc/images/solarwinds-event-context.png)
+
+Open the APT29 cluster’s **Matrix** tab to compare techniques observed in events with those declared in cluster relationships.
+
+![MITRE ATT&CK Enterprise matrix with declared techniques for APT29 and similar clusters highlighted by tactic](doc/images/apt29-attack-matrix.png)
+
+## Explore relationships online
+
+Search the [MISP Galaxy relationship graph](https://misp-galaxy.org/graph/) by cluster name or UUID.
+In the [APT29 example](https://misp-galaxy.org/graph/?galaxy=threat-actor&cluster=APT29), select **SNOWYAMBER**
+and choose **View relationships** to see how the tool connects to both APT29 and UNC2452.
+
+![MISP Galaxy website showing APT29 linked to three tools, Midnight Blizzard, UNC2452 and MITRE ATT&CK group G0016](doc/images/apt29-website-graph.png)
 
 # Available Galaxy - clusters
 
@@ -32,9 +52,17 @@ Category: *actor* - source: *https://apt.360.net/aptlist* - total: *42* elements
 
 [Agent Threat Rules](https://www.misp-galaxy.org/agent-threat-rules) - Open detection rules for AI agent threats — prompt injection, tool poisoning, MCP server attacks, skill compromise. Each cluster value is one ATR rule with category, severity, and CVE/OWASP/MITRE ATLAS references where mapped.
 
-Category: *agent-threat-rules* - source: *https://github.com/Agent-Threat-Rule/agent-threat-rules* - total: *713* elements
+Category: *agent-threat-rules* - source: *https://github.com/Agent-Threat-Rule/agent-threat-rules* - total: *844* elements
 
 [[HTML](https://www.misp-galaxy.org/agent-threat-rules)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/agent-threat-rules.json)]
+
+## AI Model
+
+[AI Model](https://www.misp-galaxy.org/ai-model) - AI models and model families identified in incident evidence, independent of the inference provider.
+
+Category: *tool* - source: *MISP Project and public model catalogs* - total: *20* elements
+
+[[HTML](https://www.misp-galaxy.org/ai-model)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/ai-model.json)]
 
 ## Ammunitions
 
@@ -48,9 +76,17 @@ Category: *firearm* - source: *https://ammo.com/* - total: *409* elements
 
 [Android](https://www.misp-galaxy.org/android) - Android malware galaxy based on multiple open sources.
 
-Category: *tool* - source: *Open Sources* - total: *449* elements
+Category: *tool* - source: *Open Sources* - total: *490* elements
 
 [[HTML](https://www.misp-galaxy.org/android)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/android.json)]
+
+## Agentic Offensive Framework (AOF)
+
+[Agentic Offensive Framework (AOF)](https://www.misp-galaxy.org/aof) - Frameworks and related AI agents identified in security assessments, research and incident reports. A tag identifies software and does not establish malicious use.
+
+Category: *tool* - source: *MISP Project, offensive.agency with data by ONYPHE (CC BY 4.0), D4 Project Plum Antibodies, Google Threat Intelligence Group, research papers and vendor publications* - total: *142* elements
+
+[[HTML](https://www.misp-galaxy.org/aof)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/aof.json)]
 
 ## Azure Threat Research Matrix
 
@@ -72,7 +108,7 @@ Category: *guidelines* - source: *Open Sources* - total: *71* elements
 
 [Backdoor](https://www.misp-galaxy.org/backdoor) - A list of backdoor malware.
 
-Category: *tool* - source: *Open Sources* - total: *29* elements
+Category: *tool* - source: *Open Sources* - total: *30* elements
 
 [[HTML](https://www.misp-galaxy.org/backdoor)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/backdoor.json)]
 
@@ -104,7 +140,7 @@ Category: *user-tie* - source: *https://www.cisotradecraft.com/bitns* - total: *
 
 [Botnet](https://www.misp-galaxy.org/botnet) - Botnet galaxy.
 
-Category: *tool* - source: *MISP Project* - total: *148* elements
+Category: *tool* - source: *MISP Project* - total: *151* elements
 
 [[HTML](https://www.misp-galaxy.org/botnet)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/botnet.json)]
 
@@ -188,6 +224,14 @@ Category: *cybersecurity-framework* - source: *https://atwork.safeonweb.be/tools
 
 [[HTML](https://www.misp-galaxy.org/cyfun-control-catalogue-2023)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/cyfun-control-catalogue-2023.json)]
 
+## DeTT&CT Data Sources
+
+[DeTT&CT Data Sources](https://www.misp-galaxy.org/dettect-data-source) - Log sources that DeTT&CT maps to MITRE ATT&CK techniques and sub-techniques for detection and threat hunting.
+
+Category: *data-source* - source: *https://github.com/rabobank-cdc/DeTTECT* - total: *4* elements
+
+[[HTML](https://www.misp-galaxy.org/dettect-data-source)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/dettect-data-source.json)]
+
 ## DIMA Techniques
 
 [DIMA Techniques](https://www.misp-galaxy.org/dima-techniques) - DIMA is a social engineering and cognitive manipulation framework organized by phase, tactic, and technique.
@@ -256,9 +300,17 @@ Category: *tool* - source: *https://www.misp-project.org/galaxy.html* - total: *
 
 [Exploit-Kit](https://www.misp-galaxy.org/exploit-kit) - Exploit-Kit is an enumeration of some exploitation kits used by adversaries. The list includes document, browser and router exploit kits.It's not meant to be totally exhaustive but aim at covering the most seen in the past 5 years
 
-Category: *tool* - source: *MISP Project* - total: *53* elements
+Category: *tool* - source: *MISP Project* - total: *54* elements
 
 [[HTML](https://www.misp-galaxy.org/exploit-kit)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/exploit-kit.json)]
+
+## Information Manipulation Sets
+
+[Information Manipulation Sets](https://www.misp-galaxy.org/fimi-ims) - Information Manipulation Sets (IMS) group behaviours and resources provisionally associated with a common operator. The operator may be unknown. A match alone establishes neither responsibility for an incident nor state control.
+
+Category: *disinformation* - source: *EEAS, 4th FIMI Threat Report (2026), US Special Counsel, Report on Russian Interference (2019), and VIGINUM, Rokh Solis (2026). See individual references.* - total: *8* elements
+
+[[HTML](https://www.misp-galaxy.org/fimi-ims)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/fimi-ims.json)]
 
 ## Firearms
 
@@ -267,6 +319,14 @@ Category: *tool* - source: *MISP Project* - total: *53* elements
 Category: *firearm* - source: *https://www.impactguns.com* - total: *5953* elements
 
 [[HTML](https://www.misp-galaxy.org/firearms)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/firearms.json)]
+
+## FireHOL IPsets
+
+[FireHOL IPsets](https://www.misp-galaxy.org/firehol-ipsets) - FireHOL IPsets Knowlege Base
+
+Category: *IPset* - source: *https://iplists.firehol.org/* - total: *194* elements
+
+[[HTML](https://www.misp-galaxy.org/firehol-ipsets)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/firehol-ipsets.json)]
 
 ## FIRST CSIRT Services Framework
 
@@ -300,6 +360,14 @@ Category: *humint* - source: *https://arxiv.org/pdf/2505.24685* - total: *17* el
 
 [[HTML](https://www.misp-galaxy.org/human-kill-chain)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/human-kill-chain.json)]
 
+## Inference Provider
+
+[Inference Provider](https://www.misp-galaxy.org/inference-provider) - Inference APIs, model routers and hosting platforms identified in incident evidence, independent of the model used.
+
+Category: *service* - source: *MISP Project and public model catalogs* - total: *10* elements
+
+[[HTML](https://www.misp-galaxy.org/inference-provider)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/inference-provider.json)]
+
 ## Intelligence Agencies
 
 [Intelligence Agencies](https://www.misp-galaxy.org/intelligence-agencies) - List of intelligence agencies
@@ -315,6 +383,14 @@ Category: *Intelligence Agencies* - source: *https://en.wikipedia.org/wiki/List_
 Category: *dwva* - source: *https://interpol-innovation-centre.github.io/DW-VA-Taxonomy/* - total: *94* elements
 
 [[HTML](https://www.misp-galaxy.org/interpol-dwva)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/interpol-dwva.json)]
+
+## iOS
+
+[iOS](https://www.misp-galaxy.org/ios) - Malware targeting Apple iOS, including spyware, banking trojans and information stealers documented in public research.
+
+Category: *tool* - source: *Open Sources* - total: *22* elements
+
+[[HTML](https://www.misp-galaxy.org/ios)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/ios.json)]
 
 ## IT Infrastructure Equipment
 
@@ -352,39 +428,63 @@ Category: *misinformation-pattern* - source: *https://github.com/misinfosecproje
 
 [MITRE ATT&CK Analytics](https://www.misp-galaxy.org/mitre-analytic) - Detection analytics from MITRE ATT&CK.
 
-Category: *attack-pattern* - source: *https://attack.mitre.org/analytics/* - total: *1969* elements
+Category: *attack-pattern* - source: *https://attack.mitre.org/analytics/* - total: *2283* elements
 
 [[HTML](https://www.misp-galaxy.org/mitre-analytic)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/mitre-analytic.json)]
+
+## MITRE ATT&CK Assets
+
+[MITRE ATT&CK Assets](https://www.misp-galaxy.org/mitre-asset) - Assets from MITRE ATT&CK, representing the devices and systems that adversaries target.
+
+Category: *asset* - source: *https://github.com/mitre/cti* - total: *18* elements
+
+[[HTML](https://www.misp-galaxy.org/mitre-asset)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/mitre-asset.json)]
 
 ## MITRE ATLAS Techniques
 
 [MITRE ATLAS Techniques](https://www.misp-galaxy.org/mitre-atlas-attack-pattern) - Techniques from MITRE ATLAS (Adversarial Threat Landscape for Artificial-Intelligence Systems).
 
-Category: *attack-pattern* - source: *https://github.com/mitre-atlas/atlas-navigator-data* - total: *91* elements
+Category: *attack-pattern* - source: *https://github.com/mitre-atlas/atlas-data* - total: *235* elements
 
 [[HTML](https://www.misp-galaxy.org/mitre-atlas-attack-pattern)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/mitre-atlas-attack-pattern.json)]
+
+## MITRE ATLAS Case Studies
+
+[MITRE ATLAS Case Studies](https://www.misp-galaxy.org/mitre-atlas-case-study) - Case studies from MITRE ATLAS (Adversarial Threat Landscape for Artificial-Intelligence Systems): real-world incidents and red team exercises against AI systems.
+
+Category: *actor* - source: *https://github.com/mitre-atlas/atlas-data* - total: *85* elements
+
+[[HTML](https://www.misp-galaxy.org/mitre-atlas-case-study)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/mitre-atlas-case-study.json)]
 
 ## MITRE ATLAS Mitigations
 
 [MITRE ATLAS Mitigations](https://www.misp-galaxy.org/mitre-atlas-course-of-action) - Mitigations from MITRE ATLAS (Adversarial Threat Landscape for Artificial-Intelligence Systems).
 
-Category: *course-of-action* - source: *https://github.com/mitre-atlas/atlas-navigator-data* - total: *26* elements
+Category: *course-of-action* - source: *https://github.com/mitre-atlas/atlas-data* - total: *44* elements
 
 [[HTML](https://www.misp-galaxy.org/mitre-atlas-course-of-action)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/mitre-atlas-course-of-action.json)]
 
 ## MITRE ATT&CK Techniques
 
-[MITRE ATT&CK Techniques](https://www.misp-galaxy.org/mitre-attack-pattern) - Techniques, sub-techniques and tactics from MITRE ATT&CK (Enterprise and Mobile).
+[MITRE ATT&CK Techniques](https://www.misp-galaxy.org/mitre-attack-pattern) - Techniques, sub-techniques and tactics from MITRE ATT&CK (Enterprise, Mobile, PRE and ICS).
 
-Category: *attack-pattern* - source: *https://github.com/mitre/cti* - total: *1266* elements
+Category: *attack-pattern* - source: *https://github.com/mitre/cti* - total: *1414* elements
 
 [[HTML](https://www.misp-galaxy.org/mitre-attack-pattern)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/mitre-attack-pattern.json)]
+
+## MITRE ATT&CK Campaigns
+
+[MITRE ATT&CK Campaigns](https://www.misp-galaxy.org/mitre-campaign) - Campaigns tracked by MITRE ATT&CK.
+
+Category: *actor* - source: *https://github.com/mitre/cti* - total: *62* elements
+
+[[HTML](https://www.misp-galaxy.org/mitre-campaign)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/mitre-campaign.json)]
 
 ## MITRE ATT&CK Mitigations
 
 [MITRE ATT&CK Mitigations](https://www.misp-galaxy.org/mitre-course-of-action) - Mitigations from MITRE ATT&CK.
 
-Category: *course-of-action* - source: *https://github.com/mitre/cti* - total: *282* elements
+Category: *course-of-action* - source: *https://github.com/mitre/cti* - total: *335* elements
 
 [[HTML](https://www.misp-galaxy.org/mitre-course-of-action)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/mitre-course-of-action.json)]
 
@@ -392,7 +492,7 @@ Category: *course-of-action* - source: *https://github.com/mitre/cti* - total: *
 
 [MITRE D3FEND Techniques](https://www.misp-galaxy.org/mitre-d3fend) - Defensive countermeasure techniques from MITRE D3FEND.
 
-Category: *d3fend* - source: *https://d3fend.mitre.org/* - total: *171* elements
+Category: *d3fend* - source: *https://d3fend.mitre.org/* - total: *275* elements
 
 [[HTML](https://www.misp-galaxy.org/mitre-d3fend)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/mitre-d3fend.json)]
 
@@ -400,7 +500,7 @@ Category: *d3fend* - source: *https://d3fend.mitre.org/* - total: *171* elements
 
 [MITRE ATT&CK Data Components](https://www.misp-galaxy.org/mitre-data-component) - Data components from MITRE ATT&CK, refining data sources into the specific properties relevant to detection.
 
-Category: *data-component* - source: *https://github.com/mitre/cti* - total: *118* elements
+Category: *data-component* - source: *https://github.com/mitre/cti* - total: *123* elements
 
 [[HTML](https://www.misp-galaxy.org/mitre-data-component)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/mitre-data-component.json)]
 
@@ -408,7 +508,7 @@ Category: *data-component* - source: *https://github.com/mitre/cti* - total: *11
 
 [MITRE ATT&CK Data Sources](https://www.misp-galaxy.org/mitre-data-source) - Data sources from MITRE ATT&CK, representing the information that can be collected by sensors and logs.
 
-Category: *data-source* - source: *https://github.com/mitre/cti* - total: *40* elements
+Category: *data-source* - source: *https://github.com/mitre/cti* - total: *42* elements
 
 [[HTML](https://www.misp-galaxy.org/mitre-data-source)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/mitre-data-source.json)]
 
@@ -416,7 +516,7 @@ Category: *data-source* - source: *https://github.com/mitre/cti* - total: *40* e
 
 [MITRE ATT&CK Detection Strategies](https://www.misp-galaxy.org/mitre-detection-strategy) - Detection strategies from MITRE ATT&CK.
 
-Category: *attack-pattern* - source: *https://attack.mitre.org/detectionstrategies/* - total: *823* elements
+Category: *attack-pattern* - source: *https://attack.mitre.org/detectionstrategies/* - total: *935* elements
 
 [[HTML](https://www.misp-galaxy.org/mitre-detection-strategy)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/mitre-detection-strategy.json)]
 
@@ -432,81 +532,25 @@ Category: *engage* - source: *https://engage.mitre.org* - total: *77* elements
 
 [MITRE Fight Fraud Framework Techniques](https://www.misp-galaxy.org/mitre-fraud-framework) - Fraud techniques from the MITRE Fight Fraud Framework (F3).
 
-Category: *attack-pattern* - source: *https://ctid.mitre.org/fraud/* - total: *123* elements
+Category: *attack-pattern* - source: *https://ctid.mitre.org/fightfraud* - total: *123* elements
 
 [[HTML](https://www.misp-galaxy.org/mitre-fraud-framework)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/mitre-fraud-framework.json)]
-
-## MITRE ATT&CK ICS Assets
-
-[MITRE ATT&CK ICS Assets](https://www.misp-galaxy.org/mitre-ics-assets) - Assets from MITRE ATT&CK for ICS.
-
-Category: *asset* - source: *https://collaborate.mitre.org/attackics/index.php/All_Assets* - total: *7* elements
-
-[[HTML](https://www.misp-galaxy.org/mitre-ics-assets)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/mitre-ics-assets.json)]
-
-## MITRE ATT&CK ICS Groups
-
-[MITRE ATT&CK ICS Groups](https://www.misp-galaxy.org/mitre-ics-groups) - Adversary groups from MITRE ATT&CK for ICS.
-
-Category: *actor* - source: *https://collaborate.mitre.org/attackics/index.php/Groups* - total: *10* elements
-
-[[HTML](https://www.misp-galaxy.org/mitre-ics-groups)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/mitre-ics-groups.json)]
-
-## MITRE ATT&CK ICS Levels
-
-[MITRE ATT&CK ICS Levels](https://www.misp-galaxy.org/mitre-ics-levels) - Purdue model levels used by MITRE ATT&CK for ICS.
-
-Category: *level* - source: *https://collaborate.mitre.org/attackics/index.php/All_Levels* - total: *3* elements
-
-[[HTML](https://www.misp-galaxy.org/mitre-ics-levels)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/mitre-ics-levels.json)]
-
-## MITRE ATT&CK ICS Software
-
-[MITRE ATT&CK ICS Software](https://www.misp-galaxy.org/mitre-ics-software) - Software from MITRE ATT&CK for ICS.
-
-Category: *tool* - source: *https://collaborate.mitre.org/attackics/index.php/Software* - total: *17* elements
-
-[[HTML](https://www.misp-galaxy.org/mitre-ics-software)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/mitre-ics-software.json)]
-
-## MITRE ATT&CK ICS Tactics
-
-[MITRE ATT&CK ICS Tactics](https://www.misp-galaxy.org/mitre-ics-tactics) - Tactics from MITRE ATT&CK for ICS.
-
-Category: *tactic* - source: *https://collaborate.mitre.org/attackics/index.php/All_Tactics* - total: *9* elements
-
-[[HTML](https://www.misp-galaxy.org/mitre-ics-tactics)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/mitre-ics-tactics.json)]
-
-## MITRE ATT&CK ICS Techniques
-
-[MITRE ATT&CK ICS Techniques](https://www.misp-galaxy.org/mitre-ics-techniques) - Techniques from MITRE ATT&CK for ICS.
-
-Category: *attack-pattern* - source: *https://collaborate.mitre.org/attackics/index.php/All_Techniques* - total: *78* elements
-
-[[HTML](https://www.misp-galaxy.org/mitre-ics-techniques)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/mitre-ics-techniques.json)]
 
 ## MITRE ATT&CK Groups
 
 [MITRE ATT&CK Groups](https://www.misp-galaxy.org/mitre-intrusion-set) - Adversary groups tracked by MITRE ATT&CK.
 
-Category: *actor* - source: *https://github.com/mitre/cti* - total: *193* elements
+Category: *actor* - source: *https://github.com/mitre/cti* - total: *197* elements
 
 [[HTML](https://www.misp-galaxy.org/mitre-intrusion-set)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/mitre-intrusion-set.json)]
 
-## MITRE ATT&CK Malware
+## MITRE ATT&CK Software
 
-[MITRE ATT&CK Malware](https://www.misp-galaxy.org/mitre-malware) - Malicious software tracked by MITRE ATT&CK.
+[MITRE ATT&CK Software](https://www.misp-galaxy.org/mitre-software) - Malware and legitimate tools used by adversaries, tracked by MITRE ATT&CK.
 
-Category: *tool* - source: *https://github.com/mitre/cti* - total: *854* elements
+Category: *tool* - source: *https://github.com/mitre/cti* - total: *982* elements
 
-[[HTML](https://www.misp-galaxy.org/mitre-malware)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/mitre-malware.json)]
-
-## MITRE ATT&CK Tools
-
-[MITRE ATT&CK Tools](https://www.misp-galaxy.org/mitre-tool) - Legitimate tools abused by adversaries, tracked by MITRE ATT&CK.
-
-Category: *tool* - source: *https://github.com/mitre/cti* - total: *97* elements
-
-[[HTML](https://www.misp-galaxy.org/mitre-tool)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/mitre-tool.json)]
+[[HTML](https://www.misp-galaxy.org/mitre-software)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/mitre-software.json)]
 
 ## NACE
 
@@ -628,11 +672,19 @@ Category: *actor* - source: *MISP Project* - total: *135* elements
 
 [[HTML](https://www.misp-galaxy.org/producer)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/producer.json)]
 
+## R3SPOND
+
+[R3SPOND](https://www.misp-galaxy.org/r3spond) - R3SPOND is an incident response framework for coordinating technical and organizational measures from preparation through follow-up.
+
+Category: *incident-response* - source: *https://sva-cybersecurity.github.io/R3SPOND/* - total: *111* elements
+
+[[HTML](https://www.misp-galaxy.org/r3spond)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/r3spond.json)]
+
 ## Ransomware
 
 [Ransomware](https://www.misp-galaxy.org/ransomware) - Ransomware galaxy based on different sources and maintained by the MISP Project.
 
-Category: *tool* - source: *Various* - total: *2135* elements
+Category: *tool* - source: *Various* - total: *2218* elements
 
 [[HTML](https://www.misp-galaxy.org/ransomware)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/ransomware.json)]
 
@@ -640,7 +692,7 @@ Category: *tool* - source: *Various* - total: *2135* elements
 
 [RAT](https://www.misp-galaxy.org/rat) - remote administration tool or remote access tool (RAT), also called sometimes remote access trojan, is a piece of software or programming that allows a remote "operator" to control a system as if they have physical access to that system.
 
-Category: *tool* - source: *MISP Project* - total: *270* elements
+Category: *tool* - source: *MISP Project* - total: *271* elements
 
 [[HTML](https://www.misp-galaxy.org/rat)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/rat.json)]
 
@@ -656,7 +708,7 @@ Category: *location* - source: *https://unstats.un.org/unsd/methodology/m49/over
 
 [RMM tools](https://www.misp-galaxy.org/rmm-tool) - Remote monitoring and management tools listed by LOLRMM.
 
-Category: *tool* - source: *https://lolrmm.io/* - total: *295* elements
+Category: *tool* - source: *https://lolrmm.io/* - total: *288* elements
 
 [[HTML](https://www.misp-galaxy.org/rmm-tool)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/rmm-tool.json)]
 
@@ -680,7 +732,7 @@ Category: *meta* - source: *Project documentation* - total: *8* elements
 
 [SCOR Attack Paths](https://www.misp-galaxy.org/scor-attack-paths) - Informative galaxy: known attack paths through converged platforms. Every value uses the TEN form AN-ATT-Attack Path; individual paths are distinguished by meta.display_name and uuid. Each path describes initial access, lateral movement, and intended target (meta.initial-access, meta.lateral-movement, meta.intended-target), and lists the TENs it typically exploits in meta.toe-candidates (TOE reference notes in full TEN form). Relationships to TENs (the actual TOE relationship), Detection Signatures, and Resilience Measures are created by analysts in MISP, not precalculated here.
 
-Category: *attack-pattern* - source: *Open sources curated by the SCOR steward.* - total: *8* elements
+Category: *attack-pattern* - source: *Open sources curated by the SCOR steward.* - total: *9* elements
 
 [[HTML](https://www.misp-galaxy.org/scor-attack-paths)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/scor-attack-paths.json)]
 
@@ -688,7 +740,7 @@ Category: *attack-pattern* - source: *Open sources curated by the SCOR steward.*
 
 [SCOR Detection Signatures](https://www.misp-galaxy.org/scor-detection-signatures) - Reference vocabulary for SCOR AN-DET values. Every value uses the TEN form AN-DET-Detection Signature; individual signatures are distinguished by meta.display_name and uuid. Each signature is expressed as a full RootA (roota.io) rule embedded in meta.roota and carries a mandatory METEORSTORM layer mapping (meta.pce, meta.seg, meta.svc, meta.ast), each a METEORSTORM TAG value or NA. TDM relationships to TEN clusters are created by analysts in MISP, not precalculated here.
 
-Category: *scor* - source: *https://misp-galaxy.org/scor-detection-signatures/* - total: *1* elements
+Category: *scor* - source: *https://misp-galaxy.org/scor-detection-signatures/* - total: *2* elements
 
 [[HTML](https://www.misp-galaxy.org/scor-detection-signatures)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/scor-detection-signatures.json)]
 
@@ -728,7 +780,7 @@ Category: *scor* - source: *https://misp-galaxy.org/scor-tens/* - total: *30* el
 
 [Sector](https://www.misp-galaxy.org/sector) - Activity sectors
 
-Category: *sector* - source: *CERT-EU* - total: *118* elements
+Category: *sector* - source: *CERT-EU* - total: *119* elements
 
 [[HTML](https://www.misp-galaxy.org/sector)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/sector.json)]
 
@@ -736,7 +788,7 @@ Category: *sector* - source: *CERT-EU* - total: *118* elements
 
 [Sigma-Rules](https://www.misp-galaxy.org/sigma-rules) - MISP galaxy cluster based on Sigma Rules.
 
-Category: *rules* - source: *https://github.com/jstnk9/MISP/tree/main/misp-galaxy/sigma* - total: *3133* elements
+Category: *rules* - source: *https://github.com/jstnk9/MISP/tree/main/misp-galaxy/sigma* - total: *3164* elements
 
 [[HTML](https://www.misp-galaxy.org/sigma-rules)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/sigma-rules.json)]
 
@@ -800,15 +852,95 @@ Category: *tool* - source: *https://github.com/AssoEchap/stalkerware-indicators*
 
 [Stealer](https://www.misp-galaxy.org/stealer) - A list of malware stealer.
 
-Category: *tool* - source: *Open Sources* - total: *18* elements
+Category: *tool* - source: *Open Sources* - total: *21* elements
 
 [[HTML](https://www.misp-galaxy.org/stealer)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/stealer.json)]
+
+## STIX ACS Marking
+
+STIX ACS Marking - Access Control Specification (ACS) data markings, as defined by the STIX 2.1 ACS marking extension. Clusters imported from STIX Marking Definitions carrying that extension. Each cluster keeps the STIX version of the object it comes from (2.0, 2.1, ...) in its `spec_version` meta field.
+
+Category: *context* - no default clusters
+
+[[JSON](https://github.com/MISP/misp-galaxy/blob/main/galaxies/stix-acs-marking.json)]
+
+## STIX Attack Pattern
+
+STIX Attack Pattern - Attack Patterns are a type of TTP that describe ways that adversaries attempt to compromise targets. Attack Patterns are used to help categorize attacks, generalize specific attacks to the patterns that they follow, and provide detailed information about how attacks are performed. Clusters imported from STIX Attack Pattern objects. Each cluster keeps the STIX version of the object it comes from (2.0, 2.1, ...) in its `spec_version` meta field.
+
+Category: *technique* - no default clusters
+
+[[JSON](https://github.com/MISP/misp-galaxy/blob/main/galaxies/stix-attack-pattern.json)]
+
+## STIX Campaign
+
+STIX Campaign - A Campaign is a grouping of adversarial behaviors that describes a set of malicious activities or attacks (sometimes called waves) that occur over a period of time against a specific set of targets. Campaigns usually have well defined objectives and may be part of an Intrusion Set. Clusters imported from STIX Campaign objects. Each cluster keeps the STIX version of the object it comes from (2.0, 2.1, ...) in its `spec_version` meta field.
+
+Category: *named-threat* - no default clusters
+
+[[JSON](https://github.com/MISP/misp-galaxy/blob/main/galaxies/stix-campaign.json)]
+
+## STIX Course of Action
+
+STIX Course of Action - A Course of Action is an action taken either to prevent an attack or to respond to an attack that is in progress. It may describe technical, automatable responses (applying patches, reconfiguring firewalls) but can also describe higher level actions like employee training or policy changes. Clusters imported from STIX Course of Action objects. Each cluster keeps the STIX version of the object it comes from (2.0, 2.1, ...) in its `spec_version` meta field.
+
+Category: *defensive* - no default clusters
+
+[[JSON](https://github.com/MISP/misp-galaxy/blob/main/galaxies/stix-course-of-action.json)]
+
+## STIX Intrusion Set
+
+STIX Intrusion Set - An Intrusion Set is a grouped set of adversarial behaviors and resources with common properties that is believed to be orchestrated by a single organization. An Intrusion Set may capture multiple Campaigns or other activities that are all tied together by shared attributes indicating a commonly known or unknown Threat Actor. Clusters imported from STIX Intrusion Set objects. Each cluster keeps the STIX version of the object it comes from (2.0, 2.1, ...) in its `spec_version` meta field.
+
+Category: *named-threat* - no default clusters
+
+[[JSON](https://github.com/MISP/misp-galaxy/blob/main/galaxies/stix-intrusion-set.json)]
+
+## STIX Location
+
+STIX Location - A Location represents a geographic location. The location may be described as any, some or all of the following: region (e.g., North America), civic address (e.g. New York, US), latitude and longitude. Clusters imported from STIX Location objects. Each cluster keeps the STIX version of the object it comes from (2.0, 2.1, ...) in its `spec_version` meta field.
+
+Category: *victim* - no default clusters
+
+[[JSON](https://github.com/MISP/misp-galaxy/blob/main/galaxies/stix-location.json)]
+
+## STIX Malware
+
+STIX Malware - Malware is a type of TTP that represents malicious code. It generally refers to a program that is inserted into a system, usually covertly. The intent is to compromise the confidentiality, integrity, or availability of the victim's data, applications, or operating system (OS) or otherwise annoy or disrupt the victim. Clusters imported from STIX Malware objects. Each cluster keeps the STIX version of the object it comes from (2.0, 2.1, ...) in its `spec_version` meta field.
+
+Category: *named-threat* - no default clusters
+
+[[JSON](https://github.com/MISP/misp-galaxy/blob/main/galaxies/stix-malware.json)]
+
+## STIX Threat Actor
+
+STIX Threat Actor - Threat Actors are actual individuals, groups, or organizations believed to be operating with malicious intent. A Threat Actor is not an Intrusion Set but may support or be affiliated with various Intrusion Sets, groups, or organizations over time. Clusters imported from STIX Threat Actor objects. Each cluster keeps the STIX version of the object it comes from (2.0, 2.1, ...) in its `spec_version` meta field.
+
+Category: *named-threat* - no default clusters
+
+[[JSON](https://github.com/MISP/misp-galaxy/blob/main/galaxies/stix-threat-actor.json)]
+
+## STIX Tool
+
+STIX Tool - Tools are legitimate software that can be used by threat actors to perform attacks. Knowing how and when threat actors use such tools can be important for understanding how campaigns are executed. Unlike malware, these tools or software packages are often found on a system and have legitimate purposes for power users, system administrators, network administrators, or even normal users. Clusters imported from STIX Tool objects. Each cluster keeps the STIX version of the object it comes from (2.0, 2.1, ...) in its `spec_version` meta field.
+
+Category: *named-threat* - no default clusters
+
+[[JSON](https://github.com/MISP/misp-galaxy/blob/main/galaxies/stix-tool.json)]
+
+## STIX Vulnerability
+
+STIX Vulnerability - A Vulnerability is a weakness or defect in the requirements, designs, or implementations of the computational logic (e.g., code) found in software and some hardware components (e.g., firmware) that can be directly exploited to negatively impact the confidentiality, integrity, or availability of that system. Clusters imported from STIX Vulnerability objects. Each cluster keeps the STIX version of the object it comes from (2.0, 2.1, ...) in its `spec_version` meta field.
+
+Category: *context* - no default clusters
+
+[[JSON](https://github.com/MISP/misp-galaxy/blob/main/galaxies/stix-vulnerability.json)]
 
 ## Surveillance Vendor
 
 [Surveillance Vendor](https://www.misp-galaxy.org/surveillance-vendor) - List of vendors selling surveillance technologies including malware, interception devices or computer exploitation services.
 
-Category: *actor* - source: *MISP Project* - total: *615* elements
+Category: *actor* - source: *MISP Project* - total: *616* elements
 
 [[HTML](https://www.misp-galaxy.org/surveillance-vendor)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/surveillance-vendor.json)]
 
@@ -856,7 +988,7 @@ Category: *threat-actor* - source: *https://www.publicsafety.gc.ca/cnt/_xml/lstd
 
 [Threat Actor](https://www.misp-galaxy.org/threat-actor) - Known or estimated adversary groups targeting organizations and employees. Adversary groups are regularly confused with their initial operation or campaign. threat-actor-classification meta can be used to clarify the understanding of the threat-actor if also considered as operation, campaign or activity group.
 
-Category: *actor* - source: *MISP Project* - total: *1044* elements
+Category: *actor* - source: *MISP Project* - total: *1145* elements
 
 [[HTML](https://www.misp-galaxy.org/threat-actor)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/threat-actor.json)]
 
@@ -908,6 +1040,14 @@ Category: *Technique* - source: *https://app-api.tidalcyber.com/api/v1/technique
 
 [[HTML](https://www.misp-galaxy.org/tidal-technique)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/tidal-technique.json)]
 
+## TLCTC - Top Level Cyber Threat Clusters
+
+[TLCTC - Top Level Cyber Threat Clusters](https://www.misp-galaxy.org/tlctc) - TLCTC (Top Level Cyber Threat Clusters) is a cause-oriented cyber threat framework: exactly ten non-overlapping clusters, each defined by the generic vulnerability an attacker exploits rather than by the outcome of the attack. Attach every cluster whose generic vulnerability was exploited at a successful step of the attack path. Attempted or blocked steps carry no cluster, nor do system failures, errors in use, or actions within rights an accountable grantor conferred (abuse of rights): those are operational risk. Clusters follow TLCTC v2.8. Each cluster is related to the MITRE ATT&CK Enterprise v20 techniques whose TLCTC mapping names it, as the sole classification, as one alternative, or as a step of a sequence. A link says the cluster appears in that mapping, not that every use of the technique exploits it: classify each step of the observed path (for example, acquiring a credential and using it are separate steps, and only the use is #4 Identity Theft). The full mapping with its rationale is at https://www.tlctc.net/tlctc-mitre-enterprise.html.
+
+Category: *threat-cluster* - source: *https://github.com/Barnes70/TLCTC* - total: *10* elements
+
+[[HTML](https://www.misp-galaxy.org/tlctc)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/tlctc.json)]
+
 ## Threat Matrix for storage services
 
 [Threat Matrix for storage services](https://www.misp-galaxy.org/tmss) - Microsoft Defender for Cloud threat matrix for storage services contains attack tactics, techniques and mitigations relevant storage services delivered by cloud providers.
@@ -920,7 +1060,7 @@ Category: *tmss* - source: *https://github.com/microsoft/Threat-matrix-for-stora
 
 [Tool](https://www.misp-galaxy.org/tool) - threat-actor-tools is an enumeration of tools used by adversaries. The list includes malware but also common software regularly used by the adversaries.
 
-Category: *tool* - source: *MISP Project* - total: *620* elements
+Category: *tool* - source: *MISP Project* - total: *673* elements
 
 [[HTML](https://www.misp-galaxy.org/tool)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/tool.json)]
 
@@ -928,7 +1068,7 @@ Category: *tool* - source: *MISP Project* - total: *620* elements
 
 [UAVs/UCAVs](https://www.misp-galaxy.org/uavs) - OSINT Database of Unmanned Combat Aerial Vehicle
 
-Category: *Military equipment* - source: *OSINT* - total: *1173* elements
+Category: *Military equipment* - source: *OSINT* - total: *1216* elements
 
 [[HTML](https://www.misp-galaxy.org/uavs)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/uavs.json)]
 
@@ -952,7 +1092,7 @@ Category: *framework* - source: *https://github.com/vz-risk/veris* - total: *220
 
 [Wiper](https://www.misp-galaxy.org/wiper) - Wiper malware is an enumeration of destructive malware families designed to delete, overwrite, or otherwise irreversibly damage files and systems on compromised infrastructure.
 
-Category: *tool* - source: *MISP Project* - total: *25* elements
+Category: *tool* - source: *MISP Project* - total: *24* elements
 
 [[HTML](https://www.misp-galaxy.org/wiper)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/wiper.json)]
 

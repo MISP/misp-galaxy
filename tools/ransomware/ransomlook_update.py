@@ -1,6 +1,6 @@
 import requests
 import json
-import time
+from tempfile import NamedTemporaryFile
 import uuid
 import re
 from pathlib import Path
@@ -143,17 +143,16 @@ print(created)
 
 print("\nTotal modified :" + str(len(updated) + len(created)))
 
-ransom_galaxy['version'] = ransom_galaxy['version'] + 1
-
-tojson = json.dumps(ransom_galaxy, indent=2, ensure_ascii=False)
-
-# Serialise to a temp file next to the target and replace it only once the
-# write has completed. `ransompath.open("w+")` truncated clusters/ransomware.json
-# before writing a byte, and without an explicit encoding the ensure_ascii=False
-# payload raises UnicodeEncodeError under a non-UTF-8 locale -- destroying the
-# cluster with no recovery path.
-tmppath = ransompath.with_suffix(".json.tmp")
-with tmppath.open("w", encoding="utf-8") as ransomware_galaxy:
-    ransomware_galaxy.write(tojson)
-    ransomware_galaxy.write("\n")  # match jq_all_the_things.sh formatting
-tmppath.replace(ransompath)
+# Write beside the target so replacement is atomic, even with concurrent runs.
+ransom_galaxy['version'] += 1
+output = NamedTemporaryFile(mode="w", encoding="utf-8", dir=ransompath.parent,
+                            prefix=".ransomware-", delete=False)
+temporary = Path(output.name)
+try:
+    with output:
+        json.dump(ransom_galaxy, output, indent=2, ensure_ascii=False, sort_keys=True)
+        output.write("\n")
+    temporary.chmod(ransompath.stat().st_mode & 0o777)
+    temporary.replace(ransompath)
+finally:
+    temporary.unlink(missing_ok=True)
