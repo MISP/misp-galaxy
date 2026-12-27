@@ -103,10 +103,23 @@ Only the two relationship graph templates load Pivotick. The files under
 `pivotick@3.1.0` npm package. To update them, copy `dist/pivotick.iife.js`
 as `pivotick.min.js`, `dist/pivotick.css` as `pivotick.min.css`, and `LICENSE`.
 
-On galaxy pages, the table of contents shares the navigation sidebar.
-Matrices wrap to fit the screen. Each phase shows its cluster count and
-has a scrollable list of links. Select the cluster count above the galaxy
-description to skip the matrix and go to the first cluster.
+### Galaxy matrices
+
+Galaxies marked **Matrix** in the directory have a **View matrix** link.
+Columns follow the galaxy's `kill_chain_order`. Each header shows the number
+of clusters in that phase. The bar below it compares the count with the
+largest phase in the same matrix. Hover over a cluster or focus its link
+to highlight every phase it belongs to. Select it to open the cluster entry.
+
+Use the arrows to scroll across phases or select **Wrap columns** to fit
+the screen. For galaxies with several matrices, choose one from the
+**Matrix** menu and copy the URL to share it. Without JavaScript, the page
+shows all matrices in order. The cluster count above the galaxy description
+links directly to the first cluster.
+
+Membership comes from each cluster's `meta.kill_chain`. In a single-matrix
+tactic galaxy such as SPARTA Tactics, entries without that field use
+`meta.shortname` when it exactly matches a phase.
 
 The light and dark palettes and typography follow the
 [MISP Book stylesheet](https://github.com/MISP/misp-book/blob/main/assets/misp.scss).
@@ -117,6 +130,9 @@ The `build.sh` script checks installed packages vs `requirements.txt`, runs the 
 ```bash
 bash build.sh
 ```
+
+Maintainers can opt in to [threat actor cards](#threat-actor-cards) with
+`bash build.sh --with-threat-actor-cards`. Both commands deploy the site.
 
 Deployment via `rsync` requires access to the target host. For a local build,
 run the generation and build commands above.
@@ -133,3 +149,25 @@ run the generation and build commands above.
 - If `mkdocs` is not found, ensure your venv is activated and `mkdocs` is installed: `pip install -r requirements.txt`.
 - If content seems outdated, re-run: `python3 generator.py` before `mkdocs serve` or `mkdocs build`.
 - If plugin errors occur, verify plugin versions match `requirements.txt` and reinstall.
+
+## Threat actor cards
+
+Cards are disabled by default. To include them, run these commands from
+`tools/mkdocs` each time you regenerate the site.
+
+```sh
+python3 generator.py --with-threat-actor-cards
+cd site
+mkdocs build
+```
+
+This adds a searchable gallery at `/threat-actor/cards/` and links from
+`/threat-actor/` to each illustrated entry's SVG. The generator only uses
+[cached portraits](../threat-actor-cards/README.md). Actors without portraits
+still get their regular entries. The gallery loads images lazily. Its links
+work without JavaScript, and its filter supports names, aliases, countries
+and UUIDs.
+
+To disable cards again, run `python3 generator.py` without the flag and
+rebuild with `mkdocs build`. This removes the generated gallery and card
+links. The standalone deck and portrait cache remain available.

@@ -76,9 +76,17 @@ Category: *firearm* - source: *https://ammo.com/* - total: *409* elements
 
 [Android](https://www.misp-galaxy.org/android) - Android malware galaxy based on multiple open sources.
 
-Category: *tool* - source: *Open Sources* - total: *489* elements
+Category: *tool* - source: *Open Sources* - total: *490* elements
 
 [[HTML](https://www.misp-galaxy.org/android)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/android.json)]
+
+## Agentic Offensive Framework (AOF)
+
+[Agentic Offensive Framework (AOF)](https://www.misp-galaxy.org/aof) - Frameworks and related AI agents identified in security assessments, research and incident reports. A tag identifies software and does not establish malicious use.
+
+Category: *tool* - source: *MISP Project, offensive.agency with data by ONYPHE (CC BY 4.0), D4 Project Plum Antibodies, Google Threat Intelligence Group, research papers and vendor publications* - total: *142* elements
+
+[[HTML](https://www.misp-galaxy.org/aof)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/aof.json)]
 
 ## Azure Threat Research Matrix
 
@@ -132,7 +140,7 @@ Category: *user-tie* - source: *https://www.cisotradecraft.com/bitns* - total: *
 
 [Botnet](https://www.misp-galaxy.org/botnet) - Botnet galaxy.
 
-Category: *tool* - source: *MISP Project* - total: *149* elements
+Category: *tool* - source: *MISP Project* - total: *151* elements
 
 [[HTML](https://www.misp-galaxy.org/botnet)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/botnet.json)]
 
@@ -436,7 +444,7 @@ Category: *asset* - source: *https://github.com/mitre/cti* - total: *18* element
 
 [MITRE ATLAS Techniques](https://www.misp-galaxy.org/mitre-atlas-attack-pattern) - Techniques from MITRE ATLAS (Adversarial Threat Landscape for Artificial-Intelligence Systems).
 
-Category: *attack-pattern* - source: *https://github.com/mitre-atlas/atlas-data* - total: *197* elements
+Category: *attack-pattern* - source: *https://github.com/mitre-atlas/atlas-data* - total: *235* elements
 
 [[HTML](https://www.misp-galaxy.org/mitre-atlas-attack-pattern)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/mitre-atlas-attack-pattern.json)]
 
@@ -444,7 +452,7 @@ Category: *attack-pattern* - source: *https://github.com/mitre-atlas/atlas-data*
 
 [MITRE ATLAS Case Studies](https://www.misp-galaxy.org/mitre-atlas-case-study) - Case studies from MITRE ATLAS (Adversarial Threat Landscape for Artificial-Intelligence Systems): real-world incidents and red team exercises against AI systems.
 
-Category: *actor* - source: *https://github.com/mitre-atlas/atlas-data* - total: *72* elements
+Category: *actor* - source: *https://github.com/mitre-atlas/atlas-data* - total: *85* elements
 
 [[HTML](https://www.misp-galaxy.org/mitre-atlas-case-study)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/mitre-atlas-case-study.json)]
 
@@ -452,7 +460,7 @@ Category: *actor* - source: *https://github.com/mitre-atlas/atlas-data* - total:
 
 [MITRE ATLAS Mitigations](https://www.misp-galaxy.org/mitre-atlas-course-of-action) - Mitigations from MITRE ATLAS (Adversarial Threat Landscape for Artificial-Intelligence Systems).
 
-Category: *course-of-action* - source: *https://github.com/mitre-atlas/atlas-data* - total: *39* elements
+Category: *course-of-action* - source: *https://github.com/mitre-atlas/atlas-data* - total: *44* elements
 
 [[HTML](https://www.misp-galaxy.org/mitre-atlas-course-of-action)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/mitre-atlas-course-of-action.json)]
 
@@ -724,7 +732,7 @@ Category: *meta* - source: *Project documentation* - total: *8* elements
 
 [SCOR Attack Paths](https://www.misp-galaxy.org/scor-attack-paths) - Informative galaxy: known attack paths through converged platforms. Every value uses the TEN form AN-ATT-Attack Path; individual paths are distinguished by meta.display_name and uuid. Each path describes initial access, lateral movement, and intended target (meta.initial-access, meta.lateral-movement, meta.intended-target), and lists the TENs it typically exploits in meta.toe-candidates (TOE reference notes in full TEN form). Relationships to TENs (the actual TOE relationship), Detection Signatures, and Resilience Measures are created by analysts in MISP, not precalculated here.
 
-Category: *attack-pattern* - source: *Open sources curated by the SCOR steward.* - total: *8* elements
+Category: *attack-pattern* - source: *Open sources curated by the SCOR steward.* - total: *9* elements
 
 [[HTML](https://www.misp-galaxy.org/scor-attack-paths)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/scor-attack-paths.json)]
 
@@ -732,7 +740,7 @@ Category: *attack-pattern* - source: *Open sources curated by the SCOR steward.*
 
 [SCOR Detection Signatures](https://www.misp-galaxy.org/scor-detection-signatures) - Reference vocabulary for SCOR AN-DET values. Every value uses the TEN form AN-DET-Detection Signature; individual signatures are distinguished by meta.display_name and uuid. Each signature is expressed as a full RootA (roota.io) rule embedded in meta.roota and carries a mandatory METEORSTORM layer mapping (meta.pce, meta.seg, meta.svc, meta.ast), each a METEORSTORM TAG value or NA. TDM relationships to TEN clusters are created by analysts in MISP, not precalculated here.
 
-Category: *scor* - source: *https://misp-galaxy.org/scor-detection-signatures/* - total: *1* elements
+Category: *scor* - source: *https://misp-galaxy.org/scor-detection-signatures/* - total: *2* elements
 
 [[HTML](https://www.misp-galaxy.org/scor-detection-signatures)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/scor-detection-signatures.json)]
 
@@ -980,7 +988,7 @@ Category: *threat-actor* - source: *https://www.publicsafety.gc.ca/cnt/_xml/lstd
 
 [Threat Actor](https://www.misp-galaxy.org/threat-actor) - Known or estimated adversary groups targeting organizations and employees. Adversary groups are regularly confused with their initial operation or campaign. threat-actor-classification meta can be used to clarify the understanding of the threat-actor if also considered as operation, campaign or activity group.
 
-Category: *actor* - source: *MISP Project* - total: *1141* elements
+Category: *actor* - source: *MISP Project* - total: *1145* elements
 
 [[HTML](https://www.misp-galaxy.org/threat-actor)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/threat-actor.json)]
 
@@ -1052,7 +1060,7 @@ Category: *tmss* - source: *https://github.com/microsoft/Threat-matrix-for-stora
 
 [Tool](https://www.misp-galaxy.org/tool) - threat-actor-tools is an enumeration of tools used by adversaries. The list includes malware but also common software regularly used by the adversaries.
 
-Category: *tool* - source: *MISP Project* - total: *670* elements
+Category: *tool* - source: *MISP Project* - total: *673* elements
 
 [[HTML](https://www.misp-galaxy.org/tool)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/tool.json)]
 
@@ -1084,7 +1092,7 @@ Category: *framework* - source: *https://github.com/vz-risk/veris* - total: *220
 
 [Wiper](https://www.misp-galaxy.org/wiper) - Wiper malware is an enumeration of destructive malware families designed to delete, overwrite, or otherwise irreversibly damage files and systems on compromised infrastructure.
 
-Category: *tool* - source: *MISP Project* - total: *25* elements
+Category: *tool* - source: *MISP Project* - total: *24* elements
 
 [[HTML](https://www.misp-galaxy.org/wiper)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/wiper.json)]
 

@@ -25469,13 +25469,25 @@
       "value": "PixelLeaks"
     },
     {
-      "description": "Gorbag is a Russia-aligned threat actor active since at least February 2025 that targets Ukrainian organizations, including law enforcement, justice entities, frontline administrations, defense organizations, and a transportation hub for foreign military aid. It collects credentials, VPN configurations, documents, and .zs2 electronic signature keys in a single pass, including from mapped drives and removable media, before deleting its malware. ESET assesses that Gorbag may act as an initial access broker, passing stolen credentials to other Russia-aligned actors.",
+      "description": "Russia-aligned cyberespionage group named and reported by ESET, active since at least February 2025 and focused exclusively on Ukrainian targets: law enforcement and justice entities (about a quarter of victims), local administrations near the front line (another quarter), the defense sector, and a major transportation hub for foreign military aid. Initial access relies on spearphishing with government-themed lures (administrative fines, taxes), sometimes sent from compromised Ukrainian government mailboxes: macro-enabled Excel attachments in 2025, then from early 2026 RAR archives exploiting the WinRAR path traversal CVE-2025-8088, which drop a decoy PDF, a PowerShell loader and a Startup-folder LNK for persistence. The toolset is small and built for one-pass collection rather than long-term access: Prime ReverseShell, a PowerShell reverse shell, and BeautyStealer, a C++ browser-data and file stealer that exfiltrates to Telegram or a FastAPI C2 and then deletes itself. The group collects credentials, VPN configurations, documents and .zs2 electronic signature keys, including from mapped drives and removable media. ESET assesses that Gorbag may act as an initial access broker, passing stolen credentials to other Russia-aligned actors. ESET notes that CERT-UA attributes GIFTEDCROOK to UAC-0226. The Hacker News reports overlaps with UAC-0226 and Trend Micro's SHADOW-EARTH-066. These overlaps do not establish that the three labels identify the same group.",
       "meta": {
         "country": "RU",
+        "date": "October 2026.",
         "refs": [
-          "https://www.welivesecurity.com/en/eset-research/gorbag-orcs-border-harvesting-intelligence-ukraine/#new_tab"
+          "https://www.welivesecurity.com/en/eset-research/gorbag-orcs-border-harvesting-intelligence-ukraine/",
+          "https://thehackernews.com/2026/11/russia-aligned-gorbag-hackers-exploit.html",
+          "https://therecord.media/russia-linked-cyber-spies-target-ukraine-war-support"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "41522eb4-1e34-42d2-be13-69baf0574e09",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        }
+      ],
       "uuid": "f07ba380-bd12-4c44-a4b2-238db4249465",
       "value": "Gorbag"
     },
@@ -25943,7 +25955,59 @@
       ],
       "uuid": "5348be3b-b3ef-42e4-bd25-b4839decf905",
       "value": "UAC-0188"
+    },
+    {
+      "description": "Financially motivated, Russian-speaking cybercriminal group active since at least 2016, also tracked as Fluffy Wolf, targeting mainly Russian organizations and, in 2026, also Belarus and Kazakhstan. As relayed by The Record and The Hacker News, citing reports from BI.ZONE, F6 and Kaspersky, it gains initial access through phishing emails with attachments disguised as financial or accounting documents, relying on a network of phishing domains imitating financial and accounting services and on servers abroad. Its toolset combines off-the-shelf malware (MetaStealer, PureCrypter, PureLogs Stealer, WarZone RAT, XMRig, BurnsRAT, PureHVNC, PureRAT, Pay2Key, PowerLoader), legitimate remote access software such as Remote Utilities, and, per Kaspersky, a Golang backdoor executing arbitrary commands. Kaspersky recorded over 100 attempted attacks between January and September 2026, mostly against metallurgical companies, raw material and industrial suppliers and government agencies. In November 2026 the Russian Ministry of Internal Affairs announced the arrest of three suspected members and the dismantling of the group's infrastructure, with Kaspersky's assistance, citing a September 2025 theft of 660,000 rubles from a company's bank account. The original BI.ZONE, F6 and Kaspersky reports were not reviewed for this entry.",
+      "meta": {
+        "date": "November 2026.",
+        "refs": [
+          "https://therecord.media/russia-dismantles-vasygrek-infrastructure-detains-three",
+          "https://thehackernews.com/2026/11/russian-police-arrest-3-suspected.html"
+        ],
+        "synonyms": [
+          "Fluffy Wolf"
+        ]
+      },
+      "uuid": "4f330f14-6553-4177-b040-27fcacb0a7e8",
+      "value": "VasyGrek"
+    },
+    {
+      "description": "GTG-2002 is a cybercriminal actor that used Anthropic's Claude Code to run a scaled data theft and extortion operation, which Anthropic described as \"vibe hacking\". Anthropic reported that the operation may have affected at least 17 organizations across government, healthcare, emergency services, and religious institutions. The actor stored its preferred tactics in a CLAUDE.md file and had Claude Code automate reconnaissance, credential harvesting, network penetration, and the creation of obfuscated versions of the Chisel tunneling tool. Instead of encrypting systems, GTG-2002 threatened to publish stolen data, using Claude to analyze victims' financial data and generate tailored HTML ransom notes demanding $75,000 to $500,000 in Bitcoin.",
+      "meta": {
+        "refs": [
+          "https://www-cdn.anthropic.com/b2a76c6f6992465c09a6f2fce282f6c0cea8c200.pdf"
+        ]
+      },
+      "uuid": "3e77cffc-8041-483f-acff-c28698f0331b",
+      "value": "GTG-2002"
+    },
+    {
+      "description": "GTG-5004 is a UK-based threat actor that used Anthropic's Claude to develop, market, and distribute ransomware as part of a Ransomware-as-a-Service (RaaS) operation. Active since at least January 2025 on dark web forums including Dread, CryptBB, and Nulled, the actor advertised products priced from $400 to $1,200, including an $800 RaaS kit with a PHP console and command-and-control tools. The ransomware uses ChaCha20 encryption with RSA key management, EDR evasion through direct syscalls (FreshyCalls and RecycledGate), and shadow copy deletion. Anthropic assessed that the actor appeared unable to implement or troubleshoot these components without AI assistance.",
+      "meta": {
+        "country": "GB",
+        "refs": [
+          "https://www-cdn.anthropic.com/b2a76c6f6992465c09a6f2fce282f6c0cea8c200.pdf"
+        ]
+      },
+      "uuid": "488356ae-4d96-4c3c-958e-2216849f62f6",
+      "value": "GTG-5004"
+    },
+    {
+      "description": "Curious Worm is a data theft and extortion group. In its November 16, 2026 report, PacketWatch found that eight of the ten organizations listed on the group's leak site were in healthcare. The other two were in chemical manufacturing and legal services. The group impersonates IT help desk staff in Microsoft Teams calls to gain initial access. PacketWatch observed abuse of remote access software, credential theft, privilege escalation and data exfiltration. It did not observe the group deploying file-encrypting ransomware in the incidents it investigated.",
+      "meta": {
+        "refs": [
+          "https://packetwatch.com/resources/threat-intel/cyber-threat-intelligence-report-11-16-2026",
+          "https://socradar.io/data-breach/interdent-curious-worm/",
+          "https://www.watchguard.com/wgrd-security-hub/ransomware-tracker/curious-worm"
+        ],
+        "synonyms": [
+          "CuriousWorm",
+          "The Curious Worm"
+        ]
+      },
+      "uuid": "da8bc6bf-4a7f-462f-bd33-0493b4827d82",
+      "value": "Curious Worm"
     }
   ],
-  "version": 365
+  "version": 368
 }

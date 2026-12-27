@@ -26,6 +26,7 @@ def test_vulnerabilities_exploited_accepts_variable_length_cve_ids():
     ["CVE-2024-123"],
     ["cve-2024-1234"],
     ["CVE-2024-1234 extra"],
+    ["CVE-2024-1234\n"],
 ])
 def test_vulnerabilities_exploited_rejects_invalid_values(invalid):
     meta = {"vulnerabilities-exploited": invalid}

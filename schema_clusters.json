@@ -124,7 +124,10 @@
                 "uniqueItems": true,
                 "items": {
                   "type": "string",
-                  "pattern": "^CVE-[0-9]{4}-[0-9]{4,}$"
+                  "pattern": "^CVE-[0-9]{4}-[0-9]{4,}$",
+                  "not": {
+                    "pattern": "\\s"
+                  }
                 }
               },
               "status": {
