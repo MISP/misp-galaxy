@@ -19,12 +19,13 @@
 #    along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 
-import pdfplumber
-import requests
 import json
 import tempfile
-from pathlib import Path
 import uuid
+from pathlib import Path
+
+import pdfplumber
+import requests
 
 if __package__:
     from .generator_output import write_output

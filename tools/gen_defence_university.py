@@ -1,14 +1,17 @@
 #!/usr/bin/python3
-import requests
 import json
+import uuid
 from pathlib import Path
+
+import bs4
+import requests
+from bs4 import BeautifulSoup
+
 if __package__:
     from .generator_output import write_output
 else:
     from generator_output import write_output
-from bs4 import BeautifulSoup
-import bs4
-import uuid
+
 
 # This tool is part of the MISP core project and released under the GNU Affero
 # General Public License v3.0
@@ -221,7 +224,7 @@ def _gen_galaxy(scrape, committed_uuids=None):
     }
 
     for uni in scrape:
-        new_template = template = {
+        new_template = {
             "description": "",
             "meta": {
                 "refs": []

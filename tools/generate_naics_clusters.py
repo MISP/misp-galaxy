@@ -7,14 +7,15 @@
 #Note 2 : The generated file needs to pass the jq_all_the_thigs.sh script to be in the corresponding information
 #Note 3 : New uuids are generated on every run (fixed)
 
-import json
+import csv
+import uuid
 from pathlib import Path
+
 if __package__:
     from .generator_output import write_output
 else:
     from generator_output import write_output
-import csv
-import uuid
+
 
 galaxy={}
 galaxy['description']="The North American Industry Classification System or NAICS is a classification of business establishments by type of economic activity (the process of production)."
