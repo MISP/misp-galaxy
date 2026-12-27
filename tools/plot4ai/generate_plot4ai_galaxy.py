@@ -12,11 +12,10 @@ import json
 import re
 import sys
 import uuid
-import sys as _sys
 from pathlib import Path
 
-_sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from galaxy_uuid import UuidAssigner, load_committed_cluster  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from galaxy_uuid import UuidAssigner, load_committed_cluster, check_unique_uuids, update_version  # noqa: E402
 from typing import Any
 from urllib.request import urlopen
 
@@ -208,7 +207,7 @@ def build_cluster(deck: list[dict[str, Any]], cluster_path: Path | None = None) 
         entry: dict[str, Any] = {
             "description": description,
             "meta": meta,
-            "uuid": assigner.for_value(value, seed=("card", label)),
+            "uuid": assigner.for_value(value, seed=("card", value)),
             "value": value,
         }
         related = RELATED_BY_LABEL.get(label)
@@ -229,6 +228,7 @@ def build_cluster(deck: list[dict[str, Any]], cluster_path: Path | None = None) 
 
 
 def write_json(path: Path, data: dict[str, Any]) -> None:
+    update_version(data, load_committed_cluster(path))
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(data, indent=2, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
 
@@ -257,8 +257,10 @@ def main() -> int:
 
     galaxy_path = args.output_dir / "galaxies" / f"{TYPE}.json"
     cluster_path = args.output_dir / "clusters" / f"{TYPE}.json"
+    cluster = build_cluster(deck, cluster_path)
+    check_unique_uuids(cluster["values"])
     write_json(galaxy_path, build_galaxy())
-    write_json(cluster_path, build_cluster(deck, cluster_path))
+    write_json(cluster_path, cluster)
     if args.validate:
         validate(cluster_path, galaxy_path, args.output_dir)
     print(f"Wrote {galaxy_path}")

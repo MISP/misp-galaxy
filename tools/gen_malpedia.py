@@ -1,11 +1,14 @@
 import os
 import json
-import sys
+from pathlib import Path
 import fnmatch
 import uuid
 import inspect
 
-from galaxy_uuid import UuidAssigner, load_committed_cluster
+if __package__:
+    from .galaxy_uuid import UuidAssigner, load_committed_cluster, check_unique_uuids, update_version
+else:
+    from galaxy_uuid import UuidAssigner, load_committed_cluster, check_unique_uuids, update_version
 
 class ObjectEncoder(json.JSONEncoder):
 
@@ -35,7 +38,7 @@ class ObjectEncoder(json.JSONEncoder):
 # inbound reference. Derive from the family name instead, and reuse whatever
 # is already committed.
 UUID_NAMESPACE = uuid.uuid5(uuid.NAMESPACE_URL, 'https://malpedia.caad.fkie.fraunhofer.de/')
-CLUSTER_PATH = '../clusters/malpedia.json'
+CLUSTER_PATH = Path(__file__).resolve().parents[1] / 'clusters/malpedia.json'
 ASSIGNER = UuidAssigner(UUID_NAMESPACE, load_committed_cluster(CLUSTER_PATH))
 
 
@@ -54,6 +57,7 @@ class Malpedia(object):
     def get_files(self, folder_path):
         galaxies = []
         for root, dirnames, filenames in os.walk(folder_path):
+            dirnames.sort()
             for filename in sorted(fnmatch.filter(filenames, '*.json')):
                 with open(os.path.join(root, filename), 'r') as f:
                     json_dict = json.loads(
@@ -87,5 +91,9 @@ a = Malpedia(authors=['Daniel Plohmann', 'Andrea Garavaglia', 'Davide Arcuri'],
     folder_path=os.environ['malpedia_path'], # this require cloned malpedia repository
     version=1) 
 
-with open('../clusters/malpedia.json', 'w') as fp:
-    json.dump(a, fp, cls=ObjectEncoder, indent=4)
+data = json.loads(json.dumps(a, cls=ObjectEncoder))
+if not data["values"]:
+    raise ValueError("No malware families found")
+check_unique_uuids(data["values"])
+update_version(data, load_committed_cluster(CLUSTER_PATH))
+CLUSTER_PATH.write_text(json.dumps(data, sort_keys=True, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
