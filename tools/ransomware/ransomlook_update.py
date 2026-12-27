@@ -1,15 +1,14 @@
 import requests
 import json
-import time
+from tempfile import NamedTemporaryFile
 import uuid
 import re
 from pathlib import Path
 
 # open clusters/ransomware
 ransompath = Path(__file__).parent.parent.parent / 'clusters' / 'ransomware.json'
-ransomware_galaxy = ransompath.open("r")
-ransom_galaxy = json.load(ransomware_galaxy)
-ransomware_galaxy.close()
+with ransompath.open("r", encoding="utf-8") as ransomware_galaxy:
+    ransom_galaxy = json.load(ransomware_galaxy)
 
 # get groups names from ransomlook
 ransomlook_groups = requests.get("https://www.ransomlook.io/api/groups")
@@ -144,9 +143,16 @@ print(created)
 
 print("\nTotal modified :" + str(len(updated) + len(created)))
 
-ransom_galaxy['version'] = ransom_galaxy['version'] + 1
-
-tojson = json.dumps(ransom_galaxy, indent=2, ensure_ascii=False)
-ransomware_galaxy = ransompath.open("w+")
-ransomware_galaxy.write(tojson)
-ransomware_galaxy.close()
+# Write beside the target so replacement is atomic, even with concurrent runs.
+ransom_galaxy['version'] += 1
+output = NamedTemporaryFile(mode="w", encoding="utf-8", dir=ransompath.parent,
+                            prefix=".ransomware-", delete=False)
+temporary = Path(output.name)
+try:
+    with output:
+        json.dump(ransom_galaxy, output, indent=2, ensure_ascii=False, sort_keys=True)
+        output.write("\n")
+    temporary.chmod(ransompath.stat().st_mode & 0o777)
+    temporary.replace(ransompath)
+finally:
+    temporary.unlink(missing_ok=True)
