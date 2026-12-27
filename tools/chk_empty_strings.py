@@ -21,4 +21,10 @@ if __name__ == '__main__':
                         print("Empty string found in Cluster %r: values/%s/meta/%s"
                               "" % (clustername, name, key),
                               file=sys.stderr)
+            for relation in entry.get('related', []):
+                if not relation.get('dest-uuid'):
+                    retval = 1
+                    print("Empty dest-uuid found in Cluster %r: values/%s/related"
+                          "" % (clustername, name),
+                          file=sys.stderr)
     sys.exit(retval)

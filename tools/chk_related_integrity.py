@@ -39,37 +39,21 @@ def _repo_root():
 def _iter_json(root, subdir, ref=None):
     """Yield (relative path, parsed document) for a directory, at `ref` or on disk."""
     if ref is None:
-        directory = os.path.join(root, subdir)
-        if not os.path.isdir(directory):
-            return
-        for name in sorted(os.listdir(directory)):
-            if not name.endswith(".json"):
-                continue
-            path = os.path.join(directory, name)
-            with open(path, encoding="utf-8") as f:
-                try:
-                    yield "%s/%s" % (subdir, name), json.load(f)
-                except ValueError as exc:
-                    raise SystemExit("%s: invalid JSON: %s" % (path, exc))
+        for directory, _, filenames in os.walk(os.path.join(root, subdir)):
+            for name in sorted(filenames):
+                if name.endswith(".json"):
+                    path = os.path.join(directory, name)
+                    with open(path, encoding="utf-8") as f:
+                        yield os.path.relpath(path, root), json.load(f)
         return
 
-    listing = subprocess.run(
-        ["git", "-C", root, "ls-tree", "--name-only", "%s:%s" % (ref, subdir)],
-        capture_output=True, text=True)
-    if listing.returncode != 0:
-        return
-    for name in sorted(listing.stdout.split()):
-        if not name.endswith(".json"):
-            continue
-        blob = subprocess.run(
-            ["git", "-C", root, "show", "%s:%s/%s" % (ref, subdir, name)],
-            capture_output=True, text=True)
-        if blob.returncode != 0:
-            continue
-        try:
-            yield "%s/%s" % (subdir, name), json.loads(blob.stdout)
-        except ValueError:
-            continue
+    listing = subprocess.check_output(
+        ["git", "-C", root, "ls-tree", "-r", "-z", "--name-only", ref, "--", subdir],
+        encoding="utf-8")
+    for path in listing.split("\0"):
+        if path.endswith(".json"):
+            blob = subprocess.check_output(["git", "-C", root, "show", f"{ref}:{path}"])
+            yield path, json.loads(blob)
 
 
 def collect(root, ref=None):
@@ -146,12 +130,9 @@ def main():
 
     try:
         _baseline_known, baseline = collect(root, args.baseline)
-    except SystemExit:
-        raise
-    except Exception as exc:  # noqa: BLE001 - baseline is best-effort
-        print("Could not read baseline %r (%s); checking every edge instead."
-              % (args.baseline, exc))
-        baseline = []
+    except (subprocess.CalledProcessError, ValueError) as exc:
+        print(f"Cannot read baseline {args.baseline!r}: {exc}", file=sys.stderr)
+        return 2
 
     previously = {(e[2], e[3]) for e in baseline}
     new = [e for e in current if (e[2], e[3]) not in previously]
