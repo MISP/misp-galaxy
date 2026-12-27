@@ -6,6 +6,7 @@ import json
 import re
 import uuid
 from collections import Counter, defaultdict
+from contextlib import ExitStack, contextmanager
 from datetime import datetime, timezone
 from itertools import chain
 from pathlib import Path
@@ -14,6 +15,7 @@ from urllib.parse import quote, unquote
 
 ROOT = Path(__file__).resolve().parents[2]
 CLUSTER = ROOT / "clusters" / "ransomware.json"
+THREAT_ACTORS = ROOT / "clusters" / "threat-actor.json"
 BASE = "https://www.ransomlook.io"
 GROUP_URL = BASE + "/group/"
 PREFIX = "ransomlook-"
@@ -392,11 +394,72 @@ def update_relationships(entries, records):
             del entry["related"]
 
 
-def update_cluster(cluster, groups):
+ACTOR_TAG = RELATION_TAG.format("threat-actor")
+
+
+def cited_pages(entry):
+    """Only explicit RansomLook group citations participate in the join."""
+    pages = entry.get("meta", {}).get(PREFIX + "reference", [])
+    if not isinstance(pages, list) or not all(isinstance(url, str) for url in pages):
+        raise ValueError("Expected a list of RansomLook references")
+    return {unquote(url).casefold() for url in pages if url.startswith(GROUP_URL)}
+
+
+def actor_pairs(ransomware, actors):
+    # A group's name on its own can also be the alias of an unrelated actor.
+    pages = {}
+    for entry in ransomware:
+        if entry.get("revoked"):
+            continue
+        refs = cited_pages(entry)
+        for name in entry.get("meta", {}).get(PREFIX + "group", []):
+            page = (GROUP_URL + name).casefold()
+            if page in refs and pages.setdefault(page, entry["uuid"]) != entry["uuid"]:
+                raise ValueError(f"Ambiguous RansomLook group page: {name}")
+    pairs = set()
+    for actor in actors:
+        if not actor.get("revoked"):
+            for page in cited_pages(actor) & pages.keys():
+                if pages[page] != actor["uuid"]:
+                    pairs.add((pages[page], actor["uuid"]))
+    return pairs
+
+
+def sync_actor_links(entries, targets):
+    """Replace only the updater's own cross-galaxy links, preserving curator edits."""
+    changed = False
+    for entry in entries:
+        previous = entry.get("related", [])
+        retained = [
+            edge for edge in previous if edge["type"] != "related-to" or edge.get("tags") != [ACTOR_TAG]
+        ]
+        existing = {edge["dest-uuid"] for edge in retained}
+        for target in sorted(targets.get(entry.get("uuid"), set()) - existing):
+            retained.append({"dest-uuid": target, "type": "related-to", "tags": [ACTOR_TAG]})
+        if retained != previous:
+            changed = True
+            if retained:
+                entry["related"] = retained
+            else:
+                del entry["related"]
+    return changed
+
+
+def update_actor_links(cluster, actors):
+    """Join complete local clusters, including groups absent from a partial replay."""
+    forward = defaultdict(set)
+    reverse = defaultdict(set)
+    for group_id, actor_id in actor_pairs(cluster["values"], actors["values"]):
+        forward[group_id].add(actor_id)
+        reverse[actor_id].add(group_id)
+    sync_actor_links(cluster["values"], forward)
+    return sync_actor_links(actors["values"], reverse)
+
+
+def refresh_groups(cluster, groups):
     if not isinstance(groups, dict) or not groups:
         raise ValueError("Expected a nonempty group snapshot")
     entries = cluster["values"]
-    original = json.dumps(entries, sort_keys=True)
     index = GroupIndex(entries)
     records = defaultdict(list)
     # Resolve names with explicit aliases before standalone names, even when
@@ -418,13 +481,32 @@ def update_cluster(cluster, groups):
         if entry.get("uuid") in records:
             enrich(entry, sorted(records[entry["uuid"]]))
     update_relationships(entries, records)
-    if original == json.dumps(entries, sort_keys=True):
-        return False
-    cluster["version"] += 1
-    return True
 
 
-def write_json(path, data):
+def update_galaxies(cluster, groups, actors):
+    # Compare after both relationship passes, which can reorder generated links.
+    original = json.dumps(cluster["values"], sort_keys=True)
+    if groups is not None:
+        refresh_groups(cluster, groups)
+    actors_changed = False
+    if actors is not None:
+        actors_changed = update_actor_links(cluster, actors)
+        if actors_changed:
+            actors["version"] += 1
+    changed = original != json.dumps(cluster["values"], sort_keys=True)
+    if changed:
+        cluster["version"] += 1
+    return changed, actors_changed
+
+
+def update_cluster(cluster, groups):
+    return update_galaxies(cluster, groups, None)[0]
+
+
+@contextmanager
+def stage_json(path, data):
+    """Finish serialization of all outputs before replacing any target."""
+
     output = NamedTemporaryFile(
         mode="w", encoding="utf-8", dir=path.parent, prefix=f".{path.stem}-", delete=False
     )
@@ -435,35 +517,74 @@ def write_json(path, data):
             output.write("\n")
         if path.exists():
             temporary.chmod(path.stat().st_mode & 0o777)
-        temporary.replace(path)
+        yield temporary
     finally:
         temporary.unlink(missing_ok=True)
 
 
-def main():
+def write_outputs(outputs):
+    with ExitStack() as stack:
+        staged = [(stack.enter_context(stage_json(path, data)), path) for path, data in outputs]
+        for temporary, target in staged:
+            temporary.replace(target)
+
+
+def parse_args():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cluster", type=Path, default=CLUSTER, help="Existing cluster to update")
+    parser.add_argument("--threat-actors", type=Path, help="Threat-actor cluster to link and update")
     parser.add_argument("--dry-run", action="store_true", help="Report changes without writing the cluster")
     source = parser.add_mutually_exclusive_group()
     source.add_argument(
         "--snapshot", type=Path, help="Read a public group snapshot instead of using the network"
     )
     source.add_argument("--save-snapshot", type=Path, help="Save public metadata for offline replays")
-    args = parser.parse_args()
-    if args.save_snapshot and args.save_snapshot.resolve() == args.cluster.resolve():
-        parser.error("Choose a separate path for the snapshot")
-    cluster = json.loads(args.cluster.read_text(encoding="utf-8"))
-    before = len(cluster["values"])
-    groups = json.loads(args.snapshot.read_text(encoding="utf-8")) if args.snapshot else fetch_groups()
-    changed = update_cluster(cluster, groups)
-    if args.save_snapshot:
-        write_json(args.save_snapshot, groups)
-    if changed and not args.dry_run:
-        write_json(args.cluster, cluster)
-    print(
-        f"{len(groups)} groups, {len(cluster['values']) - before} new entries, "
-        f"version {cluster['version']}, changed={changed}"
+    source.add_argument(
+        "--actor-links-only", action="store_true", help="Refresh links from local citations offline"
     )
+    args = parser.parse_args()
+    actor_path = args.threat_actors
+    if actor_path is None and args.cluster.resolve() == CLUSTER.resolve():
+        actor_path = THREAT_ACTORS
+    if args.actor_links_only and not actor_path:
+        parser.error("Use --threat-actors with a custom cluster for --actor-links-only")
+    paths = [path.resolve() for path in (args.cluster, actor_path, args.snapshot, args.save_snapshot) if path]
+    if len(set(paths)) != len(paths):
+        parser.error("Choose separate paths for clusters and the snapshot")
+    args.threat_actors = actor_path
+    return args
+
+
+def main():
+    args = parse_args()
+    actor_path = args.threat_actors
+    cluster = json.loads(args.cluster.read_text(encoding="utf-8"))
+    actors = json.loads(actor_path.read_text(encoding="utf-8")) if actor_path else None
+    if actors is not None:
+        if actors.get("type") != "threat-actor" or cluster.get("type") != "ransomware":
+            raise ValueError("Expected the ransomware and threat-actor clusters")
+        if not actors["values"] or not cluster["values"]:
+            raise ValueError("Cannot reconcile actor relationships against an empty cluster")
+    before = len(cluster["values"])
+    groups = None
+    if not args.actor_links_only:
+        groups = json.loads(args.snapshot.read_text(encoding="utf-8")) if args.snapshot else fetch_groups()
+        if groups is None:
+            raise ValueError("Expected a nonempty group snapshot")
+    changed, actors_changed = update_galaxies(cluster, groups, actors)
+    outputs = []
+    if args.save_snapshot:
+        outputs.append((args.save_snapshot, groups))
+    if changed and not args.dry_run:
+        outputs.append((args.cluster, cluster))
+    if actors_changed and not args.dry_run:
+        outputs.append((actor_path, actors))
+    write_outputs(outputs)
+    if groups is not None:
+        print(f"{len(groups)} groups, {len(cluster['values']) - before} new entries")
+    print(f"Ransomware version {cluster['version']}, changed={changed}")
+    if actors is not None:
+        print(f"Threat-actor version {actors['version']}, changed={actors_changed}")
 
 
 if __name__ == "__main__":

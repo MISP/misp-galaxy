@@ -155,7 +155,7 @@ def test_cli_replay(tmp_path, monkeypatch, cluster, updater):
     updater.main()
     output = target.read_bytes()
     assert json.loads(output)["values"][0]["meta"]["ransomlook-post-count"] == ["0"]
-    monkeypatch.setattr(updater, "write_json", Mock(side_effect=AssertionError))
+    monkeypatch.setattr(updater, "stage_json", Mock(side_effect=AssertionError))
     updater.main()
     assert target.read_bytes() == output
 
@@ -291,3 +291,92 @@ def test_shared_group_entry_never_links_to_itself(updater, cluster):
     updater.update_cluster(cluster, groups)
     assert len(cluster["values"]) == 1
     assert "related" not in cluster["values"][0]
+
+
+def actor_entry(*pages):
+    return {"value": "Reviewed", "uuid": "actor", "meta": {"ransomlook-reference": list(pages)}}
+
+
+def test_cross_galaxy_links_and_mixed_replay(updater, cluster):
+    page = updater.GROUP_URL
+    actor = actor_entry(page + "Sample%20Group", page + "Alias", page + "Sample%20Group")
+    actors = {"values": [actor], "version": 5}
+    cluster["values"] = [{"value": "Sample Group", "uuid": "item", "meta": {"synonyms": ["Alias"]}}]
+    groups = {
+        "Sample Group": {"mail": "test@example.org"},
+        "Alias": {"raas": False},
+        "Other": {"mail": "test@example.org"},
+    }
+    assert updater.update_galaxies(cluster, groups, actors) == (True, True)
+    first, other = cluster["values"]
+    assert {edge["dest-uuid"] for edge in first["related"]} == {"actor", other["uuid"]}
+    assert len(first["related"]) == 2
+    assert actor["related"] == [{"dest-uuid": "item", "type": "related-to", "tags": [updater.ACTOR_TAG]}]
+    assert updater.update_galaxies(cluster, groups, actors) == (False, False)
+    assert updater.update_galaxies(cluster, None, actors) == (False, False)
+    assert (cluster["version"], actors["version"]) == (2, 6)
+
+    actor["meta"]["ransomlook-reference"] = []
+    assert updater.update_galaxies(cluster, None, actors) == (True, True)
+    assert "related" not in actor
+    assert [edge["dest-uuid"] for edge in first["related"]] == [other["uuid"]]
+
+
+def test_actor_links_require_reviewed_group_pages(updater, cluster):
+    url = updater.GROUP_URL + "Shared"
+    actor = actor_entry(url + "-other", "https://example.org/group/Shared")
+    actor["meta"].update({"refs": [url], "synonyms": ["Shared"]})
+    actors = {"values": [actor], "version": 2}
+    updater.update_cluster(cluster, {"Shared": {"affiliates": "Reviewed"}})
+    assert updater.update_galaxies(cluster, None, actors) == (False, False)
+    actor["meta"]["ransomlook-reference"] = [url]
+    actor["revoked"] = True
+    assert updater.update_galaxies(cluster, None, actors) == (False, False)
+    actor["revoked"] = False
+    cluster["values"].append(dict(cluster["values"][0], uuid="second"))
+    with pytest.raises(ValueError, match="Ambiguous"):
+        updater.update_galaxies(cluster, None, actors)
+
+
+def test_actor_link_preserves_manual_edge_and_review_tags(updater, cluster):
+    actor = actor_entry(updater.GROUP_URL + "Group")
+    actors = {"values": [actor], "version": 5}
+    curated = {"type": "used-by", "dest-uuid": "actor", "tags": ["curated"]}
+    cluster["values"] = [{"value": "Group", "uuid": "group", "related": [curated.copy()]}]
+    updater.update_cluster(cluster, {"Group": {"raas": False}})
+    assert updater.update_galaxies(cluster, None, actors) == (False, True)
+    assert cluster["values"][0]["related"] == [curated]
+    actor["related"][0]["tags"].append("curated")
+    actor["meta"]["ransomlook-reference"].clear()
+    assert updater.update_galaxies(cluster, None, actors) == (False, False)
+    assert actor["related"][0]["tags"] == [updater.ACTOR_TAG, "curated"]
+
+
+def test_actor_links_only_and_second_file_failure(tmp_path, monkeypatch, updater, cluster):
+    cluster["type"] = "ransomware"
+    updater.update_cluster(cluster, {"Example": {"raas": True}})
+    actors = {"type": "threat-actor", "version": 1, "values": [actor_entry(updater.GROUP_URL + "Example")]}
+    first = tmp_path / "ransomware.json"
+    second = tmp_path / "threat-actor.json"
+    first.write_text(json.dumps(cluster))
+    second.write_text(json.dumps(actors))
+    args = ["update", "--actor-links-only", "--cluster", str(first), "--threat-actors", str(second)]
+    monkeypatch.setattr(updater, "fetch_groups", Mock(side_effect=AssertionError))
+    monkeypatch.setattr(sys, "argv", [*args, "--dry-run"])
+    updater.main()
+    assert json.loads(first.read_text()) == cluster and json.loads(second.read_text()) == actors
+    monkeypatch.setattr(sys, "argv", args)
+    with monkeypatch.context() as patch:
+        patch.setattr(json, "dump", Mock(side_effect=[None, OSError("disk full")]))
+        with pytest.raises(OSError):
+            updater.main()
+    assert set(tmp_path.iterdir()) == {first, second}
+    assert json.loads(first.read_text()) == cluster and json.loads(second.read_text()) == actors
+    updater.main()
+    assert json.loads(first.read_text())["values"][0]["related"][0]["dest-uuid"] == "actor"
+    assert json.loads(second.read_text())["version"] == 2
+    monkeypatch.setattr(updater, "stage_json", Mock(side_effect=AssertionError))
+    updater.main()
+    monkeypatch.setattr(sys, "argv", [*args[:-1], str(first)])
+    with pytest.raises(SystemExit):
+        updater.main()
