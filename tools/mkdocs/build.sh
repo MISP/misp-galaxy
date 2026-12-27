@@ -1,5 +1,11 @@
 #!/bin/bash
 
+for arg in "$@"; do
+    if [[ "$arg" == "-h" || "$arg" == "--help" ]]; then
+        exec python3 generator.py --help
+    fi
+done
+
 requirements_path="requirements.txt"
 
 pip freeze > installed.txt
@@ -15,7 +21,7 @@ fi
 
 rm installed.txt # Clean up
 
-python3 generator.py
+python3 generator.py "$@" || exit 1
 cd ./site/ || exit
-mkdocs build
+mkdocs build || exit 1
 rsync --include ".*" -avh --delete -rz --checksum site/ circl@cppz.circl.lu:/var/www/misp-galaxy.org

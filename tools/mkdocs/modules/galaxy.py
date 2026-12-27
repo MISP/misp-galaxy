@@ -1,6 +1,8 @@
 from modules.cluster import Cluster
-from utils.helper import name_to_section
+from modules.catalog import search_panel
+from html import escape
 from typing import List
+import json
 import os
 
 
@@ -12,13 +14,17 @@ class Galaxy:
         authors: List[str],
         description: str,
         kill_chain_order=None,
+        category="Other",
     ):
         self.galaxy_name = galaxy_name
         self.json_file_name = json_file_name
+        self.slug = json_file_name.removesuffix(".json")
+        self.category = category
         self.authors = authors
         self.description = description
         self.kill_chain_order = kill_chain_order or {}
 
+        self.cards = set()
         self.clusters = {}  # Maps uuid to Cluster objects
 
     def add_cluster(self, uuid, description, value, meta):
@@ -28,7 +34,7 @@ class Galaxy:
             )
 
     def write_entry(self, path):
-        galaxy_path = os.path.join(path, f"{self.json_file_name}".replace(".json", ""))
+        galaxy_path = os.path.join(path, self.slug)
         if not os.path.exists(galaxy_path):
             os.mkdir(galaxy_path)
         with open(os.path.join(galaxy_path, "index.md"), "w") as index:
@@ -39,6 +45,7 @@ class Galaxy:
         entry += self._create_metadata_entry()
         entry += self._create_title_entry()
         entry += self._create_description_entry()
+        entry += search_panel(scope=self.slug)
         entry += self._create_matrix_entry()
         entry += self._create_authors_entry()
         entry += self._create_clusters_entry()
@@ -47,19 +54,24 @@ class Galaxy:
     def _create_metadata_entry(self):
         entry = ""
         entry += "---\n"
-        entry += f"title: {self.galaxy_name}\n"
-        meta_description = self.description.replace('"', "-")
-        entry += f"description: {meta_description}\n"
+        entry += f"title: {json.dumps(self.galaxy_name, ensure_ascii=False)}\n"
+        entry += f"description: {json.dumps(self.description, ensure_ascii=False)}\n"
         entry += "---\n"
         return entry
 
     def _create_title_entry(self):
         entry = ""
-        entry += f"[Hide Navigation](#){{ .md-button #toggle-navigation }}\n"
-        entry += f"[Hide TOC](#){{ .md-button #toggle-toc }}\n"
-        entry += f"<div class=\"clearfix\"></div>\n"
-        entry += f"[Edit :material-pencil:](https://github.com/MISP/misp-galaxy/edit/main/clusters/{self.json_file_name}){{ .md-button }}\n"
-        entry += f"# {self.galaxy_name}\n"
+        entry += "[All galaxies](../index.md#browse-galaxies)\n\n"
+        entry += f"# {self.galaxy_name}\n\n"
+        count = f"{len(self.clusters):,} clusters"
+        if self.kill_chain_order and self.clusters:
+            count = f"[{count}](#cluster-{next(iter(self.clusters))})"
+        entry += f"{self.category} · {count} · "
+        if self.cards:
+            entry += f"[Browse {len(self.cards):,} illustrated cards](./cards/index.md) · "
+        if any(c.inbound_relationships or c.outbound_relationships for c in self.clusters.values()):
+            entry += f"[Explore relationships](../graph.md?galaxy={self.slug}) · "
+        entry += f"[Edit cluster data](https://github.com/MISP/misp-galaxy/edit/main/clusters/{self.json_file_name})\n\n"
         return entry
 
     def _create_description_entry(self):
@@ -79,15 +91,11 @@ class Galaxy:
                 entry += f"     |{author}|\n"
         return entry
 
-    def _create_matrix_entry(self):
-        if not self.kill_chain_order:
-            return ""
-
-        entry = "\n## Matrix view\n"
-        entry += "This view groups clusters by matrix phase for quicker navigation.\n\n"
-
-        mapped_clusters = {matrix: {phase: [] for phase in phases} for matrix, phases in self.kill_chain_order.items()}
-        seen_entries = {matrix: {phase: set() for phase in phases} for matrix, phases in self.kill_chain_order.items()}
+    def _matrix_clusters(self):
+        mapped_clusters = {
+            matrix: {phase: {} for phase in phases}
+            for matrix, phases in self.kill_chain_order.items()
+        }
 
         for cluster in self.clusters.values():
             if not isinstance(cluster.meta, dict):
@@ -101,44 +109,42 @@ class Galaxy:
                 if len(parts) < 2:
                     continue
 
-                if len(parts) >= 3:
-                    matrix = parts[-2]
-                    phase = parts[-1]
-                else:
-                    matrix = parts[0]
-                    phase = parts[1]
-
+                matrix, phase = parts[-2:]
                 if matrix not in mapped_clusters or phase not in mapped_clusters[matrix]:
                     continue
 
-                if cluster.uuid in seen_entries[matrix][phase]:
-                    continue
+                mapped_clusters[matrix][phase][cluster.uuid] = cluster
 
-                mapped_clusters[matrix][phase].append(cluster)
-                seen_entries[matrix][phase].add(cluster.uuid)
+        return mapped_clusters
 
-        for matrix, phases in self.kill_chain_order.items():
+    @staticmethod
+    def _matrix_phase(phase, clusters):
+        label = escape(phase) or "Unnamed phase"
+        links = "".join(
+            f'<li><a href="#cluster-{escape(cluster.uuid)}">{escape(cluster.value)}</a></li>\n'
+            for cluster in sorted(clusters.values(), key=lambda cluster: cluster.value.lower())
+        )
+        if links:
+            links = f'<ul aria-label="{label}" tabindex="0">\n{links}</ul>\n'
+        return (
+            '<div class="matrix-phase">\n'
+            f'<strong>{label} <span>{len(clusters)}</span></strong>\n'
+            f'{links}</div>\n'
+        )
+
+    def _create_matrix_entry(self):
+        if not self.kill_chain_order:
+            return ""
+
+        entry = "\n## Matrix view\n\n"
+        for matrix, phases in self._matrix_clusters().items():
             if len(self.kill_chain_order) > 1:
-                entry += f"### {matrix}\n\n"
+                entry += f"### {escape(matrix)}\n\n"
 
-            entry += f"| {' | '.join(phases)} |\n"
-            entry += f"| {' | '.join(['---'] * len(phases))} |\n"
-
-            row_cells = []
-            for phase in phases:
-                clusters = sorted(
-                    mapped_clusters[matrix][phase], key=lambda cluster: cluster.value.lower()
-                )
-                if not clusters:
-                    row_cells.append(" ")
-                    continue
-                links = [
-                    f"[{cluster.value}](#{name_to_section(cluster.value)})"
-                    for cluster in clusters
-                ]
-                row_cells.append("<br>".join(links))
-
-            entry += f"| {' | '.join(row_cells)} |\n\n"
+            entry += '<div class="galaxy-matrix">\n'
+            for phase, clusters in phases.items():
+                entry += self._matrix_phase(phase, clusters)
+            entry += "</div>\n\n"
 
         return entry
 
