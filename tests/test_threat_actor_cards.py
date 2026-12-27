@@ -1,5 +1,7 @@
 import importlib.util
 import json
+import subprocess
+import sys
 from io import BytesIO
 from pathlib import Path
 from urllib.error import HTTPError
@@ -85,6 +87,49 @@ def test_failed_generation_does_not_poison_cache(generator, tmp_path, monkeypatc
     with pytest.raises(ValueError):
         generator.fill_missing({FIRST: {"value": "Example"}}, tmp_path, 1)
     assert not list(tmp_path.iterdir())
+
+
+def test_mkdocs_cards_are_opt_in(tmp_path):
+    work = tmp_path / "tools/mkdocs"
+    docs = work / "site/docs"
+    docs.mkdir(parents=True)
+    for directory in ("clusters", "galaxies", "doc/images"):
+        (tmp_path / directory).mkdir(parents=True)
+    (tmp_path / "doc/images/misp-galaxy-logo.png").touch()
+    (tmp_path / "clusters/threat-actor.json").write_text(json.dumps({
+        "name": "Threat Actor", "authors": [], "description": "Example galaxy",
+        "values": [{"uuid": FIRST, "value": "APT28"}],
+    }))
+    command = [sys.executable, str(TOOLS / "mkdocs/generator.py")]
+    page = docs / "threat-actor/index.md"
+    gallery = page.parent / "cards"
+
+    subprocess.run(command, cwd=work, check=True)
+    default = page.read_text()
+    assert f'cluster-{FIRST}' in default
+    assert "cards/" not in default
+    assert not gallery.exists()
+
+    subprocess.run([*command, "--with-threat-actor-cards"], cwd=work, check=True)
+    assert "./cards/index.md" in page.read_text()
+    assert f"./cards/{FIRST}.svg" in page.read_text()
+    assert (gallery / f"{FIRST}.svg").is_file()
+    assert (gallery / "index.md").is_file()
+
+    subprocess.run(command, cwd=work, check=True)
+    assert page.read_text() == default
+    assert not gallery.exists()
+
+
+def test_gallery_cleanup_preserves_unrelated_files(generator, tmp_path):
+    from modules.cards import remove_gallery, write_gallery
+
+    write_gallery([{"uuid": FIRST, "value": "APT28"}], tmp_path)
+    gallery = tmp_path / "threat-actor/cards"
+    custom = gallery / "custom.svg"
+    custom.write_text("<svg/>")
+    remove_gallery(tmp_path)
+    assert list(gallery.iterdir()) == [custom]
 
 
 def test_gallery_links_and_cached_artwork(generator, tmp_path):

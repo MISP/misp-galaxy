@@ -37,7 +37,7 @@ The limit caps new requests per invocation. Both modes skip every existing JPEG,
 
 ## Website and sources
 
-The [MkDocs generator](../mkdocs/generator.py) and standalone tool share the [renderer](../mkdocs/modules/cards.py). A regular website build is offline for artwork and never changes the portrait cache. The full gallery lives at `/threat-actor/cards/`, with links from `/threat-actor/` and its actor entries. Missing art does not block publication of the cluster.
+The [MkDocs generator](../mkdocs/generator.py) and standalone tool share the [renderer](../mkdocs/modules/cards.py). Website cards are disabled by default. To [enable the gallery](../mkdocs/README.md#threat-actor-cards), run `python3 generator.py --with-threat-actor-cards` from `tools/mkdocs` before building MkDocs. This adds `/threat-actor/cards/` and links from the threat actor entries. Website builds leave the standalone deck and portrait cache untouched. Missing art does not block publication of the cluster.
 
 Attribution uses the galaxy country field. Focus uses the first CFR incident type or motive. When neither is available, attribution takes the full row. Names matching ATT&CK group IDs come from synonyms. Extra values are marked with a plus count. Descriptions are abbreviated. See the galaxy entry for references and full context.
 

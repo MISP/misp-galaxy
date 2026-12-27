@@ -1,10 +1,11 @@
 from modules.universe import Universe
 from modules.catalog import write_search_index
-from modules.cards import write_gallery
+from modules.cards import remove_gallery, write_gallery
 from modules.explorer import write_explorer
 from modules.site import IndexSite, StatisticsSite
 from utils.helper import generate_relations_table, relationship_colors
 
+import argparse
 import json
 import os
 import shutil
@@ -47,6 +48,14 @@ def get_galaxy_metadata():
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(
+        description="Generate the MISP Galaxy MkDocs sources.", allow_abbrev=False
+    )
+    parser.add_argument(
+        "--with-threat-actor-cards", action="store_true",
+        help="Include the threat actor card gallery and links using cached portraits.",
+    )
+    args = parser.parse_args()
     start_time = time.time()
     universe = Universe()
     galaxy_metadata = get_galaxy_metadata()
@@ -146,8 +155,10 @@ if __name__ == "__main__":
 
     colors = relationship_colors(galaxies)
     write_explorer(SITE_PATH, universe, colors)
+    if not args.with_threat_actor_cards:
+        remove_gallery(SITE_PATH)
     for galaxy in universe.galaxies.values():
-        if galaxy.slug == "threat-actor":
+        if args.with_threat_actor_cards and galaxy.slug == "threat-actor":
             with open(os.path.join(CLUSTER_PATH, galaxy.json_file_name), encoding="utf-8") as source:
                 galaxy.cards = write_gallery(json.load(source)["values"], SITE_PATH)
         galaxy.write_entry(SITE_PATH)
