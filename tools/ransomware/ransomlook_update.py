@@ -5,8 +5,9 @@ import argparse
 import json
 import re
 import uuid
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import datetime, timezone
+from itertools import chain
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from urllib.parse import quote, unquote
@@ -57,7 +58,7 @@ GROUP_FIELDS = (
 MANAGED = (
     {k.replace("_", "-") for k in GROUP_FIELDS - {"meta"}}
     | ACTIVITY
-    | {"group", "locations", "fqdn", "description", "activity"}
+    | {"group", "locations", "fqdn", "description", "activity", "reference"}
 )
 
 
@@ -194,11 +195,13 @@ def as_record(name, data):
 def merge_group(entry, fields, name, group):
     meta = entry["meta"]
     fields["group"].add(name)
+    page = GROUP_URL + quote(name, safe="")
+    fields["reference"].add(page)
     current = {s.casefold() for s in [entry["value"], *meta.get("synonyms", [])]}
     add_values(meta, "synonyms", [s for s in group_names(name) if s.casefold() not in current])
     refs = list(group["profile"])
     if not any(unquote(ref).casefold() == (GROUP_URL + name).casefold() for ref in meta.get("refs", [])):
-        refs.append(GROUP_URL + quote(name, safe=""))
+        refs.append(page)
     add_values(meta, "refs", refs)
     add_values(meta, "links", [site["slug"] for site in group["locations"]])
     for site in group["locations"]:
@@ -260,7 +263,7 @@ class GroupIndex:
         if entry.get("uuid"):
             self.names[entry["uuid"].casefold()] = entry
         meta = entry.get("meta", {})
-        for ref in meta.get("refs", []):
+        for ref in set(meta.get("refs", [])) | set(meta.get(PREFIX + "reference", [])):
             self.refs[unquote(ref).casefold()].append(entry)
         self.add_aliases(entry, meta.get("synonyms", []))
 
@@ -291,6 +294,104 @@ class GroupIndex:
         return None
 
 
+# These are reviewed statements from the named group's public description.
+# Require both group pages and the source wording on each refresh.
+REBRANDS = {
+    "arcane": (
+        "sabbath",
+        "Arcane first emerged in mid-2021 under the UNC2190 cluster and later rebranded as Sabbath,",
+    ),
+    "axxes": (
+        "midas",
+        "Axxes ransomware emerged as a rebranded version of the previously known Midas ransomware group,",
+    ),
+    "black suit": (
+        "royal",
+        "BlackSuit first appeared in May 2023 and is a confirmed rebrand or direct evolution of Royal Ransomware.",
+    ),
+    "cyclops": ("knight", "Cyclops ransomware was rebranded as Knight around"),
+    "eruption": ("sabbath", "Rebranded to Sabbath."),
+    "nova": ("ralord", "Rebrand of RALord"),
+    "worldleaks": (
+        "hunters",
+        'History and Origins<br/><br/>Origins: Formerly known as "Hunters International,"',
+    ),
+}
+IDENTIFIERS = {
+    "tox": re.compile(r"[0-9a-f]{76}"),
+    "session": re.compile(r"05[0-9a-f]{64}"),
+    "mail": re.compile(r"[^@\s]+@[^@\s]+\.[^@\s]+"),
+    "fqdn": re.compile(r"[a-z2-7]{56}\.onion"),
+}
+RELATION_TAG = 'ransomlook:relationship="{}"'
+EVIDENCE_TAGS = {RELATION_TAG.format("shared-" + key) for key in IDENTIFIERS} | {
+    RELATION_TAG.format("reported-rebrand")
+}
+
+
+def shared_identifiers(matched):
+    """Count distinct observations per UUID pair, never per site or alias."""
+    owners = defaultdict(set)
+    for uid, entry in matched.items():
+        for key, pattern in IDENTIFIERS.items():
+            for value in entry["meta"].get(PREFIX + key, []):
+                if pattern.fullmatch(value.casefold()):
+                    owners[key, value.casefold()].add(uid)
+    counts = Counter()
+    for (key, _), ids in owners.items():
+        # Skip widely reused identifiers instead of linking every possible pair.
+        if len(ids) == 2:
+            counts[tuple(sorted(ids)), key] += 1
+    for (pair, key), count in counts.items():
+        # A single host can be a third-party service or a reused address.
+        if key != "fqdn" or count >= 2:
+            yield pair, "shared-" + key
+
+
+def reported_rebrands(records):
+    sources = {name.casefold(): (uid, group) for uid, items in records.items() for name, group in items}
+    for name, (other, phrase) in REBRANDS.items():
+        if name in sources and other in sources:
+            uid, group = sources[name]
+            target = sources[other][0]
+            description = (group.get("meta") or "").strip().replace("\r", "")
+            if uid != target and description.startswith(phrase):
+                yield (uid, target), "reported-rebrand"
+
+
+def generated_relation(relation, matched):
+    tags = relation.get("tags", [])
+    return (
+        relation["type"] == "related-to"
+        and relation["dest-uuid"] in matched
+        and bool(tags)
+        and set(tags) <= EVIDENCE_TAGS
+    )
+
+
+def update_relationships(entries, records):
+    """Refresh only our own suggestions when both endpoints were observed."""
+    matched = {e["uuid"]: e for e in entries if e.get("uuid") in records}
+    evidence = defaultdict(lambda: defaultdict(set))
+    for (left, right), reason in chain(shared_identifiers(matched), reported_rebrands(records)):
+        tag = RELATION_TAG.format(reason)
+        evidence[left][right].add(tag)
+        evidence[right][left].add(tag)
+
+    for uid, entry in matched.items():
+        original = entry.get("related", [])
+        retained = [rel for rel in original if not generated_relation(rel, matched)]
+        existing = {rel["dest-uuid"] for rel in retained}
+        for target in sorted(evidence[uid].keys() - existing):
+            retained.append(
+                {"dest-uuid": target, "type": "related-to", "tags": sorted(evidence[uid][target])}
+            )
+        if retained:
+            entry["related"] = retained
+        elif original:
+            del entry["related"]
+
+
 def update_cluster(cluster, groups):
     if not isinstance(groups, dict) or not groups:
         raise ValueError("Expected a nonempty group snapshot")
@@ -316,6 +417,7 @@ def update_cluster(cluster, groups):
     for entry in entries:
         if entry.get("uuid") in records:
             enrich(entry, sorted(records[entry["uuid"]]))
+    update_relationships(entries, records)
     if original == json.dumps(entries, sort_keys=True):
         return False
     cluster["version"] += 1

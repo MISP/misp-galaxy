@@ -191,3 +191,103 @@ def test_new_alias_does_not_override_source_reference(updater, cluster):
     assert updater.update_cluster(cluster, groups)
     assert first["meta"]["ransomlook-post-count"] == ["2"]
     assert other["meta"]["ransomlook-post-count"] == ["3"]
+
+
+def test_group_references_use_canonical_pages_and_preserve_general_refs(updater, cluster):
+    page = updater.GROUP_URL
+    meta = {
+        "refs": ["https://example.org", page + "Alias One"],
+        "ransomlook-reference": [page + "Alias%2FTwo"],
+    }
+    cluster["values"] = [{"value": "Curated", "uuid": "existing", "meta": meta}]
+    groups = {"Alias One": {"profile": ["https://example.org/profile"]}, "Alias/Two": {"raas": False}}
+    assert updater.update_cluster(cluster, groups)
+    assert len(cluster["values"]) == 1
+    assert meta["ransomlook-reference"] == [page + "Alias%20One", page + "Alias%2FTwo"]
+    assert meta["refs"] == [
+        "https://example.org",
+        page + "Alias One",
+        "https://example.org/profile",
+        page + "Alias%2FTwo",
+    ]
+    assert not updater.update_cluster(cluster, groups)
+
+
+def test_merge_relationship_evidence_and_refresh(updater, cluster):
+    contact = "ab" * 38
+    groups = {
+        "nova": {"meta": "Rebrand of RALord", "tox": contact, "session": "05" + "12" * 32},
+        "ralord": {"tox": contact.upper(), "session": "05" + "12" * 32},
+    }
+    assert updater.update_cluster(cluster, groups)
+    a, b = cluster["values"]
+    for entry, dest in ((a, b), (b, a)):
+        assert entry["related"] == [
+            {
+                "dest-uuid": dest["uuid"],
+                "type": "related-to",
+                "tags": [
+                    'ransomlook:relationship="reported-rebrand"',
+                    'ransomlook:relationship="shared-session"',
+                    'ransomlook:relationship="shared-tox"',
+                ],
+            }
+        ]
+    assert not updater.update_cluster(cluster, dict(reversed(groups.items())))
+    groups["nova"] = {"meta": "No longer described as a Rebrand of RALord"}
+    updater.update_cluster(cluster, {"nova": groups["nova"]})
+    assert a["related"] and b["related"]
+    assert updater.update_cluster(cluster, groups)
+    assert "related" not in a and "related" not in b
+    assert not updater.update_cluster(cluster, groups)
+
+
+def test_preserve_manual_relationships(updater, cluster):
+    manual = {"dest-uuid": "two", "type": "successor-of", "tags": ["reviewed"]}
+    cluster["values"] = [
+        {"value": "First", "uuid": "one", "related": [manual.copy()]},
+        {"value": "Second", "uuid": "two"},
+    ]
+    groups = {"First": {"mail": "a@example.org"}, "Second": {"mail": "a@example.org"}}
+    updater.update_cluster(cluster, groups)
+    first, second = cluster["values"]
+    assert first["related"] == [manual]
+    assert second["related"][0]["tags"] == ['ransomlook:relationship="shared-mail"']
+    second["related"][0]["tags"].append("reviewed")
+    groups["First"] = {"mail": None}
+    updater.update_cluster(cluster, groups)
+    assert first["related"] == [manual]
+    assert "reviewed" in second["related"][0]["tags"]
+
+
+def test_distinct_site_threshold_and_unreliable_identifiers(updater, cluster):
+    def site(letter):
+        host = letter * 56 + ".onion"
+        return {"slug": "https://" + host, "fqdn": host}
+
+    common = {
+        "locations": [site("a"), site("a")],
+        "tox": "unknown",
+        "session": "n/a",
+        "affiliates": "Shared",
+        "mail": "shared@example.org",
+    }
+    groups = {"One": common.copy(), "Two": common.copy(), "Third": {"mail": "shared@example.org"}}
+    updater.update_cluster(cluster, groups)
+    assert all("related" not in v for v in cluster["values"])
+    for name in ("One", "Two"):
+        groups[name]["locations"] = [site("a"), site("b")]
+    updater.update_cluster(cluster, groups)
+    assert sum(len(v.get("related", [])) for v in cluster["values"]) == 2
+    assert cluster["values"][0]["related"][0]["tags"] == ['ransomlook:relationship="shared-fqdn"']
+
+
+def test_shared_group_entry_never_links_to_itself(updater, cluster):
+    groups = {
+        "nova": {"meta": "Rebrand of RALord", "mail": "a@example.org"},
+        "ralord": {"mail": "a@example.org"},
+    }
+    cluster["values"] = [{"value": "nova", "uuid": "stable", "meta": {"synonyms": ["ralord"]}}]
+    updater.update_cluster(cluster, groups)
+    assert len(cluster["values"]) == 1
+    assert "related" not in cluster["values"][0]
