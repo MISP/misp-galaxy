@@ -31,11 +31,12 @@ def search_panel(scope=None, categories=()):
 def galaxy_directory(galaxies):
     cards = []
     for galaxy in galaxies:
+        matrix = ' · Matrix' if galaxy.kill_chain_order else ''
         cards.append(
             f'<li data-galaxy-category="{escape(galaxy.category)}">'
             f'<a href="./{escape(galaxy.slug)}/">'
             f'<strong>{escape(galaxy.galaxy_name)}</strong>'
-            f'<span>{escape(galaxy.category)} · {len(galaxy.clusters):,} clusters</span>'
+            f'<span>{escape(galaxy.category)} · {len(galaxy.clusters):,} clusters{matrix}</span>'
             f'</a></li>'
         )
     categories = sorted({galaxy.category for galaxy in galaxies}, key=str.casefold)
