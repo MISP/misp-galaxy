@@ -79,6 +79,7 @@ if __name__ == "__main__":
                 kill_chain_order=galaxy_metadata.get(galaxy, {}).get(
                     "kill_chain_order", {}
                 ),
+                sub_category=galaxy_metadata.get(galaxy, {}).get("sub_category"),
                 category=galaxy_metadata.get(galaxy, {}).get("category")
                 or galaxy_json.get("category") or "Other",
             )

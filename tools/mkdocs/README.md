@@ -103,10 +103,23 @@ Only the two relationship graph templates load Pivotick. The files under
 `pivotick@3.1.0` npm package. To update them, copy `dist/pivotick.iife.js`
 as `pivotick.min.js`, `dist/pivotick.css` as `pivotick.min.css`, and `LICENSE`.
 
-On galaxy pages, the table of contents shares the navigation sidebar.
-Matrices wrap to fit the screen. Each phase shows its cluster count and
-has a scrollable list of links. Select the cluster count above the galaxy
-description to skip the matrix and go to the first cluster.
+### Galaxy matrices
+
+Galaxies marked **Matrix** in the directory have a **View matrix** link.
+Columns follow the galaxy's `kill_chain_order`. Each header shows the number
+of clusters in that phase. The bar below it compares the count with the
+largest phase in the same matrix. Hover over a cluster or focus its link
+to highlight every phase it belongs to. Select it to open the cluster entry.
+
+Use the arrows to scroll across phases or select **Wrap columns** to fit
+the screen. For galaxies with several matrices, choose one from the
+**Matrix** menu and copy the URL to share it. Without JavaScript, the page
+shows all matrices in order. The cluster count above the galaxy description
+links directly to the first cluster.
+
+Membership comes from each cluster's `meta.kill_chain`. In a single-matrix
+tactic galaxy such as SPARTA Tactics, entries without that field use
+`meta.shortname` when it exactly matches a phase.
 
 The light and dark palettes and typography follow the
 [MISP Book stylesheet](https://github.com/MISP/misp-book/blob/main/assets/misp.scss).

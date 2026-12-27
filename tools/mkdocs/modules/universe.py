@@ -16,6 +16,7 @@ class Universe:
         description,
         kill_chain_order=None,
         category="Other",
+        sub_category=None,
     ):
         if galaxy_name not in self.galaxies:
             self.galaxies[galaxy_name] = Galaxy(
@@ -25,6 +26,7 @@ class Universe:
                 description=description,
                 kill_chain_order=kill_chain_order,
                 category=category,
+                sub_category=sub_category,
             )
 
     def add_cluster(self, galaxy_name, uuid, description, value, meta):
