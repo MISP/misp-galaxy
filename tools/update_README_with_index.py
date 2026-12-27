@@ -23,18 +23,31 @@ for f in os.listdir(pathClusters):
     if '.json' in f and f not in files_to_ignore:
         galaxies_fnames.append(f)
 
+# Galaxies shipped without a cluster file (e.g. the STIX galaxies, filled by MISP at import time)
+for f in os.listdir(pathGalaxies):
+    if '.json' in f and f not in files_to_ignore and f not in galaxies_fnames:
+        galaxies_fnames.append(f)
+
 galaxies_fnames.sort()
 output = []
 
 # generate the index
 for f in galaxies_fnames:
     print(f)
-    with open(os.path.join(pathClusters, f), encoding='utf-8') as fr:
-        cluster = json.load(fr)
     with open(os.path.join(pathGalaxies, f)) as fr:
         galaxy = json.load(fr)
     if galaxy.get('namespace') == 'deprecated':
         continue
+    cluster_file = os.path.join(pathClusters, f)
+    if not os.path.exists(cluster_file):
+        # No cluster file, so no misp-galaxy.org page either: link the galaxy definition
+        output.append(f"## {galaxy['name']}\n\n")
+        output.append(f"{galaxy['name']} - {galaxy['description']}\n")
+        output.append(f"\nCategory: *{galaxy['category']}* - no default clusters\n")
+        output.append(f"\n[[JSON](https://github.com/MISP/misp-galaxy/blob/main/galaxies/{f})]\n\n")
+        continue
+    with open(cluster_file, encoding='utf-8') as fr:
+        cluster = json.load(fr)
     output.append(f"## {cluster['name']}\n\n")
     link = f.split('.')[0]
     total = len(cluster['values'])
@@ -48,27 +61,18 @@ readme_marker_end = '# Online documentation'
 with open('../README.md', 'r', encoding='utf-8') as f:
     readme_lines = f.readlines()
 
-# Locate both markers up front. The generated index replaces everything
-# between them, so if either is missing -- renamed heading, reordered
-# README -- the rebuild would silently truncate the file from the start
-# marker onwards. Refuse to write instead.
-start_idx = end_idx = None
-for i, line in enumerate(readme_lines):
-    stripped = line.strip()
-    if stripped == readme_marker_start and start_idx is None:
-        start_idx = i
-    elif stripped == readme_marker_end and start_idx is not None:
-        end_idx = i
-        break
+# Duplicate headings make the replacement range ambiguous.
+def marker_index(heading):
+    indices = [i for i, line in enumerate(readme_lines) if line.strip() == heading]
+    if len(indices) != 1:
+        raise SystemExit(f"Expected one {heading!r} in README.md, found {len(indices)}. File unchanged.")
+    return indices[0]
 
-if start_idx is None or end_idx is None:
-    missing = readme_marker_start if start_idx is None else readme_marker_end
-    raise SystemExit(
-        f"ERROR: marker {missing!r} not found in ../README.md (start={start_idx}, "
-        f"end={end_idx}). README.md left unchanged -- the index is inserted "
-        f"between {readme_marker_start!r} and {readme_marker_end!r}, so both "
-        f"headings must be present, in that order."
-    )
+
+start_idx = marker_index(readme_marker_start)
+end_idx = marker_index(readme_marker_end)
+if start_idx >= end_idx:
+    raise SystemExit("README.md index headings are out of order. File unchanged.")
 
 readme_out = readme_lines[:start_idx + 1]
 readme_out.append("\n")
