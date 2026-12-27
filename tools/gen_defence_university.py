@@ -66,7 +66,7 @@ def _buildArticleSection(nxtSibling):
                     _curRef = _anch['href']
                 else:
                     _curRef = None
-            elif ((token.name != 'em') or (not ("Last updated" in token.text))):  # ignore the "last updated footer
+            elif token.name != "em" or "Last updated" not in token.text:
                 if (_curClause is not None):
                     if (isinstance(token, bs4.element.NavigableString)):
                         _curClause = _curClause + token
@@ -97,7 +97,7 @@ def _buildArticleSection(nxtSibling):
 
         # If a sequence of 'clauses' have been accumulated without finding a reference
         # create a reference-LESS statement.
-        if ((_curClause is not None) and (not "Last updated" in _curClause)):
+        if _curClause is not None and "Last updated" not in _curClause:
             statement = {}
             statement["clause"] = _curClause
             _sectionParagraphs.append(statement)

@@ -37,72 +37,21 @@ pdf_url = 'https://www.gsma.com/solutions-and-impact/technologies/security/wp-co
 uuid_seed = '5022ff98-cf0d-45d2-89b5-5c63104197cc'
 
 
-def sub_table_to_list(table: list) -> list:
-    if len(table) == 0:
-        return []
-    try:
-        result = []
-        # FIXME use header row to know column names
-        for row in table:
-            result.append({
-                'ID': row[2].replace('\n', ''),
-                'Name': row[4]. replace('\n', ' ').strip(),
-                'Description': row[5]
-            })
-        return result
-    except IndexError:
-        return []
-
-
 def table_to_technique(table: list) -> dict:
-    '''
-    Convert a table to a technique dictionary
-    '''
+    """Extract technique fields, ignoring nested rows for procedure examples."""
     result = {}
-    row_index = 0
-    while row_index < len(table):
-        row = table[row_index]
-
-        # row[1] is None : sub-table in table
-        field = cleanup_field(row[0])
-        try:
-            if result['ID'] == 'MOT1036.301':
-                pass
-        except KeyError:
-            pass
-        if field == 'Procedure Examples':
-            # extract sub-table in the next rows
-            sub_table = []
-            try:
-                while table[row_index + 1][0] is None:
-                    sub_table.append(table[row_index + 1])
-                    row_index += 1
-            except IndexError:  # just the end of the page, will be handled in the next page
-                pass
-            value = sub_table_to_list(sub_table)
-        elif field == 'Analogous technique in other frameworks':
-            # column index is not always the same... so figure out the first non-empty cell
-            i = 1
-            value = ''
-            while i < len(row):
-                try:
-                    if row[i] is not None:
-                        value = row[i]
-                        break
-                except IndexError:
-                    pass
-                i += 1
-        elif not field:
-            # annoyingly a sub-table might have been parsed differently from previous page. So bad luck. There's not much we can do about it except even worse code than we have here.
-            row_index += 1
+    for row in table:
+        if not row:
             continue
+        field = cleanup_field(row[0])
+        if not field or field == "Procedure Examples":
+            # The output contains techniques only. Procedure rows have no field name.
+            continue
+        if field == "Analogous technique in other frameworks":
+            # The source PDF varies the column containing the reference.
+            result[field] = next((cell for cell in row[1:] if cell), "")
         else:
-            value = row[1].replace('\n', ' ').strip()
-
-        result[field] = value
-
-        row_index += 1
-
+            result[field] = row[1].replace("\n", " ").strip()
     return result
 
 
@@ -215,11 +164,10 @@ kill_chain_tactics = {
 
 techniques = []
 for item in items.values():
-    if item['ID'].startswith('MOT'):
-        kill_chain_root = 'Techniques'
-    else:
-        # TODO skip these MOS softwares for now
+    # Only MOT identifiers belong in the technique matrix.
+    if not item['ID'].startswith('MOT'):
         continue
+    kill_chain_root = 'Techniques'
 
     if ',' in item['Tactic']:
         tactics = [t.strip().replace(' ', '-') for t in item['Tactic'].split(',')]
@@ -248,7 +196,7 @@ for item in items.values():
     if item['Analogous technique in other frameworks']:
         technique['meta']['refs'].append(item['Analogous technique in other frameworks'])
     techniques.append(technique)
-    # TODO relations + refs as subtechniques
+    # Each source technique keeps its external ID and its own references.
 
 
 # make entries unique
