@@ -7,9 +7,15 @@
 #Note 2 : The generated file needs to pass the jq_all_the_thigs.sh script to be in the corresponding information
 #Note 3 : New uuids are generated on every run (fixed)
 
-import json
 import csv
 import uuid
+from pathlib import Path
+
+if __package__:
+    from .generator_output import write_output
+else:
+    from generator_output import write_output
+
 
 galaxy={}
 galaxy['description']="The North American Industry Classification System or NAICS is a classification of business establishments by type of economic activity (the process of production)."
@@ -24,7 +30,7 @@ galaxy['category']="sector"
 
 values = []
 
-with open('naics.csv', newline='') as csvfile:
+with open('naics.csv', newline='', encoding='utf-8-sig') as csvfile:
     reader = csv.reader(csvfile, delimiter=',', quotechar='"')
     for row in reader:
         #Cluster creation
@@ -96,7 +102,4 @@ with open('naics.csv', newline='') as csvfile:
 
 galaxy['values']=values
 
-tojson = json.dumps(galaxy, indent=2)
-jsonFile = open("naisc_cluster.json", "w")
-jsonFile.write(tojson)
-jsonFile.close()
+write_output(Path(__file__).resolve().parents[1] / "clusters" / "naics.json", galaxy)

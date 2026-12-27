@@ -1,9 +1,17 @@
 #!/usr/bin/python3
-import requests
 import json
-from bs4 import BeautifulSoup
-import bs4
 import uuid
+from pathlib import Path
+
+import bs4
+import requests
+from bs4 import BeautifulSoup
+
+if __package__:
+    from .generator_output import write_output
+else:
+    from generator_output import write_output
+
 
 # This tool is part of the MISP core project and released under the GNU Affero
 # General Public License v3.0
@@ -58,7 +66,7 @@ def _buildArticleSection(nxtSibling):
                     _curRef = _anch['href']
                 else:
                     _curRef = None
-            elif ((token.name != 'em') or (not ("Last updated" in token.text))):  # ignore the "last updated footer
+            elif token.name != "em" or "Last updated" not in token.text:
                 if (_curClause is not None):
                     if (isinstance(token, bs4.element.NavigableString)):
                         _curClause = _curClause + token
@@ -89,7 +97,7 @@ def _buildArticleSection(nxtSibling):
 
         # If a sequence of 'clauses' have been accumulated without finding a reference
         # create a reference-LESS statement.
-        if ((_curClause is not None) and (not "Last updated" in _curClause)):
+        if _curClause is not None and "Last updated" not in _curClause:
             statement = {}
             statement["clause"] = _curClause
             _sectionParagraphs.append(statement)
@@ -117,7 +125,8 @@ def _buildListSection(listContent):
 
 
 def _fetchArticle(url):
-    response = requests.get(url)
+    response = requests.get(url, timeout=30)
+    response.raise_for_status()
     soup = BeautifulSoup(response.content, 'html5lib')
     _article = soup.body.find_all('article')[0]
 
@@ -178,7 +187,27 @@ def _fetchArticle(url):
     return article
 
 
-def _gen_galaxy(scrape):
+def _load_committed_uuids(path):
+    """Map value -> uuid from the cluster this run is about to overwrite.
+
+    Every entry below is minted with uuid4(), so without this a regeneration
+    would replace all 159 universities with fresh uuids and orphan every
+    `related` edge pointing at them.
+    """
+    try:
+        with open(path, encoding="utf-8") as f:
+            committed = json.load(f)
+    except FileNotFoundError:
+        return {}
+    return {
+        v["value"].strip().casefold(): v["uuid"]
+        for v in committed.get("values", [])
+        if v.get("value") and v.get("uuid")
+    }
+
+
+def _gen_galaxy(scrape, committed_uuids=None):
+    committed_uuids = committed_uuids or {}
     base = {
         "authors": [
             "Australian Strategic Policy Institute"
@@ -195,7 +224,7 @@ def _gen_galaxy(scrape):
     }
 
     for uni in scrape:
-        new_template = template = {
+        new_template = {
             "description": "",
             "meta": {
                 "refs": []
@@ -203,8 +232,6 @@ def _gen_galaxy(scrape):
             "uuid": "",
             "value": ""
         }
-
-        new_template["uuid"] = str(uuid.uuid4())
 
         new_template["meta"]["refs"].append(uni["url"])
 
@@ -260,6 +287,12 @@ def _gen_galaxy(scrape):
             if uni.get(uni["location"][0]["long"]) != "":
                 new_template["meta"]["long"] = uni["location"][0]["long"]
 
+        # Reuse the uuid already committed for this university; only a
+        # genuinely new entry gets a freshly minted one.
+        new_template["uuid"] = committed_uuids.get(
+            new_template["value"].strip().casefold()
+        ) or str(uuid.uuid4())
+
         base["values"].append(new_template)
 
     return base
@@ -267,7 +300,8 @@ def _gen_galaxy(scrape):
 
 def main():
     url = "https://unitracker.aspi.org.au"
-    response = requests.get(url)
+    response = requests.get(url, timeout=30)
+    response.raise_for_status()
 
     soup = BeautifulSoup(response.content, 'html5lib')
 
@@ -283,12 +317,9 @@ def main():
         else:
             head = "bloop"
 
-    galaxy = _gen_galaxy(articles)
-
-    print(galaxy)
-
-    with open("china-defence-universities.json", "w") as g:
-        g.write(json.dumps(galaxy, indent=4, sort_keys=True))
+    cluster_path = Path(__file__).resolve().parents[1] / "clusters" / "china-defence-universities.json"
+    galaxy = _gen_galaxy(articles, _load_committed_uuids(cluster_path))
+    write_output(cluster_path, galaxy)
 
 
 if __name__ == "__main__":
