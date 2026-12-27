@@ -1,0 +1,491 @@
+{
+  "authors": [
+    "MISP Project"
+  ],
+  "category": "tool",
+  "description": "Malware targeting Apple iOS, including spyware, banking trojans and information stealers documented in public research.",
+  "name": "iOS",
+  "source": "Open Sources",
+  "type": "ios",
+  "uuid": "523bc9ed-85a9-4dfb-938a-ea0ef3312794",
+  "values": [
+    {
+      "description": "AceDeceiver is a family of malicious iOS apps that Palo Alto Networks identified in 2016. It affected both jailbroken and unmodified devices and targeted Apple ID credentials.",
+      "meta": {
+        "refs": [
+          "https://unit42.paloaltonetworks.com/acedeceiver-first-ios-trojan-exploiting-apple-drm-design-flaws-to-infect-any-ios-device/"
+        ],
+        "type": [
+          "Trojan"
+        ]
+      },
+      "uuid": "017bc79f-5572-5da9-88cc-f41085314f7e",
+      "value": "AceDeceiver"
+    },
+    {
+      "description": "Lookout found the iOS variant of BadBazaar in a community app for Tibetans. It used the location permission requested for a weather feature to track users and collected device information.",
+      "meta": {
+        "refs": [
+          "https://www.lookout.com/threat-intelligence/article/badbazaar-surveillanceware-apt15"
+        ],
+        "type": [
+          "Spyware"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "3669976f-ffe7-5c5c-b7c3-660141320aa2",
+          "type": "related-to"
+        }
+      ],
+      "uuid": "e88e5b01-c9c5-5a5b-b02d-884e973064a4",
+      "value": "BadBazaar"
+    },
+    {
+      "description": "Google identified GHOSTBLADE as an information stealer delivered to iOS devices through the DarkSword exploit chain. It collects and sends device data without running continuously.",
+      "meta": {
+        "refs": [
+          "https://cloud.google.com/blog/topics/threat-intelligence/darksword-ios-exploit-chain",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/js.ghostblade"
+        ],
+        "type": [
+          "Information stealer"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "624c14bf-1e08-4c66-86bc-fa3041149c9f",
+          "type": "related-to"
+        }
+      ],
+      "uuid": "419437ac-446b-5db2-8f7a-0c0c52bdaa7e",
+      "value": "GHOSTBLADE"
+    },
+    {
+      "description": "GHOSTKNIFE is modular iOS malware that Google observed in DarkSword campaigns. It collects messages, browser data, location history and recordings.",
+      "meta": {
+        "refs": [
+          "https://cloud.google.com/blog/topics/threat-intelligence/darksword-ios-exploit-chain"
+        ],
+        "type": [
+          "Information stealer"
+        ]
+      },
+      "uuid": "2b2f21ca-7af6-50e5-85de-f783491cf0cb",
+      "value": "GHOSTKNIFE"
+    },
+    {
+      "description": "GHOSTSABER is an iOS backdoor identified by Google as one of three distinct malware families delivered through the DarkSword exploit chain.",
+      "meta": {
+        "refs": [
+          "https://cloud.google.com/blog/topics/threat-intelligence/darksword-ios-exploit-chain"
+        ],
+        "type": [
+          "Backdoor"
+        ]
+      },
+      "uuid": "dfd98f21-7b3e-5d1e-97d6-721353482133",
+      "value": "GHOSTSABER"
+    },
+    {
+      "description": "GoldPickaxe.iOS is a banking trojan documented by Group-IB in Southeast Asia. It collects identity documents, facial images and text messages for use in financial fraud.",
+      "meta": {
+        "refs": [
+          "https://www.group-ib.com/blog/goldfactory-ios-trojan/"
+        ],
+        "synonyms": [
+          "GoldPickaxe.iOS"
+        ],
+        "type": [
+          "Banking trojan"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "74268518-8dd9-4223-9f7f-54421463cdb3",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "9dc63e2d-f0b1-5c5e-9c5e-de85baac191f",
+          "type": "related-to"
+        }
+      ],
+      "uuid": "6ea0d9a1-8726-5836-be37-2fa2afcc5480",
+      "value": "GoldPickaxe"
+    },
+    {
+      "description": "Graphite is commercial spyware sold by Paragon Solutions. Citizen Lab confirmed a Graphite infection on the iPhone of a European journalist in 2025.",
+      "meta": {
+        "refs": [
+          "https://citizenlab.ca/research/first-forensic-confirmation-of-paragons-ios-mercenary-spyware-finds-journalists-targeted/"
+        ],
+        "type": [
+          "Spyware"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "6eae15ff-9d8b-4549-98b5-1d605dddc5b6",
+          "type": "related-to"
+        }
+      ],
+      "uuid": "2a389460-283b-532a-b8d2-f06dd36353cd",
+      "value": "Graphite"
+    },
+    {
+      "description": "Hermit is mobile surveillance software linked to RCS Lab. Google documented an iOS app distributed in a campaign targeting mobile users in Italy and Kazakhstan.",
+      "meta": {
+        "refs": [
+          "https://www.lookout.com/blog/hermit-spyware-discovery",
+          "https://blog.google/threat-analysis-group/italian-spyware-vendor-targets-users-in-italy-and-kazakhstan/"
+        ],
+        "type": [
+          "Spyware"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "28ed79b6-a11d-4e41-af80-ece8f0e0c2d3",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "d708d50a-9601-49e0-82b3-fee6ae87f57b",
+          "type": "related-to"
+        }
+      ],
+      "uuid": "c4d7685c-2040-5e18-a32f-714edbf4d052",
+      "value": "Hermit"
+    },
+    {
+      "description": "INSOMNIA is an iOS surveillance implant that Volexity linked to the Evil Eye group in an investigation of attacks targeting Uyghurs.",
+      "meta": {
+        "refs": [
+          "https://www.volexity.com/blog/2020/04/21/evil-eye-threat-actor-resurfaces-with-ios-exploit-and-updated-implant/",
+          "https://attack.mitre.org/software/S0463",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/ios.poisoncarp"
+        ],
+        "type": [
+          "Spyware"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "21b7e0b0-0dea-4ccc-8ad4-8da51fe3a901",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "7982cc15-f884-40ca-8a82-a452b9c340c7",
+          "type": "related-to"
+        }
+      ],
+      "uuid": "86df4eb1-5ffa-52dc-944e-a6683e95aa32",
+      "value": "INSOMNIA"
+    },
+    {
+      "description": "KeyRaider is malware that stole Apple account credentials and device identifiers from jailbroken iOS devices. WeipTech and Palo Alto Networks documented the theft in 2015.",
+      "meta": {
+        "refs": [
+          "https://unit42.paloaltonetworks.com/keyraider-ios-malware-steals-over-225000-apple-accounts-to-create-free-app-utopia/",
+          "https://attack.mitre.org/software/S0288"
+        ],
+        "type": [
+          "Information stealer"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "3bc1f0ad-ef11-4afc-83c0-fcffe08d4e50",
+          "type": "related-to"
+        }
+      ],
+      "uuid": "4f9f7ed7-a374-5899-a25a-8435061f6db0",
+      "value": "KeyRaider"
+    },
+    {
+      "description": "KingsPawn is Microsoft’s name for iOS spyware linked to QuaDream. Microsoft and Citizen Lab documented its use against journalists, political figures and civil society in several countries.",
+      "meta": {
+        "refs": [
+          "https://www.microsoft.com/en-us/security/blog/2023/04/11/dev-0196-quadreams-kingspawn-malware-used-to-target-civil-society-in-europe-north-america-the-middle-east-and-southeast-asia/",
+          "https://citizenlab.ca/2023/04/spyware-vendor-quadream-exploits-victims-customers/"
+        ],
+        "type": [
+          "Spyware"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "bd4ce675-67af-44ec-bbb9-588d5b730770",
+          "type": "related-to"
+        }
+      ],
+      "uuid": "dd3319ef-b260-5d01-a0a4-debcc55f8748",
+      "value": "KingsPawn"
+    },
+    {
+      "description": "LightSpy is a modular surveillance implant first observed on iOS. Its plug-ins collect messages, call recordings and other personal data from the device.",
+      "meta": {
+        "refs": [
+          "https://www.threatfabric.com/blogs/lightspy-implant-for-ios",
+          "https://www.threatfabric.com/blogs/lightspy-mapt-mobile-payment-system-attack",
+          "https://attack.mitre.org/software/S1185",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/ios.lightspy"
+        ],
+        "type": [
+          "Spyware"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "5b5d1e6c-e7de-4b46-ab8f-8556e8745927",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "8a1b524b-8fc9-4b1d-805d-c0407aff00d7",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "e9dfec82-3cf2-51e7-b71f-02f8508db77b",
+          "type": "related-to"
+        }
+      ],
+      "uuid": "1c458053-d672-53dd-abfd-2e5f25dbe503",
+      "value": "LightSpy"
+    },
+    {
+      "description": "Pegasus is commercial spyware developed by NSO Group. Amnesty International documented traces of infection on iPhones belonging to journalists and human rights defenders.",
+      "meta": {
+        "refs": [
+          "https://www.amnesty.org/en/latest/research/2021/07/forensic-methodology-report-how-to-catch-nso-groups-pegasus/",
+          "https://attack.mitre.org/software/S0289"
+        ],
+        "synonyms": [
+          "Pegasus for iOS"
+        ],
+        "type": [
+          "Spyware"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "33d9d91d-aad9-49d5-a516-220ce101ac8a",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "49d8e89f-401d-4d3d-9155-5758a346a4a1",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "99cb1983-f748-409b-a56f-bcb9ea970a4d",
+          "type": "related-to"
+        }
+      ],
+      "uuid": "d7a7263c-c2ba-5890-a156-92bd994d7f28",
+      "value": "Pegasus"
+    },
+    {
+      "description": "Phenakite is an iOS surveillance implant used by the group known as APT-C-23 or Arid Viper to target iPhone users.",
+      "meta": {
+        "refs": [
+          "https://attack.mitre.org/software/S1126",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/ios.phenakite"
+        ],
+        "type": [
+          "Spyware"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "f97e2718-af50-41df-811f-215ebab45691",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "7ba7488c-b153-4949-8391-bcf6c4b057bd",
+          "type": "related-to"
+        }
+      ],
+      "uuid": "511dfc01-7329-5a8a-8042-3b21b187fb5f",
+      "value": "Phenakite"
+    },
+    {
+      "description": "Predator is commercial spyware developed by Cytrox. Citizen Lab identified it on the iPhones of an exiled Egyptian politician and a television presenter in 2021.",
+      "meta": {
+        "refs": [
+          "https://citizenlab.ca/2021/12/pegasus-vs-predator-dissidents-doubly-infected-iphone-reveals-cytrox-mercenary-spyware/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/ios.predator"
+        ],
+        "type": [
+          "Spyware"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "cac07d4e-4bf0-4b2e-94bf-54190c03c7a6",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "4dbfa61e-0cf5-4142-babf-3cdce348568d",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "20738b99-5805-4b9b-9470-3d47ba987d49",
+          "type": "related-to"
+        }
+      ],
+      "uuid": "77650889-0fef-5d6e-8690-4fec6aa3fd64",
+      "value": "Predator"
+    },
+    {
+      "description": "SparkCat is a malicious framework found in iOS apps, including apps on the App Store. It scans images for text matching cryptocurrency wallet recovery phrases.",
+      "meta": {
+        "refs": [
+          "https://securelist.com/sparkcat-stealer-in-app-store-and-google-play/115385/"
+        ],
+        "type": [
+          "Information stealer"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "cf5d2bf1-5d59-58ca-8b8b-d43751b74253",
+          "type": "related-to"
+        }
+      ],
+      "uuid": "df25d6df-9271-5b76-b18c-dedfbb0b5213",
+      "value": "SparkCat"
+    },
+    {
+      "description": "SparkKitty is a trojan embedded in iOS apps that copies images from the photo library. Kaspersky documented versions distributed through the App Store and unofficial channels.",
+      "meta": {
+        "refs": [
+          "https://securelist.com/sparkkitty-ios-android-malware/116793/"
+        ],
+        "type": [
+          "Information stealer"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "dfeb151e-8b6f-5883-91b7-c5fa4af1e4ba",
+          "type": "related-to"
+        }
+      ],
+      "uuid": "f841f8a9-fc19-5504-bad7-901644065f14",
+      "value": "SparkKitty"
+    },
+    {
+      "description": "TriangleDB is the iOS implant that Kaspersky identified in Operation Triangulation. It collects files, keychain items and location information from infected iPhones.",
+      "meta": {
+        "refs": [
+          "https://securelist.com/triangledb-triangulation-implant/110050/",
+          "https://securelist.com/triangulation-validators-modules/110847/",
+          "https://attack.mitre.org/software/S1216",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/ios.triangledb"
+        ],
+        "type": [
+          "Spyware"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "1393fb21-d09f-4ce8-96cf-1bcc9881765f",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "25754894-018b-4bed-aab6-c676fac23a77",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "d0695b5f-b761-49e0-b3e3-2e5307f8def3",
+          "type": "used-by"
+        }
+      ],
+      "uuid": "975f5388-8abb-5a2f-a3ec-b4e87f338c27",
+      "value": "TriangleDB"
+    },
+    {
+      "description": "UltraMob is spyware that Osservatorio Nessuno found in an iOS support app. It used apparent diagnostic and cleanup features to obtain access to contacts, photos, location and microphone recordings.",
+      "meta": {
+        "refs": [
+          "https://osservatorionessuno.org/blog/2026/11/ultramob-android-and-ios-spyware-framework/"
+        ],
+        "type": [
+          "Spyware"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "2edd5134-30e4-58d6-b2d1-b684f0c1bb7e",
+          "type": "related-to"
+        }
+      ],
+      "uuid": "a296bfee-3f7f-5ffe-99cd-692962031df7",
+      "value": "UltraMob"
+    },
+    {
+      "description": "WireLurker installs malicious applications on iOS devices connected by USB to infected Macs. Palo Alto Networks documented infections on both jailbroken and unmodified devices.",
+      "meta": {
+        "refs": [
+          "https://unit42.paloaltonetworks.com/wirelurker-new-era-os-x-ios-malware/",
+          "https://attack.mitre.org/software/S0312",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/ios.wirelurker"
+        ],
+        "type": [
+          "Trojan"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "326eaf7b-5784-4f08-8fc2-61fd5d5bc5fb",
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "bb340271-023c-4283-9d22-123317824a11",
+          "type": "related-to"
+        }
+      ],
+      "uuid": "fffd1135-7656-594d-9249-6113ae91dce0",
+      "value": "WireLurker"
+    },
+    {
+      "description": "XcodeGhost is malicious code that a modified version of the Xcode development environment inserted into iOS apps. Some affected apps reached users through the App Store.",
+      "meta": {
+        "refs": [
+          "https://unit42.paloaltonetworks.com/novel-malware-xcodeghost-modifies-xcode-infects-apple-ios-apps-and-hits-app-store/",
+          "https://attack.mitre.org/software/S0297"
+        ],
+        "type": [
+          "Trojan"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "d9e07aea-baad-4b68-bdca-90c77647d7f9",
+          "type": "related-to"
+        }
+      ],
+      "uuid": "5ead55ca-4887-529d-b179-37837140f6de",
+      "value": "XcodeGhost"
+    },
+    {
+      "description": "YiSpecter is iOS malware that displays unwanted advertising and replaces installed apps. Palo Alto Networks found it on both jailbroken and unmodified devices in mainland China and Taiwan.",
+      "meta": {
+        "refs": [
+          "https://unit42.paloaltonetworks.com/yispecter-first-ios-malware-attacks-non-jailbroken-ios-devices-by-abusing-private-apis/",
+          "https://attack.mitre.org/software/S0311"
+        ],
+        "type": [
+          "Adware"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "a15c9357-2be0-4836-beec-594f28b9b4a9",
+          "type": "related-to"
+        }
+      ],
+      "uuid": "6a941bd1-2c32-5249-a9bc-a61e1abccb22",
+      "value": "YiSpecter"
+    }
+  ],
+  "version": 1
+}

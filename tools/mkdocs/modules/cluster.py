@@ -1,4 +1,30 @@
+from html import escape
+import re
+
 import validators
+
+
+# Dataset descriptions can contain literal HTML examples. Escape tags that
+# would make subsequent clusters parse as script, text, or a comment.
+RAW_TEXT_MARKUP = re.compile(
+    r"<(?=!--|/?(?:script|style|iframe|textarea|title|xmp|"
+    r"noembed|noframes|noscript|plaintext)(?:[\s/>]|$))",
+    re.IGNORECASE,
+)
+
+
+def _escape_table_cell(value):
+    """Make a meta value safe to drop into a markdown table cell.
+
+    A raw newline ends the row -- and, because these tables live inside an
+    indented ``??? info`` admonition, it ends the admonition too -- while a
+    raw ``|`` splits the row into extra columns. 223 meta values contain a
+    newline and 76 contain a pipe.
+    """
+    text = str(value)
+    text = text.replace("|", "\\|")
+    return text.replace("\r\n", "<br>").replace("\n", "<br>").replace("\r", "<br>")
+
 
 class Cluster:
     def __init__(self, uuid, galaxy, description=None, value=None, meta=None):
@@ -10,31 +36,32 @@ class Cluster:
         self.galaxy = galaxy  # Reference to the Galaxy object this cluster belongs to
         self.outbound_relationships = set()
         self.inbound_relationships = set()
-        self.relationships = set()
+        self.relationship_types = {}
 
-    def add_outbound_relationship(self, cluster):
+    def add_outbound_relationship(self, cluster, relation_type):
         self.outbound_relationships.add(cluster)
+        if relation_type:
+            self.relationship_types.setdefault(cluster, set()).add(relation_type)
 
     def add_inbound_relationship(self, cluster):
         self.inbound_relationships.add(cluster)
 
-    def save_relationships(self, relationships):
-        self.relationships = relationships
-
     def generate_entry(self):
         entry = ""
         entry += self._create_title_entry()
+        if self.uuid in self.galaxy.cards:
+            entry += f"[View illustrated card](./cards/{self.uuid}.svg)\n\n"
         entry += self._create_description_entry()
         entry += self._create_synonyms_entry()
         entry += self._create_uuid_entry()
         entry += self._create_refs_entry()
         entry += self._create_associated_metadata_entry()
-        if self.relationships:
+        if self.outbound_relationships or self.inbound_relationships:
             entry += self._create_related_entry()
         return entry
 
     def _create_title_entry(self):
-        entry = ""
+        entry = f'<span class="cluster-anchor" id="cluster-{escape(self.uuid, quote=True)}"></span>\n\n'
         entry += f"## {self.value}\n"
         entry += f"\n"
         return entry
@@ -42,7 +69,10 @@ class Cluster:
     def _create_description_entry(self):
         entry = ""
         if self.description:
-            entry += f"{self.description}\n"
+            # Rule examples include literal HTML and Markdown image syntax.
+            if self.galaxy.slug == "agent-threat-rules":
+                return f"<p>{escape(self.description)}</p>\n\n"
+            entry += RAW_TEXT_MARKUP.sub("&lt;", self.description) + "\n"
         return entry
 
     def _create_synonyms_entry(self):
@@ -97,15 +127,13 @@ class Cluster:
             entry += f"    |-----------------------------------|-----|\n"
             for meta in sorted(self.meta.keys()):
                 if meta not in excluded_meta:
-                    if meta == 'outcome':
-                        self.meta[meta] = self.meta[meta].replace("\n", ".")
-                    entry += f'    | {meta} | {self.meta[meta]} |\n'
+                    entry += f'    | {meta} | {_escape_table_cell(self.meta[meta])} |\n'
         return entry
 
     def _create_related_entry(self):
-        entry = ""
-        entry += f"\n"
-        entry += f'??? info "Related clusters"\n'
-        entry += f"\n"
-        entry += f"    To see the related clusters, click [here](./relations/{self.uuid}.md).\n"
-        return entry
+        outgoing = len(self.outbound_relationships)
+        incoming = len(self.inbound_relationships)
+        return (
+            f"\n[View relationships](./relations/{self.uuid}.md) "
+            f"· {outgoing} outgoing · {incoming} incoming\n\n"
+        )

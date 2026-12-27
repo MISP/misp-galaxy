@@ -1,13 +1,14 @@
 import os
 
 from utils.helper import create_bar_chart, get_top_x, create_pie_chart
+from modules.catalog import galaxy_directory
 
 
 class Site:
     def __init__(self, path, name) -> None:
         self.path = path
         self.name = name
-        self.content = '[Hide Navigation](#){ .md-button #toggle-navigation }\n[Hide TOC](#){ .md-button #toggle-toc }\n<div class="clearfix"></div> \n\n'
+        self.content = ""
 
     def add_content(self, content):
         self.content += content
@@ -24,10 +25,7 @@ class IndexSite(Site):
         super().__init__(path=path, name="index.md")
 
     def add_toc(self, galaxies):
-        for galaxy in galaxies:
-            galaxy_folder = galaxy.json_file_name.replace(".json", "")
-            self.add_content(f"- [{galaxy.galaxy_name}](./{galaxy_folder}/index.md)\n")
-            self.add_content("\n")
+        self.add_content(galaxy_directory(galaxies))
 
 
 class StatisticsSite(Site):
@@ -69,9 +67,9 @@ class StatisticsSite(Site):
         private_relations = 0
         public_relations = 0
         for cluster in clusters:
-            cluster_relations[cluster] = len(cluster.relationships)
-            for relation in cluster.relationships:
-                if relation[1].value == "Private Cluster":
+            cluster_relations[cluster] = len(cluster.outbound_relationships)
+            for target in cluster.outbound_relationships:
+                if target.galaxy is None:
                     private_relations += 1
                 else:
                     public_relations += 1
@@ -79,7 +77,7 @@ class StatisticsSite(Site):
         flop_20 = get_top_x(cluster_relations, 20, False)
         self.add_content(f"# Relation statistics\n")
         self.add_content(
-            f"Here you can find the total number of relations including public and private relations. The number includes relations between public clusters and relations between public and private clusters. Therefore relatons between private clusters are not included in the statistics.\n\n"
+            "Counts include direct outgoing links from public clusters to both public and unavailable clusters.\n\n"
         )
         self.add_content(f"## Number of relations\n\n")
         self.add_content(
