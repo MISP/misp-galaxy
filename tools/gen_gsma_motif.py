@@ -23,8 +23,10 @@ import pdfplumber
 import requests
 import json
 import tempfile
-import os
+from pathlib import Path
 import uuid
+
+from generator_output import write_output
 
 
 pdf_url = 'https://www.gsma.com/solutions-and-impact/technologies/security/wp-content/uploads/2024/04/FS.57-MoTIF-Principles-v1.0.pdf'
@@ -194,7 +196,8 @@ def parse_pdf(pdf_file_name: str) -> dict:
 
 
 print(f"Downloading PDF: {pdf_url}")
-r = requests.get(pdf_url, allow_redirects=True)
+r = requests.get(pdf_url, allow_redirects=True, timeout=60)
+r.raise_for_status()
 with tempfile.TemporaryFile() as tmp_f:
     tmp_f.write(r.content)
     print("Parsing PDF ... this takes time")
@@ -245,7 +248,15 @@ for item in items.values():
 
 
 # make entries unique
-kill_chain_tactics['Techniques'] = list(set(kill_chain_tactics['Techniques']))
+if not techniques:
+    raise ValueError("No MoTIF techniques found, leaving published files unchanged")
+root = Path(__file__).resolve().parents[1]
+galaxy_path = root / 'galaxies' / 'gsma-motif.json'
+previous = json.loads(galaxy_path.read_text(encoding="utf-8")) if galaxy_path.exists() else {}
+# Preserve the curated matrix order, appending new tactics in source order.
+tactics = dict.fromkeys(kill_chain_tactics['Techniques'])
+order = previous.get('kill_chain_order', {}).get('Techniques', [])
+kill_chain_tactics['Techniques'] = [t for t in order if t in tactics] + [t for t in tactics if t not in order]
 
 
 galaxy_fname = 'gsma-motif.json'
@@ -254,6 +265,8 @@ galaxy_name = "GSMA MoTIF"
 galaxy_description = 'Mobile Threat Intelligence Framework (MoTIF) Principles. '
 galaxy_source = 'https://www.gsma.com/solutions-and-impact/technologies/security/latest-news/establishing-motif-the-mobile-threat-intelligence-framework/'
 json_galaxy = {
+    'category': 'technique',
+    'sub_category': 'attack-pattern',
     'description': galaxy_description,
     'icon': "user-shield",
     'kill_chain_order': kill_chain_tactics,
@@ -277,15 +290,5 @@ json_cluster = {
 }
 
 
-# save the Galaxy and Cluster file
-# sort_keys only orders dict keys; the kill_chain_order phase *lists* keep
-# their order, so this matches the committed galaxies/gsma-motif.json exactly.
-with open(os.path.join('..', 'galaxies', galaxy_fname), 'w', encoding='utf-8') as f:
-    json.dump(json_galaxy, f, indent=2, sort_keys=True, ensure_ascii=False)
-    f.write('\n')  # only needed for the beauty and to be compliant with jq_all_the_things
-
-with open(os.path.join('..', 'clusters', galaxy_fname), 'w', encoding='utf-8') as f:
-    json.dump(json_cluster, f, indent=2, sort_keys=True, ensure_ascii=False)
-    f.write('\n')  # only needed for the beauty and to be compliant with jq_all_the_things
-
-print("All done, please don't forget to ./jq_all_the_things.sh, commit, and then ./validate_all.sh.")
+write_output(galaxy_path, json_galaxy)
+write_output(root / "clusters" / galaxy_fname, json_cluster)

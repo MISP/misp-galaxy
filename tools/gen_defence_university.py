@@ -1,7 +1,8 @@
 #!/usr/bin/python3
 import requests
 import json
-import os
+from pathlib import Path
+from generator_output import write_output
 from bs4 import BeautifulSoup
 import bs4
 import uuid
@@ -118,7 +119,8 @@ def _buildListSection(listContent):
 
 
 def _fetchArticle(url):
-    response = requests.get(url)
+    response = requests.get(url, timeout=30)
+    response.raise_for_status()
     soup = BeautifulSoup(response.content, 'html5lib')
     _article = soup.body.find_all('article')[0]
 
@@ -189,7 +191,7 @@ def _load_committed_uuids(path):
     try:
         with open(path, encoding="utf-8") as f:
             committed = json.load(f)
-    except (FileNotFoundError, ValueError):
+    except FileNotFoundError:
         return {}
     return {
         v["value"].strip().casefold(): v["uuid"]
@@ -224,8 +226,6 @@ def _gen_galaxy(scrape, committed_uuids=None):
             "uuid": "",
             "value": ""
         }
-
-        # placeholder; replaced below once the value is known
 
         new_template["meta"]["refs"].append(uni["url"])
 
@@ -294,7 +294,8 @@ def _gen_galaxy(scrape, committed_uuids=None):
 
 def main():
     url = "https://unitracker.aspi.org.au"
-    response = requests.get(url)
+    response = requests.get(url, timeout=30)
+    response.raise_for_status()
 
     soup = BeautifulSoup(response.content, 'html5lib')
 
@@ -310,18 +311,9 @@ def main():
         else:
             head = "bloop"
 
-    cluster_path = os.path.join('..', 'clusters', 'china-defence-universities.json')
+    cluster_path = Path(__file__).resolve().parents[1] / "clusters" / "china-defence-universities.json"
     galaxy = _gen_galaxy(articles, _load_committed_uuids(cluster_path))
-
-    print(galaxy)
-
-    # Was: open("china-defence-universities.json", "w") -- written into the
-    # current directory, so clusters/china-defence-universities.json was
-    # never updated.
-    with open(cluster_path, 'w', encoding='utf-8') as g:
-        json.dump(galaxy, g, indent=2, sort_keys=True, ensure_ascii=False)
-        g.write('\n')  # match jq_all_the_things.sh formatting
-    print("Wrote %s" % cluster_path)
+    write_output(cluster_path, galaxy)
 
 
 if __name__ == "__main__":

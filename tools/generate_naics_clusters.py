@@ -8,7 +8,8 @@
 #Note 3 : New uuids are generated on every run (fixed)
 
 import json
-import os
+from pathlib import Path
+from generator_output import write_output
 import csv
 import uuid
 
@@ -25,7 +26,7 @@ galaxy['category']="sector"
 
 values = []
 
-with open('naics.csv', newline='') as csvfile:
+with open('naics.csv', newline='', encoding='utf-8-sig') as csvfile:
     reader = csv.reader(csvfile, delimiter=',', quotechar='"')
     for row in reader:
         #Cluster creation
@@ -97,10 +98,4 @@ with open('naics.csv', newline='') as csvfile:
 
 galaxy['values']=values
 
-# Was: open("naisc_cluster.json", "w") -- a misspelling of "naics", written
-# into the current directory, so clusters/naics.json was never updated.
-cluster_path = os.path.join('..', 'clusters', 'naics.json')
-with open(cluster_path, 'w', encoding='utf-8') as jsonFile:
-    json.dump(galaxy, jsonFile, indent=2, sort_keys=True, ensure_ascii=False)
-    jsonFile.write('\n')  # match jq_all_the_things.sh formatting
-print("Wrote %s" % cluster_path)
+write_output(Path(__file__).resolve().parents[1] / "clusters" / "naics.json", galaxy)
