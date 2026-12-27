@@ -1,158 +1,470 @@
-import requests
+#!/usr/bin/env python3
+"""Refresh the curated ransomware cluster from RansomLook's public group API."""
+
+import argparse
 import json
-from tempfile import NamedTemporaryFile
-import uuid
 import re
+import uuid
+from collections import Counter, defaultdict
+from datetime import datetime, timezone
+from itertools import chain
 from pathlib import Path
+from tempfile import NamedTemporaryFile
+from urllib.parse import quote, unquote
 
-# open clusters/ransomware
-ransompath = Path(__file__).parent.parent.parent / 'clusters' / 'ransomware.json'
-with ransompath.open("r", encoding="utf-8") as ransomware_galaxy:
-    ransom_galaxy = json.load(ransomware_galaxy)
+ROOT = Path(__file__).resolve().parents[2]
+CLUSTER = ROOT / "clusters" / "ransomware.json"
+BASE = "https://www.ransomlook.io"
+GROUP_URL = BASE + "/group/"
+PREFIX = "ransomlook-"
+CONTACTS = {"hash", "jabber", "mail", "matrix", "max", "session", "simplex", "sonar", "telegram", "tox"}
+LOCATION_FIELDS = {
+    "slug",
+    "fqdn",
+    "title",
+    "version",
+    "available",
+    "updated",
+    "lastscrape",
+    "admin",
+    "chat",
+    "fs",
+}
+ACTIVITY = {"first-seen", "last-seen", "post-count"}
+RULE_FIELDS = {
+    "blocks": "raas-rules-count",
+    "latest": "raas-rules-latest",
+    "has_current": "raas-rules-current",
+}
+GROUP_FIELDS = (
+    CONTACTS
+    | set(RULE_FIELDS.values())
+    | {
+        "meta",
+        "affiliates",
+        "captcha",
+        "geckodriver",
+        "javascript_render",
+        "links",
+        "other",
+        "parser",
+        "pgp",
+        "raas",
+        "ransomware_galaxy_value",
+        "has-notes",
+        "has-wallets",
+    }
+)
+MANAGED = (
+    {k.replace("_", "-") for k in GROUP_FIELDS - {"meta"}}
+    | ACTIVITY
+    | {"group", "locations", "fqdn", "description", "activity", "reference"}
+)
 
-# get groups names from ransomlook
-ransomlook_groups = requests.get("https://www.ransomlook.io/api/groups")
-ransomlook_groups = ransomlook_groups.json()
 
-# tracking updated and created clusters
-updated = []
-created = []
+def public_location(site):
+    result = {k: v for k, v in site.items() if k in LOCATION_FIELDS and v not in (None, "")}
+    if not isinstance(result.get("slug"), str) or not result["slug"].strip():
+        raise ValueError("Missing RansomLook location URL")
+    if not all(isinstance(v, (str, bool, int)) for v in result.values()):
+        raise ValueError("Unexpected nested RansomLook location field")
+    return result
 
-# preparing name groups exception management
-# For now, only seen exceptions are groups with a known synonym in parentheses
-# ex: "Eraleign (Apt73)"
-exceptions = []
 
-pattern = re.compile(r'^(.*)\((.*)\)$')
+def public_metadata(group):
+    """Keep public metadata only. Locations can contain very large page captures."""
+    if not isinstance(group, dict) or not group or group.get("private"):
+        raise ValueError("Expected a nonempty public RansomLook group")
+    result = {key: group[key] for key in GROUP_FIELDS | ACTIVITY if key in group}
+    profiles = group.get("profile", [])
+    locations = group.get("locations", [])
+    if not isinstance(profiles, list) or not all(isinstance(p, str) for p in profiles):
+        raise ValueError("Expected a list of profile URLs")
+    if not isinstance(locations, list) or not all(isinstance(site, dict) for site in locations):
+        raise ValueError("Expected a list of locations")
+    if not (result or profiles or locations):
+        raise ValueError("Missing RansomLook group fields")
+    result["profile"] = [url.strip() for url in profiles if url.strip()]
+    result["locations"] = [public_location(site) for site in locations if not site.get("private")]
+    return result
 
-for rlookgroup in ransomlook_groups:
-    match = pattern.match(rlookgroup)
+
+def timestamp(value):
+    dt = datetime.fromisoformat(value.removesuffix("Z"))
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+
+
+def group_summary(response):
+    """Reduce [group, posts] to metadata without retaining any individual post."""
+    if not isinstance(response, list) or len(response) != 2 or not isinstance(response[1], list):
+        raise ValueError("Expected [group, posts] from RansomLook")
+    group = public_metadata(response[0])
+    dates = []
+    count = 0
+    for post in response[1]:
+        if not isinstance(post, dict):
+            raise ValueError("Invalid post in RansomLook response")
+        if not post.get("private"):
+            count += 1
+            if post.get("discovered"):
+                dates.append(timestamp(post["discovered"]))
+    group["post-count"] = count
+    if dates:
+        group["first-seen"] = min(dates)
+        group["last-seen"] = max(dates)
+    return group
+
+
+def add_indexes(groups, get):
+    """Use only exact group matches from the public summary indexes."""
+    by_name = {name.casefold(): group for name, group in groups.items()}
+    for path, flag in (("notes/", "has-notes"), ("crypto/", "has-wallets")):
+        for record in get(path):
+            group = by_name.get(record["name"].casefold())
+            if group is not None:
+                group[flag] = True
+    for record in get("raas-rules/"):
+        group = by_name.get(record["name"].casefold())
+        if group is not None:
+            group.update({key: record[field] for field, key in RULE_FIELDS.items()})
+
+
+def fetch_groups():
+    import requests
+    from requests.adapters import HTTPAdapter
+    from urllib3.util.retry import Retry
+
+    def get(path):
+        response = session.get(BASE + "/api/" + path, timeout=(10, 60))
+        response.raise_for_status()
+        return response.json()
+
+    with requests.Session() as session:
+        retry = Retry(total=3, backoff_factor=1, status_forcelist=(429, 500, 502, 503, 504))
+        session.mount("https://", HTTPAdapter(max_retries=retry))
+        return collect_groups(get)
+
+
+def collect_groups(get):
+    names = get("groups")
+    if not isinstance(names, list) or not names or not all(isinstance(n, str) and n.strip() for n in names):
+        raise ValueError("Expected a nonempty list of group names")
+    groups = {}
+    for name in sorted(set(names)):
+        groups[name] = group_summary(get("group/" + quote(name, safe="")))
+    add_indexes(groups, get)
+    return groups
+
+
+def strings(key, value):
+    """MISP metadata uses strings or arrays of strings, including for flags."""
+    if value is None:
+        return []
+    if isinstance(value, (bool, int, float)):
+        return [json.dumps(value)]
+    if not isinstance(value, str):
+        raise ValueError(f"Unexpected RansomLook value for {key}")
+    if key in CONTACTS:
+        return value.split()
+    if key == "pgp":
+        return [part.strip() for part in value.split("|") if part.strip()]
+    return [value.strip()] if value.strip() else []
+
+
+def add_values(meta, key, values):
+    existing = meta.get(key, [])
+    additions = sorted(set(values).difference(existing))
+    if additions:
+        meta[key] = existing + additions
+
+
+def group_names(name):
+    match = re.fullmatch(r"(.+?)\s*\(([^()]+)\)", name)
     if match:
-        # Name as registred in ransomlook, first known name, synonym
-        exceptions.append((rlookgroup, match.group(1).strip(), match.group(2).strip()))
-
-for rlookgroup in ransomlook_groups:
-    # check if it is an exception
-    true_rlookgroup = rlookgroup
-    synonym = ""
-    if exceptions:
-        for exception in exceptions:
-            if rlookgroup.lower() == exception[0].lower():
-                rlookgroup = exception[1]
-                synonym = exception[2]
-                break
-
-    # get data from ransomlook
-    ransom_data = requests.get(
-        "https://www.ransomlook.io/api/group/" + str(true_rlookgroup)
-    ).json()
-
-    # checking if the cluster exists
-    cluster_exist = False
-    for cluster in ransom_galaxy['values']:
-        if cluster['value'].lower() == rlookgroup.lower():
-            cluster_exist = True
-        elif 'meta' in cluster:
-            if 'synonyms' in cluster['meta']:
-                for syn in cluster['meta']['synonyms']:
-                    if syn.lower() == rlookgroup.lower():
-                        cluster_exist = True
-
-        # Updating the cluster if existing
-        if cluster_exist == True:
-            if 'description' not in cluster:
-                if ransom_data[0]['meta'] is not None:
-                    cluster['description'] = ransom_data[0]['meta']
-            if 'meta' not in cluster:
-                cluster['meta'] = {}
-            if 'links' not in cluster['meta']:
-                cluster['meta']['links'] = []
-
-            if 'locations' in ransom_data[0]:
-                for location in ransom_data[0]['locations']:
-                    if location['slug'] not in cluster['meta']['links']:
-                        cluster['meta']['links'].append(location['slug'])
-
-            if synonym:
-                if 'synonyms' not in cluster['meta']:
-                    cluster['meta']['synonyms'] = []
-                    cluster['meta']['synonyms'].append(synonym)
-
-            if 'refs' not in cluster['meta']:
-                cluster['meta']['refs'] = []
-            if 'profile' in ransom_data[0]:
-                for url in ransom_data[0]['profile']:
-                    if url not in cluster['meta']['refs']:
-                        cluster['meta']['refs'].append(url)
-            url = "https://www.ransomlook.io/group/" + true_rlookgroup
-            if url not in cluster['meta']['refs']:
-                cluster['meta']['refs'].append(url)
-
-            if 'uuid' not in cluster:
-                cluster['uuid'] = str(
-                    uuid.uuid5(
-                        uuid.UUID('10cf658b-5d32-4c4b-bb32-61760a640372'), rlookgroup
-                    )
-                )
-            break
-
-    if cluster_exist == True:
-        updated.append(str(rlookgroup))
-    else:
-        # creating a new cluster
-        created.append(str(rlookgroup))
-        new_cluster = {}
-        new_cluster['value'] = rlookgroup
-        if ransom_data[0]['meta'] is not None:
-            new_cluster['description'] = ransom_data[0]['meta']
-        new_cluster['meta'] = {}
-
-        new_cluster['meta']["links"] = []
-        if 'locations' in ransom_data[0]:
-            for location in ransom_data[0]['locations']:
-                if location['slug'] not in new_cluster['meta']['links']:
-                    new_cluster['meta']["links"].append(location['slug'])
-
-        if synonym:
-            new_cluster['meta']['synonyms'] = []
-            new_cluster['meta']['synonyms'].append(synonym)
-
-        new_cluster['meta']["refs"] = []
-
-        url = "https://www.ransomlook.io/group/" + true_rlookgroup
-        if url not in new_cluster['meta']['refs']:
-
-            new_cluster['meta']['refs'].append(url)
-
-        if 'profile' in ransom_data[0]:
-            for url in ransom_data[0]['profile']:
-                if url not in new_cluster['meta']['refs']:
-                    new_cluster['meta']["refs"].append(url)
-        new_cluster['uuid'] = str(
-            uuid.uuid5(uuid.UUID('10cf658b-5d32-4c4b-bb32-61760a640372'), rlookgroup)
-        )
-
-        ransom_galaxy['values'].append(new_cluster)
+        return [part.strip() for part in match.groups()]
+    return [name.strip()]
 
 
-print("\n" + str(len(updated)) + " clusters updated:")
-print(updated)
+def as_record(name, data):
+    # MISP metadata only accepts strings, so keep associated fields in one string.
+    return json.dumps({"group": name, **data}, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
 
-print("\n" + str(len(created)) + " clusters created:")
-print(created)
 
-print("\nTotal modified :" + str(len(updated) + len(created)))
+def merge_group(entry, fields, name, group):
+    meta = entry["meta"]
+    fields["group"].add(name)
+    page = GROUP_URL + quote(name, safe="")
+    fields["reference"].add(page)
+    current = {s.casefold() for s in [entry["value"], *meta.get("synonyms", [])]}
+    add_values(meta, "synonyms", [s for s in group_names(name) if s.casefold() not in current])
+    refs = list(group["profile"])
+    if not any(unquote(ref).casefold() == (GROUP_URL + name).casefold() for ref in meta.get("refs", [])):
+        refs.append(page)
+    add_values(meta, "refs", refs)
+    add_values(meta, "links", [site["slug"] for site in group["locations"]])
+    for site in group["locations"]:
+        fields["locations"].add(as_record(name, site))
+        if site.get("fqdn"):
+            fields["fqdn"].add(site["fqdn"])
+    for key in GROUP_FIELDS:
+        fields[key.replace("_", "-")].update(strings(key, group.get(key)))
 
-# Write beside the target so replacement is atomic, even with concurrent runs.
-ransom_galaxy['version'] += 1
-output = NamedTemporaryFile(mode="w", encoding="utf-8", dir=ransompath.parent,
-                            prefix=".ransomware-", delete=False)
-temporary = Path(output.name)
-try:
-    with output:
-        json.dump(ransom_galaxy, output, indent=2, ensure_ascii=False, sort_keys=True)
-        output.write("\n")
-    temporary.chmod(ransompath.stat().st_mode & 0o777)
-    temporary.replace(ransompath)
-finally:
-    temporary.unlink(missing_ok=True)
+
+def add_activity(fields, records):
+    counts = []
+    for name, group in records:
+        if "post-count" in group:
+            count = group["post-count"]
+            if type(count) is not int or count < 0:
+                raise ValueError("Invalid public post count")
+            counts.append(count)
+            if len(records) > 1:
+                fields["activity"].add(as_record(name, {k: group[k] for k in ACTIVITY if k in group}))
+    if counts:
+        fields["post-count"].add(str(sum(counts)))
+    for key, select in (("first-seen", min), ("last-seen", max)):
+        dates = [timestamp(g[key]) for _, g in records if g.get(key)]
+        if dates:
+            fields[key].add(select(dates))
+
+
+def enrich(entry, records):
+    """Merge shared MISP fields and rebuild the source-owned fields together."""
+    meta = entry.setdefault("meta", {})
+    fields = defaultdict(set)
+    for name, group in records:
+        merge_group(entry, fields, name, group)
+    add_activity(fields, records)
+    descriptions = sorted(fields.pop("meta", set()))
+    if descriptions and not entry.get("description"):
+        entry["description"] = descriptions[0]
+    fields["description"].update(d for d in descriptions if d != entry.get("description"))
+    for key in MANAGED:
+        if fields[key]:
+            meta[PREFIX + key] = sorted(fields[key])
+        else:
+            meta.pop(PREFIX + key, None)
+
+
+class GroupIndex:
+    """Resolve existing source references before names that may overlap other aliases."""
+
+    def __init__(self, entries):
+        self.refs = defaultdict(list)
+        self.names = {}
+        self.aliases = defaultdict(list)
+        for entry in entries:
+            self.add(entry)
+
+    def add(self, entry):
+        self.names[entry["value"].casefold()] = entry
+        if entry.get("uuid"):
+            self.names[entry["uuid"].casefold()] = entry
+        meta = entry.get("meta", {})
+        for ref in set(meta.get("refs", [])) | set(meta.get(PREFIX + "reference", [])):
+            self.refs[unquote(ref).casefold()].append(entry)
+        self.add_aliases(entry, meta.get("synonyms", []))
+
+    def add_aliases(self, entry, aliases):
+        for alias in aliases:
+            key = alias.casefold()
+            if key not in self.names and all(other is not entry for other in self.aliases[key]):
+                self.aliases[key].append(entry)
+
+    @staticmethod
+    def unique(matches, name):
+        if any(other is not matches[0] for other in matches):
+            raise ValueError(f"Ambiguous RansomLook group {name}")
+        return matches[0]
+
+    def match(self, name, group):
+        linked = self.refs.get((GROUP_URL + name).casefold())
+        if linked:
+            return self.unique(linked, name)
+        for candidate in [group.get("ransomware_galaxy_value"), *group_names(name)]:
+            if not candidate:
+                continue
+            key = candidate.strip().casefold()
+            if key in self.names:
+                return self.names[key]
+            if key in self.aliases:
+                return self.unique(self.aliases[key], name)
+        return None
+
+
+# These are reviewed statements from the named group's public description.
+# Require both group pages and the source wording on each refresh.
+REBRANDS = {
+    "arcane": (
+        "sabbath",
+        "Arcane first emerged in mid-2021 under the UNC2190 cluster and later rebranded as Sabbath,",
+    ),
+    "axxes": (
+        "midas",
+        "Axxes ransomware emerged as a rebranded version of the previously known Midas ransomware group,",
+    ),
+    "black suit": (
+        "royal",
+        "BlackSuit first appeared in May 2023 and is a confirmed rebrand or direct evolution of Royal Ransomware.",
+    ),
+    "cyclops": ("knight", "Cyclops ransomware was rebranded as Knight around"),
+    "eruption": ("sabbath", "Rebranded to Sabbath."),
+    "nova": ("ralord", "Rebrand of RALord"),
+    "worldleaks": (
+        "hunters",
+        'History and Origins<br/><br/>Origins: Formerly known as "Hunters International,"',
+    ),
+}
+IDENTIFIERS = {
+    "tox": re.compile(r"[0-9a-f]{76}"),
+    "session": re.compile(r"05[0-9a-f]{64}"),
+    "mail": re.compile(r"[^@\s]+@[^@\s]+\.[^@\s]+"),
+    "fqdn": re.compile(r"[a-z2-7]{56}\.onion"),
+}
+RELATION_TAG = 'ransomlook:relationship="{}"'
+EVIDENCE_TAGS = {RELATION_TAG.format("shared-" + key) for key in IDENTIFIERS} | {
+    RELATION_TAG.format("reported-rebrand")
+}
+
+
+def shared_identifiers(matched):
+    """Count distinct observations per UUID pair, never per site or alias."""
+    owners = defaultdict(set)
+    for uid, entry in matched.items():
+        for key, pattern in IDENTIFIERS.items():
+            for value in entry["meta"].get(PREFIX + key, []):
+                if pattern.fullmatch(value.casefold()):
+                    owners[key, value.casefold()].add(uid)
+    counts = Counter()
+    for (key, _), ids in owners.items():
+        # Skip widely reused identifiers instead of linking every possible pair.
+        if len(ids) == 2:
+            counts[tuple(sorted(ids)), key] += 1
+    for (pair, key), count in counts.items():
+        # A single host can be a third-party service or a reused address.
+        if key != "fqdn" or count >= 2:
+            yield pair, "shared-" + key
+
+
+def reported_rebrands(records):
+    sources = {name.casefold(): (uid, group) for uid, items in records.items() for name, group in items}
+    for name, (other, phrase) in REBRANDS.items():
+        if name in sources and other in sources:
+            uid, group = sources[name]
+            target = sources[other][0]
+            description = (group.get("meta") or "").strip().replace("\r", "")
+            if uid != target and description.startswith(phrase):
+                yield (uid, target), "reported-rebrand"
+
+
+def generated_relation(relation, matched):
+    tags = relation.get("tags", [])
+    return (
+        relation["type"] == "related-to"
+        and relation["dest-uuid"] in matched
+        and bool(tags)
+        and set(tags) <= EVIDENCE_TAGS
+    )
+
+
+def update_relationships(entries, records):
+    """Refresh only our own suggestions when both endpoints were observed."""
+    matched = {e["uuid"]: e for e in entries if e.get("uuid") in records}
+    evidence = defaultdict(lambda: defaultdict(set))
+    for (left, right), reason in chain(shared_identifiers(matched), reported_rebrands(records)):
+        tag = RELATION_TAG.format(reason)
+        evidence[left][right].add(tag)
+        evidence[right][left].add(tag)
+
+    for uid, entry in matched.items():
+        original = entry.get("related", [])
+        retained = [rel for rel in original if not generated_relation(rel, matched)]
+        existing = {rel["dest-uuid"] for rel in retained}
+        for target in sorted(evidence[uid].keys() - existing):
+            retained.append(
+                {"dest-uuid": target, "type": "related-to", "tags": sorted(evidence[uid][target])}
+            )
+        if retained:
+            entry["related"] = retained
+        elif original:
+            del entry["related"]
+
+
+def update_cluster(cluster, groups):
+    if not isinstance(groups, dict) or not groups:
+        raise ValueError("Expected a nonempty group snapshot")
+    entries = cluster["values"]
+    original = json.dumps(entries, sort_keys=True)
+    index = GroupIndex(entries)
+    records = defaultdict(list)
+    # Resolve names with explicit aliases before standalone names, even when
+    # the alias sorts first. Keep metadata aggregation in source-name order.
+    for name in sorted(groups, key=lambda n: (-len(group_names(n)), n)):
+        if not name.strip():
+            raise ValueError("Empty RansomLook group name")
+        group = public_metadata(groups[name])
+        entry = index.match(name, group)
+        if entry is None:
+            entry = {"value": group_names(name)[0]}
+            entries.append(entry)
+            index.add(entry)
+        if not entry.get("uuid"):
+            entry["uuid"] = str(uuid.uuid5(uuid.UUID(cluster["uuid"]), entry["value"]))
+        index.add_aliases(entry, group_names(name))
+        records[entry["uuid"]].append((name, group))
+    for entry in entries:
+        if entry.get("uuid") in records:
+            enrich(entry, sorted(records[entry["uuid"]]))
+    update_relationships(entries, records)
+    if original == json.dumps(entries, sort_keys=True):
+        return False
+    cluster["version"] += 1
+    return True
+
+
+def write_json(path, data):
+    output = NamedTemporaryFile(
+        mode="w", encoding="utf-8", dir=path.parent, prefix=f".{path.stem}-", delete=False
+    )
+    temporary = Path(output.name)
+    try:
+        with output:
+            json.dump(data, output, indent=2, ensure_ascii=False, sort_keys=True)
+            output.write("\n")
+        if path.exists():
+            temporary.chmod(path.stat().st_mode & 0o777)
+        temporary.replace(path)
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--cluster", type=Path, default=CLUSTER, help="Existing cluster to update")
+    parser.add_argument("--dry-run", action="store_true", help="Report changes without writing the cluster")
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument(
+        "--snapshot", type=Path, help="Read a public group snapshot instead of using the network"
+    )
+    source.add_argument("--save-snapshot", type=Path, help="Save public metadata for offline replays")
+    args = parser.parse_args()
+    if args.save_snapshot and args.save_snapshot.resolve() == args.cluster.resolve():
+        parser.error("Choose a separate path for the snapshot")
+    cluster = json.loads(args.cluster.read_text(encoding="utf-8"))
+    before = len(cluster["values"])
+    groups = json.loads(args.snapshot.read_text(encoding="utf-8")) if args.snapshot else fetch_groups()
+    changed = update_cluster(cluster, groups)
+    if args.save_snapshot:
+        write_json(args.save_snapshot, groups)
+    if changed and not args.dry_run:
+        write_json(args.cluster, cluster)
+    print(
+        f"{len(groups)} groups, {len(cluster['values']) - before} new entries, "
+        f"version {cluster['version']}, changed={changed}"
+    )
+
+
+if __name__ == "__main__":
+    main()
