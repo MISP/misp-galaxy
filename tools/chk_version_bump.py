@@ -33,13 +33,39 @@ def _repo_root():
 
 
 def _git(root, *args):
-    return subprocess.run(["git", "-C", root, *args], capture_output=True, text=True)
+    return subprocess.run(["git", "-C", root, *args], capture_output=True, text=True, check=False)
 
 
 def _content_without_version(doc):
     """A stable rendering of the document with `version` removed."""
     trimmed = {k: v for k, v in doc.items() if k != "version"}
     return json.dumps(trimmed, sort_keys=True, ensure_ascii=False)
+
+
+def compare_files(root, paths, baseline):
+    """Separate version problems from additions and valid increases."""
+    problems, ok = [], []
+    for rel in paths:
+        path = os.path.join(root, rel)
+        if not os.path.exists(path):
+            continue  # deleted
+        with open(path, encoding="utf-8") as f:
+            new = json.load(f)
+        blob = _git(root, "show", "%s:%s" % (baseline, rel))
+        if blob.returncode != 0:
+            ok.append((rel, "new file", None, new.get("version")))
+            continue
+        old = json.loads(blob.stdout)
+
+        old_v, new_v = old.get("version"), new.get("version")
+        if old_v == new_v and _content_without_version(old) == _content_without_version(new):
+            continue  # formatting only
+        if isinstance(old_v, (int, float)) and isinstance(new_v, (int, float)) and new_v > old_v:
+            ok.append((rel, "bumped", old_v, new_v))
+        else:
+            problems.append((rel, old_v, new_v))
+
+    return problems, ok
 
 
 def main():
@@ -60,27 +86,7 @@ def main():
         print("No cluster or galaxy files changed against %s." % args.baseline)
         return 0
 
-    problems, ok = [], []
-    for rel in paths:
-        path = os.path.join(root, rel)
-        if not os.path.exists(path):
-            continue  # deleted
-        with open(path, encoding="utf-8") as f:
-            new = json.load(f)
-        blob = _git(root, "show", "%s:%s" % (args.baseline, rel))
-        if blob.returncode != 0:
-            ok.append((rel, "new file", None, new.get("version")))
-            continue
-        old = json.loads(blob.stdout)
-
-        old_v, new_v = old.get("version"), new.get("version")
-        if old_v == new_v and _content_without_version(old) == _content_without_version(new):
-            continue  # formatting only
-        if isinstance(old_v, (int, float)) and isinstance(new_v, (int, float)) and new_v > old_v:
-            ok.append((rel, "bumped", old_v, new_v))
-        else:
-            problems.append((rel, old_v, new_v))
-
+    problems, ok = compare_files(root, paths, args.baseline)
     for rel, why, old_v, new_v in ok:
         print("  OK    %-56s %s (%s -> %s)" % (rel, why, old_v, new_v))
     for rel, old_v, new_v in problems:
