@@ -12415,7 +12415,18 @@
       ],
       "uuid": "b959c31d-a5da-424b-a84d-1054731dc3c5",
       "value": "AdaptixC2"
+    },
+    {
+      "description": "NemesIIS Autohunt is a self-propagating Windows worm that exploits the NemesIIS vulnerability (CVE-2026-142748) in classic ASP.NET on IIS to compromise internet-facing web servers. ESET first reported it on December 14, 2026, and Microsoft Threat Intelligence and Beazley Security published their own analyses shortly afterwards. The worm pulls country IP ranges from the legitimate IPdeny service and fingerprints hosts for IIS and ASP.NET. After a successful exploit it downloads itself onto the new server, sets up SYSTEM scheduled tasks disguised as Windows Defender updates, and reports the compromised host to its C2. A separate loader installs the worm and adds Microsoft Defender exclusions, and Beazley Security says it also fetches additional payloads from an FTP server.",
+      "meta": {
+        "refs": [
+          "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
+          "https://labs.beazley.security/advisories/BSL-A1259"
+        ]
+      },
+      "uuid": "46a40ac8-a3c9-4a11-bf66-1c84311d1374",
+      "value": "NemesIIS Autohunt"
     }
   ],
-  "version": 196
+  "version": 197
 }
