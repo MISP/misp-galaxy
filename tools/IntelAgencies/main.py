@@ -1,3 +1,4 @@
+from urllib.parse import urljoin
 from modules.api import WikipediaAPI
 from modules.intel import IntelAgency, Meta, Galaxy, Cluster
 import os
@@ -59,7 +60,7 @@ def get_notes_on_lower_level(content):
             if a_tag:
                 title = a_tag.get('title', description)
                 if a_tag.has_attr('href'):
-                    link_href = f'{WIKIPEDIA_URL}{a_tag["href"]}'
+                    link_href = urljoin(WIKIPEDIA_URL, a_tag["href"])
 
             if len(synonyms) == 0 or synonyms[0] == title:
                 synonyms = None
