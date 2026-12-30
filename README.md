@@ -444,7 +444,7 @@ Category: *asset* - source: *https://github.com/mitre/cti* - total: *18* element
 
 [MITRE ATLAS Techniques](https://www.misp-galaxy.org/mitre-atlas-attack-pattern) - Techniques from MITRE ATLAS (Adversarial Threat Landscape for Artificial-Intelligence Systems).
 
-Category: *attack-pattern* - source: *https://github.com/mitre-atlas/atlas-data* - total: *235* elements
+Category: *attack-pattern* - source: *https://github.com/mitre-atlas/atlas-data* - total: *240* elements
 
 [[HTML](https://www.misp-galaxy.org/mitre-atlas-attack-pattern)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/mitre-atlas-attack-pattern.json)]
 
