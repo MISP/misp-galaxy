@@ -692,7 +692,7 @@ Category: *tool* - source: *Various* - total: *2239* elements
 
 [RAT](https://www.misp-galaxy.org/rat) - remote administration tool or remote access tool (RAT), also called sometimes remote access trojan, is a piece of software or programming that allows a remote "operator" to control a system as if they have physical access to that system.
 
-Category: *tool* - source: *MISP Project* - total: *272* elements
+Category: *tool* - source: *MISP Project* - total: *273* elements
 
 [[HTML](https://www.misp-galaxy.org/rat)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/rat.json)]
 
@@ -780,7 +780,7 @@ Category: *scor* - source: *https://misp-galaxy.org/scor-tens/* - total: *30* el
 
 [Sector](https://www.misp-galaxy.org/sector) - Activity sectors
 
-Category: *sector* - source: *CERT-EU* - total: *119* elements
+Category: *sector* - source: *CERT-EU* - total: *128* elements
 
 [[HTML](https://www.misp-galaxy.org/sector)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/sector.json)]
 
@@ -852,7 +852,7 @@ Category: *tool* - source: *https://github.com/AssoEchap/stalkerware-indicators*
 
 [Stealer](https://www.misp-galaxy.org/stealer) - A list of malware stealer.
 
-Category: *tool* - source: *Open Sources* - total: *23* elements
+Category: *tool* - source: *Open Sources* - total: *24* elements
 
 [[HTML](https://www.misp-galaxy.org/stealer)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/stealer.json)]
 
