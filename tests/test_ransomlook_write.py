@@ -213,6 +213,25 @@ def test_group_references_use_canonical_pages_and_preserve_general_refs(updater,
     assert not updater.update_cluster(cluster, groups)
 
 
+def test_profile_entries_that_are_not_urls_are_skipped(updater, cluster):
+    profiles = [
+        " https://example.org/profile ",
+        "# example.org published nov 30 2022",
+        "https://",
+        "note.txt",
+        "http://example.org/a",
+    ]
+    groups = {"Example": {"profile": profiles}}
+    assert updater.update_cluster(cluster, groups)
+    (entry,) = cluster["values"]
+    assert set(entry["meta"]["refs"]) == {
+        "https://example.org/profile",
+        "http://example.org/a",
+        updater.GROUP_URL + "Example",
+    }
+    assert not updater.update_cluster(cluster, groups)
+
+
 def test_merge_relationship_evidence_and_refresh(updater, cluster):
     contact = "ab" * 38
     groups = {

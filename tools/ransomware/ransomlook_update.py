@@ -11,7 +11,7 @@ from datetime import datetime, timezone
 from itertools import chain
 from pathlib import Path
 from tempfile import NamedTemporaryFile
-from urllib.parse import quote, unquote
+from urllib.parse import quote, unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[2]
 CLUSTER = ROOT / "clusters" / "ransomware.json"
@@ -73,6 +73,15 @@ def public_location(site):
     return result
 
 
+def is_web_url(value):
+    """RansomLook profiles are free text and can also hold comments."""
+    try:
+        parts = urlsplit(value)
+    except ValueError:
+        return False
+    return parts.scheme in ("http", "https") and bool(parts.netloc)
+
+
 def public_metadata(group):
     """Keep public metadata only. Locations can contain very large page captures."""
     if not isinstance(group, dict) or not group or group.get("private"):
@@ -86,7 +95,7 @@ def public_metadata(group):
         raise ValueError("Expected a list of locations")
     if not (result or profiles or locations):
         raise ValueError("Missing RansomLook group fields")
-    result["profile"] = [url.strip() for url in profiles if url.strip()]
+    result["profile"] = [url.strip() for url in profiles if is_web_url(url.strip())]
     result["locations"] = [public_location(site) for site in locations if not site.get("private")]
     return result
 
