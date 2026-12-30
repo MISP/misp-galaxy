@@ -2826,13 +2826,6 @@
           "type": "mitigates"
         },
         {
-          "dest-uuid": "8932f230-c3b0-57eb-b6ad-0c21927963a8",
-          "tags": [
-            "estimative-language:likelihood-probability=\"almost-certain\""
-          ],
-          "type": "mitigates"
-        },
-        {
           "dest-uuid": "a18245d0-2fb1-5f72-a069-5c176a0a11df",
           "tags": [
             "estimative-language:likelihood-probability=\"almost-certain\""
@@ -2869,6 +2862,13 @@
         },
         {
           "dest-uuid": "cf34558d-6970-51aa-a43e-d345b9cf7d38",
+          "tags": [
+            "estimative-language:likelihood-probability=\"almost-certain\""
+          ],
+          "type": "mitigates"
+        },
+        {
+          "dest-uuid": "f7b96ad2-72ff-53a0-9560-ad11e4e99837",
           "tags": [
             "estimative-language:likelihood-probability=\"almost-certain\""
           ],
@@ -3444,7 +3444,7 @@
       "value": "Memory Hardening - AML.M0031"
     },
     {
-      "description": "Define enforceable security boundaries around AI agent tools, data sources, identities, and execution environments. Mediate access through authenticated APIs, isolate code execution via containers or virtual machines, restrict filesystem and network access, and limit tool invocation rates. Build execution environments from clean base images for each run, and do not carry forward any operational state. These controls limit the ability of untrusted processes or compromised components to affect the broader system.\n\nWhen AI agents share infrastructure, isolate each agent's identity, credentials, state, storage, messaging, tools, and network access in order to prevent undesired agent-to-agent communication channels or coordination. Run the highest-risk workloads in network-isolated or air-gapped environments.",
+      "description": "Define enforceable security boundaries around AI agent tools, data sources, identities, and execution environments. Mediate access through authenticated APIs, isolate code execution via containers or virtual machines, restrict filesystem and network access, and limit tool invocation rates. Build execution environments from clean base images for each run, and do not carry forward any operational state. These controls limit the ability of untrusted processes or compromised components to affect the broader system.\n\nWhen AI agents share infrastructure, isolate each agent's identity, credentials, state, storage, messaging, tools, and network access in order to prevent undesired agent-to-agent communication channels or coordination. Containers or virtualized environments for agents on a shared host should be segmented and run with least privileges and read-only mounted paths, with restrictions enforced outside the agent. Run the highest-risk workloads in network-isolated or air-gapped environments.",
       "meta": {
         "categories": [
           "Technical - Cyber"
@@ -3482,6 +3482,13 @@
         },
         {
           "dest-uuid": "6af60214-f4f1-5eea-8d5d-d137b12012a6",
+          "tags": [
+            "estimative-language:likelihood-probability=\"almost-certain\""
+          ],
+          "type": "mitigates"
+        },
+        {
+          "dest-uuid": "8a98b993-8854-5fdd-ae81-4256db9e7a2d",
           "tags": [
             "estimative-language:likelihood-probability=\"almost-certain\""
           ],
@@ -3611,13 +3618,6 @@
           "type": "mitigates"
         },
         {
-          "dest-uuid": "8932f230-c3b0-57eb-b6ad-0c21927963a8",
-          "tags": [
-            "estimative-language:likelihood-probability=\"almost-certain\""
-          ],
-          "type": "mitigates"
-        },
-        {
           "dest-uuid": "b23b5475-a05e-5b4a-8e9f-8c758dd0cda8",
           "tags": [
             "estimative-language:likelihood-probability=\"almost-certain\""
@@ -3626,6 +3626,13 @@
         },
         {
           "dest-uuid": "b4ff36d0-1744-526d-a115-cd0d85cf6814",
+          "tags": [
+            "estimative-language:likelihood-probability=\"almost-certain\""
+          ],
+          "type": "mitigates"
+        },
+        {
+          "dest-uuid": "f7b96ad2-72ff-53a0-9560-ad11e4e99837",
           "tags": [
             "estimative-language:likelihood-probability=\"almost-certain\""
           ],
@@ -3874,13 +3881,6 @@
           "type": "mitigates"
         },
         {
-          "dest-uuid": "8932f230-c3b0-57eb-b6ad-0c21927963a8",
-          "tags": [
-            "estimative-language:likelihood-probability=\"almost-certain\""
-          ],
-          "type": "mitigates"
-        },
-        {
           "dest-uuid": "8a6e541e-b33f-522f-8f57-f83fd33902ea",
           "tags": [
             "estimative-language:likelihood-probability=\"almost-certain\""
@@ -3973,6 +3973,13 @@
         },
         {
           "dest-uuid": "ebfd71bd-35d2-5dc4-9a7d-48f41ec91ac8",
+          "tags": [
+            "estimative-language:likelihood-probability=\"almost-certain\""
+          ],
+          "type": "mitigates"
+        },
+        {
+          "dest-uuid": "f7b96ad2-72ff-53a0-9560-ad11e4e99837",
           "tags": [
             "estimative-language:likelihood-probability=\"almost-certain\""
           ],
@@ -4781,5 +4788,5 @@
       "value": "AI Agent External Resource Lifecycle Management - AML.M0043"
     }
   ],
-  "version": 16
+  "version": 17
 }

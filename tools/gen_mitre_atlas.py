@@ -48,6 +48,7 @@ RETIRED_SUCCESSOR = {
     'AML.T0056': 'AML.T0085.003',      # 2026.10: Extract LLM System Prompt -> System Instructions
     'AML.T0057': 'AML.T0085.002',      # 2026.10: LLM Data Leakage -> Conversation Context and Memory
     'AML.T0018.002': 'AML.T0148',      # 2026.11: Embed Malware -> Embed Malicious Code in AI Artifacts
+    'AML.T0051.002': 'AML.T0157',      # 2026.12: Triggered -> AI Agent Activation
 }
 
 parser = argparse.ArgumentParser(
