@@ -232,6 +232,30 @@ def test_profile_entries_that_are_not_urls_are_skipped(updater, cluster):
     assert not updater.update_cluster(cluster, groups)
 
 
+def test_malformed_site_urls_are_repaired_in_links(updater, cluster):
+    slugs = [
+        "http://example.org/",
+        "http:// example.org/a",
+        "https://example.org/b ",
+        "http://ftp://user:pass@192.0.2.1",
+        "http:// http://example.org/",
+        "tonsite://example.ton",
+    ]
+    groups = {"Example": {"locations": [{"slug": slug} for slug in slugs]}}
+    assert updater.update_cluster(cluster, groups)
+    (entry,) = cluster["values"]
+    assert entry["meta"]["links"] == [
+        "ftp://user:pass@192.0.2.1",
+        "http://example.org/",
+        "http://example.org/a",
+        "https://example.org/b",
+        "tonsite://example.ton",
+    ]
+    # The source records keep the URL exactly as RansomLook reports it.
+    assert {json.loads(v)["slug"] for v in entry["meta"]["ransomlook-locations"]} == set(slugs)
+    assert not updater.update_cluster(cluster, groups)
+
+
 def test_merge_relationship_evidence_and_refresh(updater, cluster):
     contact = "ab" * 38
     groups = {
