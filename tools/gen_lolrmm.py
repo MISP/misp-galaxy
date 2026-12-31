@@ -37,14 +37,22 @@ def clean_list(values):
     return out
 
 
+def clean_url(value):
+    """Keep only the link when LOLRMM adds a note after it."""
+    text = str(value).strip()
+    if text.startswith(("http://", "https://")):
+        return text.split()[0]
+    return text
+
+
 def build_meta(entry):
     meta = {}
 
     details = entry.get("Details", {})
     artifacts = entry.get("Artifacts", {})
 
-    refs = clean_list(as_list(entry.get("References")))
-    website = str(details.get("Website", "")).strip()
+    refs = [clean_url(ref) for ref in clean_list(as_list(entry.get("References")))]
+    website = clean_url(details.get("Website") or "")
     if website:
         refs.append(website)
     detections = [d for d in as_list(entry.get("Detections")) if isinstance(d, dict)]
