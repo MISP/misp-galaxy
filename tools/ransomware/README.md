@@ -52,7 +52,7 @@ fields and empty strings are omitted.
 | --- | --- |
 | Group name and parenthesized alias | `ransomlook-group`, `value` and `meta.synonyms` |
 | Group pages | `meta.ransomlook-reference` lists the canonical, URL-encoded group pages. For example, `["https://www.ransomlook.io/group/black%20suit"]`. Entries mapped to multiple groups include every matching page. |
-| Group pages, profiles and other references | `meta.refs` retains all existing references and adds missing group and profile URLs. |
+| Group pages, profiles and other references | `meta.refs` retains all existing references and adds missing group and profile URLs. Profile entries that are not HTTP(S) URLs are skipped. |
 | Group text (`meta`) | Fills an empty description. Different source text is kept in `meta.ransomlook-description`. |
 | Site URLs and hostnames | `meta.links` and `meta.ransomlook-fqdn` |
 | Public site records | Each `meta.ransomlook-locations` string encodes one JSON object with its group, URL (`slug`), hostname, title, version, availability, timestamps, admin, chat and file server flags when present. |

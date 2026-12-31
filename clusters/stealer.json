@@ -373,6 +373,20 @@
       "value": "Warden Stealer"
     },
     {
+      "description": "Lunex Stealer is an information stealer sold as a malware-as-a-service platform. Earlier campaigns used compromised websites showing ClickFix-style fake Cloudflare verification pages to lead victims to an MSI package, and one of its loaders abused a vulnerable AMD driver to blind security products. In December 2026 ThreatDown documented a new five-stage delivery chain targeting the European hospitality sector: a heavily obfuscated JScript file of about 22 MB passes a PowerShell stager through a named pipe instead of writing it to disk, followed by a small loader and a custom-encrypted DLL that delivers the stealer. It steals saved passwords, cookies, autofill data and payment cards from Chromium-based browsers, cryptocurrency wallets, Telegram data and FileZilla and WinSCP configuration files. It also installs a Chrome extension disguised as Google Translate together with a PowerShell-based native messaging host, com.lunex.explorer, and reads its command-and-control address from an Ethereum smart contract.",
+      "meta": {
+        "refs": [
+          "https://www.threatdown.com/blog/lunex-stealer/",
+          "https://securityarsenal.com/blog/lunex-stealer-irahook-rat-and-patchwork-quilted-tiger-otx-pulse-analysis-infostealer-delivery-chains-etherhiding-c2-and-credential-theft-detection-pack"
+        ],
+        "synonyms": [
+          "Lunex"
+        ]
+      },
+      "uuid": "1087c0b7-7c8b-4de4-8254-943ac3da0354",
+      "value": "Lunex Stealer"
+    },
+    {
       "description": "Remus is a 64-bit Windows information stealer sold as malware-as-a-service, which Flashpoint first saw for sale in underground communities in March 2026. Gen Threat Labs, which published a technical analysis in April 2026, attributes it to the Lumma Stealer family based on shared string obfuscation, anti-VM checks, direct syscalls and a nearly identical Application-Bound Encryption bypass, and refers to earlier 64-bit test builds as Tenzor; Flashpoint reports that its developer denies it is a Lumma rebrand. It steals stored browser passwords, cookies and cryptocurrency, and unlike Lumma it resolves its command-and-control servers through Ethereum smart contracts (EtherHiding) instead of Steam and Telegram dead drops and adds new anti-analysis checks.",
       "meta": {
         "refs": [
@@ -406,7 +420,18 @@
       },
       "uuid": "e509fbf1-e883-471c-930b-a4c668f0e56f",
       "value": "Mops Stealer"
+    },
+    {
+      "description": "RevStealer is a Windows information stealer that takes browser credentials and cookies, cryptocurrency wallets, password manager data, VPN and messaging data, and gaming platform accounts. Morphisec documented it being delivered through a trojanized Electron app posing as a free \"Claude Opus 5\" desktop client. In September 2026 Elastic Security Labs published an analysis that tracks the related activity as REF2859 and describes game-cheat lures spread through hijacked YouTube channels. Notable features are a weighted sandbox scoring system, indirect syscalls, fallback C2 addresses read from Polygon smart contracts, self-deletion with no persistence, and follow-on modules that its C2 can deliver.",
+      "meta": {
+        "refs": [
+          "https://www.morphisec.com/blog/revstealer-silence-is-its-greatest-weapon/",
+          "https://www.elastic.co/security-labs/threat-command/revstealer-credential-harvesting-infostealer"
+        ]
+      },
+      "uuid": "b452a4e2-17f4-4fba-a34e-5397d63403dd",
+      "value": "RevStealer"
     }
   ],
-  "version": 22
+  "version": 24
 }
