@@ -9449,7 +9449,7 @@
     {
       "description": "Ransomware. Infection: drive-by-download; Platform: Windows; Extorsion by Prepaid Voucher",
       "meta": {
-        "Encryption": "RSA",
+        "encryption": "RSA",
         "extensions": [
           ".LOL!",
           ".OMG!"
@@ -28750,11 +28750,8 @@
           ".l33ch"
         ],
         "payment-method": "Bitcoin",
-        "ransomenotes": [
+        "ransomnotes": [
           "All of your files have been encrypted.\nTo unlock them, please send 1 bitcoin(s) to BTC address: 1BtUL5dhVXHwKLqSdhjyjK9Pe64Vc6CEH1 Afterwards,\nI please email your transaction ID to: this.email.address@gmail.com\nThank you and have a nice day! Encryption Log: ..."
-        ],
-        "ransomenotes-refs": [
-          "https://1.bp.blogspot.com/-OF8CopM3MUw/X-XLjUmRkYI/AAAAAAAAXpY/1mLe136SuT8DuruWJfwIVY5WnVs5B1gcgCLcBGAsYHQ/s943/txt-note.png"
         ],
         "ransomnotes-filenames": [
           "___RECOVER__FILES__.jcrypt.txt",
@@ -28767,6 +28764,9 @@
           "___RECOVER__FILES__.iam_watching.txt",
           "___RECOVER__FILES__.titancrypt.txt",
           "_#ODZYSKAJ_PLIKI--.JEBAĆ_BYDGOSZCZ!!!.txt"
+        ],
+        "ransomnotes-refs": [
+          "https://1.bp.blogspot.com/-OF8CopM3MUw/X-XLjUmRkYI/AAAAAAAAXpY/1mLe136SuT8DuruWJfwIVY5WnVs5B1gcgCLcBGAsYHQ/s943/txt-note.png"
         ],
         "refs": [
           "https://id-ransomware.blogspot.com/2020/12/jcrypt-ransomware.html",
@@ -28956,6 +28956,46 @@
     {
       "description": "BlackCat (ALPHV) is ransomware written in Rust. The ransomware makes heavy use of plaintext JSON configuration files to specify the ransomware functionality. BlackCat has many advanced capabilities like escalating privileges and bypassing UAC make use of AES and ChaCha20 or Salsa encryption, may use the Restart Manager, can delete volume shadow copies, can enumerate disk volumes and network shares automatically, and may kill specific processes and services. The ransomware exists for both Windows, Linux, and ESXi systems. Multiple extortion techniques are used by the BlackCat gang, such as exfiltrating victim data before the ransomware deployment, threats to release data if the ransomw is not paid, and distributed denial-of-service (DDoS) attacks.",
       "meta": {
+        "TTP": [
+          "LLMNR/NBT-NS Poisoning and SMB Relay - T1557.001",
+          "Disable or Modify Tools - T1562.001",
+          "Exfiltration to Cloud Storage - T1567.002",
+          "Deobfuscate/Decode Files or Information - T1140",
+          "Data from Local System - T1005",
+          "Obfuscated Files or Information - T1027",
+          "File and Directory Discovery - T1083",
+          "System Network Connections Discovery - T1049",
+          "Command and Scripting Interpreter - T1059",
+          "Data Encrypted for Impact - T1486",
+          "Network Denial of Service - T1498",
+          "Endpoint Denial of Service - T1499",
+          "SMB/Windows Admin Shares - T1021.002",
+          "Remote Desktop Protocol - T1021.001",
+          "Pass the Hash - T1550.002",
+          "System Service Discovery - T1007",
+          "Ingress Tool Transfer - T1105",
+          "Indirect Command Execution - T1202",
+          "System Information Discovery - T1082",
+          "Windows Management Instrumentation - T1047",
+          "Inhibit System Recovery - T1490",
+          "Archive Collected Data - T1560",
+          "Lateral Tool Transfer - T1570",
+          "Account Access Removal - T1531",
+          "Multi-hop Proxy - T1090.003",
+          "LSA Secrets - T1003.004",
+          "Software Packing - T1027.002",
+          "Service Execution - T1569.002",
+          "Windows Service - T1543.003",
+          "Process Discovery - T1057",
+          "Valid Accounts - T1078",
+          "Modify Registry - T1112",
+          "Shared Modules - T1129",
+          "Unsecured Credentials - T1552",
+          "Data Destruction - T1485",
+          "Service Stop - T1489",
+          "Cron - T1053.003",
+          "CMSTP - T1218.003"
+        ],
         "date": "June 2021",
         "encryption": "AES",
         "links": [
@@ -29878,46 +29918,6 @@
         "synonyms": [
           "ALPHV",
           "Noberus"
-        ],
-        "ttp": [
-          "LLMNR/NBT-NS Poisoning and SMB Relay - T1557.001",
-          "Disable or Modify Tools - T1562.001",
-          "Exfiltration to Cloud Storage - T1567.002",
-          "Deobfuscate/Decode Files or Information - T1140",
-          "Data from Local System - T1005",
-          "Obfuscated Files or Information - T1027",
-          "File and Directory Discovery - T1083",
-          "System Network Connections Discovery - T1049",
-          "Command and Scripting Interpreter - T1059",
-          "Data Encrypted for Impact - T1486",
-          "Network Denial of Service - T1498",
-          "Endpoint Denial of Service - T1499",
-          "SMB/Windows Admin Shares - T1021.002",
-          "Remote Desktop Protocol - T1021.001",
-          "Pass the Hash - T1550.002",
-          "System Service Discovery - T1007",
-          "Ingress Tool Transfer - T1105",
-          "Indirect Command Execution - T1202",
-          "System Information Discovery - T1082",
-          "Windows Management Instrumentation - T1047",
-          "Inhibit System Recovery - T1490",
-          "Archive Collected Data - T1560",
-          "Lateral Tool Transfer - T1570",
-          "Account Access Removal - T1531",
-          "Multi-hop Proxy - T1090.003",
-          "LSA Secrets - T1003.004",
-          "Software Packing - T1027.002",
-          "Service Execution - T1569.002",
-          "Windows Service - T1543.003",
-          "Process Discovery - T1057",
-          "Valid Accounts - T1078",
-          "Modify Registry - T1112",
-          "Shared Modules - T1129",
-          "Unsecured Credentials - T1552",
-          "Data Destruction - T1485",
-          "Service Stop - T1489",
-          "Cron - T1053.003",
-          "CMSTP - T1218.003"
         ]
       },
       "related": [
@@ -30077,13 +30077,6 @@
         },
         {
           "dest-uuid": "bf1b6176-597c-4600-bfcd-ac989670f96b",
-          "tags": [
-            "estimative-language:likelihood-probability=\"almost-certain\""
-          ],
-          "type": "uses"
-        },
-        {
-          "dest-uuid": "d74c4a7e-ffbf-432f-9365-7ebf1f787cab",
           "tags": [
             "estimative-language:likelihood-probability=\"almost-certain\""
           ],
@@ -32112,9 +32105,6 @@
           "http://npmh5ahrgakbniuntyc7io4adm6ietbdbuejrfonowqtyqn24or556qd.onion/",
           "http://npmh5ahrgakbniuntyc7io4adm6ietbdbuejrfonowqtyqn24or556qd.onion/leaks.html"
         ],
-        "ransomenotes-files": [
-          "README-FILE-#COMPUTER-NAME#-#CREATION-TIME#.hta"
-        ],
         "ransomlook-captcha": [
           "false"
         ],
@@ -32167,6 +32157,9 @@
         ],
         "ransomnotes": [
           "Atom Slio\nInstructions\nWARNING! YOUR FILES ARE ENCRYPTED AND LEAKED!\n\n--------------------------------------\nWe are AtomSilo.Sorry to inform you that your files has been obtained and encrypted by us.\n\nBut don’t worry, your files are safe, provided that you are willing to pay the ransom.\n\nAny forced shutdown or attempts to restore your files with the thrid-party software will be damage your files permanently!\n\nThe only way to decrypt your files safely is to buy the special decryption software from us.\n\nThe price of decryption software is 1000000 dollars.\nIf you pay within 48 hours, you only need to pay 500000 dollars. No price reduction is accepted.\n\nWe only accept Bitcoin payment,you can buy it from bitpay,coinbase,binance or others.\n\nYou have five days to decide whether to pay or not. After a week, we will no longer provide decryption tools and publish your files\n\n--------------------------------------\n\nTime starts at 0:00 on September 11\n--------------------------------------\nSurvival time： 1 Day 14 Hour 26 Min 59 Sec\n\n--------------------------------------\n\nYou can contact us with the following email:\n\nEmail:arvato@atomsilo.com\nIf this email can't be contacted, you can find the latest email address on the following website:\n\nhxxp://mhdehvkomeabau7gsetnsrhkfign4jgnx3wajth5yb5h6kvzbd72wlqd.onion\n\n--------------------------------------\n\nIf you don’t know how to open this dark web site, please follow the steps below to installation and use TorBrowser:\n\nrun your Internet browser\nenter or copy the address hxxps://www.torproject.org/download/download-easy.html.en into the address bar of your browser and press ENTER\nwait for the site loading\non the site you will be offered to download TorBrowser; download and run it, follow the installation instructions, wait until the installation is completed\nrun TorBrowser\nconnect with the button \"Connect\" (if you use the English version)\na normal Internet browser window will be opened after the initialization\ntype or copy the address in this browser address bar and press ENTER\nthe site should be loaded; if for some reason the site is not loading wait for a moment and try again.\nIf you have any problems during installation or use of TorBrowser, please, visit hxxps://www.youtube.com and type request in the search bar \"Install TorBrowser Windows\" and you will find a lot of training videos about TorBrowser installation and use.\n\n--------------------------------------\n\nAdditional information:\n\nYou will find the instructions (\"README-FILE-#COMPUTER#-#TIME#.hta\") for restoring your files in any folder with your encrypted files.\n\nThe instructions \"README-FILE-#COMPUTER#-#TIME#.hta\" in the folders with your encrypted files are not viruses! The instructions \"README-FILE-#COMPUTER#-#TIME#.hta\" will help you to decrypt your files.\n\nRemember! The worst situation already happened and now the future of your files depends on your determination and speed of your actions."
+        ],
+        "ransomnotes-filenames": [
+          "README-FILE-#COMPUTER-NAME#-#CREATION-TIME#.hta"
         ],
         "ransomnotes-refs": [
           "https://www.cyfirma.com/media/2021/10/Fig-2.png",
@@ -32421,7 +32414,7 @@
     },
     {
       "meta": {
-        "extension": [
+        "extensions": [
           ".babyduck"
         ],
         "links": [
@@ -32457,7 +32450,7 @@
         "ransomnotes": [
           "Ducky has got your flies encrypted!\n\nThis happened because you were not paying attention to your security.\n\nDucky will give you your files back if you pay him a bit of crypto.\n\nUse TOR browser (https://www.torproject.org/download/) apnd follow this link \n\n\nDon't worry, if you behave and pay - you'll get your files back;)\n\nYOUR KEY IS "
         ],
-        "ransomnotes-files": [
+        "ransomnotes-filenames": [
           "#README.babyduck"
         ],
         "ransomnotes-refs": [
@@ -32558,7 +32551,7 @@
         "ransomnotes": [
           "Your network systems were attacked and encrypted. Contact us in order to restore your data. Don't make any changes in your file structure: touch no files, don't try to recover by yourself, that may lead to it's complete loss.\n\nTo contact us you have to download \"tox\" messenger: https://qtox.github.io/\n\nAdd user with the following ID to get your instructions: \nA4B3B0845DA242A64BF17E0DB4278EDF85855739667D3E2AE8B89D5439015F07E81D12D767FC\n\nAlternative way: swikipedia@onionmail.org\n\nYour ID: wU1VC460GC \n\nYou should know that we have been downloading data from your network for a significant time before the attack: financial, client, business, post, technical and personal files.\nIn 10 days — it will be posted at our site http://bianlianlbc5an4kgnay3opdemgcryg2kpfcbgczopmm3dnbz3uaunad.onion with links send to your clients, partners, competitors and news agencies, that will lead to a negative impact on your company: potential financial, business and reputational loses."
         ],
-        "ransomnotes-files": [
+        "ransomnotes-filenames": [
           "Look at this instruction.txt"
         ],
         "ransomnotes-refs": [
@@ -39586,6 +39579,69 @@
     {
       "description": "Akira is a ransomware group first observed in March 2023, targeting both Windows and Linux environments, with a particular focus on corporate networks and VMware ESXi servers. The group employs a double extortion model, stealing sensitive data before encrypting systems and threatening to leak it on a Tor-based leak site if ransom demands are not met. Akira typically gains initial access through exploitation of unpatched VPN services, compromised RDP credentials, phishing, or abuse of legitimate remote administration tools. Its Windows variant uses the Windows CryptoAPI to encrypt files, appending the “.akira” extension while skipping critical system folders to maintain system stability. Ransom demands have ranged from $200,000 to over $4 million, typically requested in Bitcoin, and the group has been linked to high-profile incidents affecting education, manufacturing, and healthcare sectors. Akira appears to operate independently rather than as a Ransomware-as-a-Service, and continues to evolve, with recent variants improving encryption speed and evasion techniques.",
       "meta": {
+        "TTP": [
+          "Abuse Elevation Control Mechanism: Bypass User Account Control - T1088",
+          "Account Discovery - T1087",
+          "Archive Collected Data: Archive via Utility - T1560.001",
+          "Collection - TA0009",
+          "Command and Control - TA0011",
+          "Command and Scripting Interpreter - T1059",
+          "Command and Scripting Interpreter: PowerShell - T1059.001",
+          "Command and Scripting Interpreter: Windows Command Shell - T1059.003",
+          "Create Account: Domain Account - T1136.002",
+          "Create Account: Local Account - T1136.001",
+          "Create or Modify System Process: Windows Service - T1543.003",
+          "Credential Access - TA0006",
+          "Credential Dumping - T1003",
+          "Data Encrypted for Impact - T1486",
+          "Defense Evasion - TA0005",
+          "Discovery - TA0007",
+          "Domain Trust Discovery - T1482",
+          "Execution - TA0002",
+          "Exfiltration - TA0010",
+          "Exfiltration Over Alternative Protocol - T1048",
+          "Exfiltration Over Alternative Protocol: Exfiltration Over Unencrypted Non-C2 Protocol - T1048.003",
+          "Exfiltration Over Command and Control Channel - T1567",
+          "Exfiltration Over Other Network Medium - T1567.001",
+          "Exfiltration Over Web Service: Exfiltration to Cloud Storage - T1567.002",
+          "Exploit Public-Facing Application - T1190",
+          "External Remote Services - T1133",
+          "File and Directory Discovery - T1083",
+          "Impact - TA0040",
+          "Impair Defenses: Disable or Modify Tools - T1562.001",
+          "Impair Defenses: Disable Windows Event Logging - T1562.002",
+          "Inhibit System Recovery - T1490",
+          "Initial Access - TA0001",
+          "Lateral Movement - TA0008",
+          "Lateral Tool Transfer - T1570",
+          "Modify Registry - T1112",
+          "OS Credential Dumping: LSASS Memory - T1003.001",
+          "OS Credential Dumping: Security Account Manager - T1003.002",
+          "Permission Groups Discovery - T1069",
+          "Persistence - TA0003",
+          "Phishing - T1566",
+          "Phishing: Spearphishing Attachment - T1566.001",
+          "Phishing: Spearphishing Link - T1566.002",
+          "Privilege Escalation - TA0004",
+          "Process Discovery - T1057",
+          "Remote Access Software - T1229",
+          "Remote File Copy - T1105",
+          "Remote Services - T1021.002",
+          "Remote Services: Remote Desktop Protocol - T1021.001",
+          "Remote System Discovery - T1018",
+          "Service Stop - T1489",
+          "Steal Web Session Cookie - T1555.003",
+          "System Information Discovery - T1082",
+          "System Network Configuration Discovery - T1016",
+          "System Services: Service Execution - T1059.002",
+          "Transfer Data to Cloud Account - T1537",
+          "Unsecured Credentials: Credentials In Files - T1552.001",
+          "Unsecured Credentials: Credentials in Registry - T1552.002",
+          "Valid Accounts - T1078",
+          "Valid Accounts: Domain Accounts - T1078.002",
+          "Web Service - T1071.004",
+          "Windows Management Instrumentation - T1047"
+        ],
         "extensions": [
           ".akira",
           ".Powerrangers"
@@ -39652,69 +39708,6 @@
         ],
         "synonyms": [
           "Megazord"
-        ],
-        "ttp": [
-          "Abuse Elevation Control Mechanism: Bypass User Account Control - T1088",
-          "Account Discovery - T1087",
-          "Archive Collected Data: Archive via Utility - T1560.001",
-          "Collection - TA0009",
-          "Command and Control - TA0011",
-          "Command and Scripting Interpreter - T1059",
-          "Command and Scripting Interpreter: PowerShell - T1059.001",
-          "Command and Scripting Interpreter: Windows Command Shell - T1059.003",
-          "Create Account: Domain Account - T1136.002",
-          "Create Account: Local Account - T1136.001",
-          "Create or Modify System Process: Windows Service - T1543.003",
-          "Credential Access - TA0006",
-          "Credential Dumping - T1003",
-          "Data Encrypted for Impact - T1486",
-          "Defense Evasion - TA0005",
-          "Discovery - TA0007",
-          "Domain Trust Discovery - T1482",
-          "Execution - TA0002",
-          "Exfiltration - TA0010",
-          "Exfiltration Over Alternative Protocol - T1048",
-          "Exfiltration Over Alternative Protocol: Exfiltration Over Unencrypted Non-C2 Protocol - T1048.003",
-          "Exfiltration Over Command and Control Channel - T1567",
-          "Exfiltration Over Other Network Medium - T1567.001",
-          "Exfiltration Over Web Service: Exfiltration to Cloud Storage - T1567.002",
-          "Exploit Public-Facing Application - T1190",
-          "External Remote Services - T1133",
-          "File and Directory Discovery - T1083",
-          "Impact - TA0040",
-          "Impair Defenses: Disable or Modify Tools - T1562.001",
-          "Impair Defenses: Disable Windows Event Logging - T1562.002",
-          "Inhibit System Recovery - T1490",
-          "Initial Access - TA0001",
-          "Lateral Movement - TA0008",
-          "Lateral Tool Transfer - T1570",
-          "Modify Registry - T1112",
-          "OS Credential Dumping: LSASS Memory - T1003.001",
-          "OS Credential Dumping: Security Account Manager - T1003.002",
-          "Permission Groups Discovery - T1069",
-          "Persistence - TA0003",
-          "Phishing - T1566",
-          "Phishing: Spearphishing Attachment - T1566.001",
-          "Phishing: Spearphishing Link - T1566.002",
-          "Privilege Escalation - TA0004",
-          "Process Discovery - T1057",
-          "Remote Access Software - T1229",
-          "Remote File Copy - T1105",
-          "Remote Services - T1021.002",
-          "Remote Services: Remote Desktop Protocol - T1021.001",
-          "Remote System Discovery - T1018",
-          "Service Stop - T1489",
-          "Steal Web Session Cookie - T1555.003",
-          "System Information Discovery - T1082",
-          "System Network Configuration Discovery - T1016",
-          "System Services: Service Execution - T1059.002",
-          "Transfer Data to Cloud Account - T1537",
-          "Unsecured Credentials: Credentials In Files - T1552.001",
-          "Unsecured Credentials: Credentials in Registry - T1552.002",
-          "Valid Accounts - T1078",
-          "Valid Accounts: Domain Accounts - T1078.002",
-          "Web Service - T1071.004",
-          "Windows Management Instrumentation - T1047"
         ]
       },
       "related": [
@@ -41123,6 +41116,38 @@
     {
       "description": "8Base emerged in early 2022 and rapidly escalated its ransomware operations by mid-2023, positioning itself as a “simple pen tester” while executing a relentless double-extortion scheme: encrypting files using AES-256 CBC mode (appending the “.8base” extension) and threatening to leak stolen data via a Tor-accessible leak site. The group leverages initial access methods such as phishing and SmokeLoader, disables security mechanisms like Volume Shadow Copy and firewalls, and deploys persistence via registry and startup entries. Targeting primarily small and medium-sized organizations across sectors such as manufacturing, finance, IT, and healthcare in regions including the U.S., Brazil, and Europe, 8Base has drawn comparisons to Phobos and RansomHouse for its tactics and ransom-note style. In early 2025, international law enforcement operations disrupted the group, resulting in the arrest of four key actors, seizure of servers, and warnings to hundreds of potential victims.",
       "meta": {
+        "TTP": [
+          "Scheduled Task/Job - T1053",
+          "Command and Scripting Interpreter - T1059",
+          "Shared Modules - T1129",
+          "Boot or Logon Autostart Execution - T1547",
+          "Registry Run Keys / Startup Folder - T1547.001",
+          "Token Impersonation/Theft - T1134.001",
+          "Obfuscated Files or Information - T1027",
+          "Software Packing - T1027.002",
+          "Modify Registry - T1112",
+          "Indirect Command Execution - T1202",
+          "Masquerading - T1036",
+          "Hidden Files and Directories - T1564.001",
+          "File Deletion - T1070.004",
+          "Virtualization/Sandbox Evasion - T1497",
+          "Disable or Modify Tools - T1562.001",
+          "OS Credential Dumping - T1003",
+          "Input Capture - T1056",
+          "Process Discovery - T1057",
+          "Network Share Discovery - T1135",
+          "System Information Discovery - T1082",
+          "File and Directory Discovery - T1083",
+          "Virtualization/Sandbox Evasion - T1497",
+          "Security Software Discovery - T1518.001",
+          "Taint Shared Content - T1080",
+          "Data from Local System - T1005",
+          "Data Staged - T1074",
+          "Input Capture - T1056",
+          "Inhibit System Recovery - T1490",
+          "Data Encrypted for Impact - T1486",
+          "Data Destruction - T1485"
+        ],
         "links": [
           "http://basemmnnqwxevlymli5bs36o5ynti55xojzvn246spahniugwkff2pad.onion/",
           "http://xb6q2aggycmlcrjtbjendcnnwpmmwbosqaugxsqb4nx6cmod3emy7sad.onion",
@@ -41181,38 +41206,6 @@
           "https://www.eye.security/blog/8base-ransomware-investigation-uncovers-surprising-insights",
           "https://www.axios.com/2025/02/11/fbi-europol-8base-ransomware-takedown",
           "https://www.europol.europa.eu/media-press/newsroom/news/key-figures-behind-phobos-and-8base-ransomware-arrested-in-international-cybercrime-crackdown"
-        ],
-        "ttp": [
-          "Scheduled Task/Job - T1053",
-          "Command and Scripting Interpreter - T1059",
-          "Shared Modules - T1129",
-          "Boot or Logon Autostart Execution - T1547",
-          "Registry Run Keys / Startup Folder - T1547.001",
-          "Token Impersonation/Theft - T1134.001",
-          "Obfuscated Files or Information - T1027",
-          "Software Packing - T1027.002",
-          "Modify Registry - T1112",
-          "Indirect Command Execution - T1202",
-          "Masquerading - T1036",
-          "Hidden Files and Directories - T1564.001",
-          "File Deletion - T1070.004",
-          "Virtualization/Sandbox Evasion - T1497",
-          "Disable or Modify Tools - T1562.001",
-          "OS Credential Dumping - T1003",
-          "Input Capture - T1056",
-          "Process Discovery - T1057",
-          "Network Share Discovery - T1135",
-          "System Information Discovery - T1082",
-          "File and Directory Discovery - T1083",
-          "Virtualization/Sandbox Evasion - T1497",
-          "Security Software Discovery - T1518.001",
-          "Taint Shared Content - T1080",
-          "Data from Local System - T1005",
-          "Data Staged - T1074",
-          "Input Capture - T1056",
-          "Inhibit System Recovery - T1490",
-          "Data Encrypted for Impact - T1486",
-          "Data Destruction - T1485"
         ]
       },
       "related": [
@@ -41364,13 +41357,6 @@
           "type": "uses"
         },
         {
-          "dest-uuid": "82caa33e-d11a-433a-94ea-9b5a5fbef81d",
-          "tags": [
-            "estimative-language:likelihood-probability=\"very-likely\""
-          ],
-          "type": "uses"
-        },
-        {
           "dest-uuid": "cba37adb-d6fb-4610-b069-dd04c0643384",
           "tags": [
             "estimative-language:likelihood-probability=\"very-likely\""
@@ -41393,13 +41379,6 @@
         },
         {
           "dest-uuid": "7dd95ff6-712e-4056-9626-312ea4ab4c5e",
-          "tags": [
-            "estimative-language:likelihood-probability=\"very-likely\""
-          ],
-          "type": "uses"
-        },
-        {
-          "dest-uuid": "bb5a00de-e086-4859-a231-fa793f6797e2",
           "tags": [
             "estimative-language:likelihood-probability=\"very-likely\""
           ],
@@ -43306,6 +43285,20 @@
     {
       "description": "3AM, also known as ThreeAM, is a relatively new ransomware family that emerged in late 2023, initially deployed as a fallback option when LockBit infections failed. Written in Rust for 64-bit systems, it appends the “.threeamtime” extension to encrypted files and tags them with the marker “0x666,” while deleting Volume Shadow Copies to hinder recovery. 3AM operators use a double extortion strategy, combining file encryption with data theft and threats to leak stolen information. More recent campaigns have shown increased sophistication, incorporating email bombing followed by vishing calls to convince victims to grant remote access via Microsoft Quick Assist. Attackers then deploy virtual machines containing backdoors, allowing them to remain undetected while exfiltrating data before attempting to launch the ransomware payload.",
       "meta": {
+        "TTP": [
+          "Create Account - T1136",
+          "Bypass User Account Control - T1548.002",
+          "Windows Service - T1543.003",
+          "Service Execution - T1569.002",
+          "Disable or Modify System Firewall Settings - T1562.004",
+          "Clear Windows Event Logs - T1070.001",
+          "Network Share Discovery - T1135",
+          "Group Policy Discovery - T1615",
+          "Remote System Discovery - T1018",
+          "Exfiltration Over Alternative Protocol - T1048",
+          "Inhibit System Recovery - T1490",
+          "Data Encrypted for Impact - T1486"
+        ],
         "links": [
           "http://threeamkelxicjsaf2czjyz2lc4q3ngqkxhhlexyfcp2o6raw4rphyad.onion",
           "http://ulkvlj5sirgrbnvb4hvbjo2ex2c2ceqe2j4my57fcdozpbq5h5pyu7id.onion",
@@ -43357,20 +43350,6 @@
           "https://quorumcyber.com/malware-reports/3am-ransomware-report/",
           "https://sos-vo.org/index.php/news/cybersecurity-snapshots-3am-ransomware",
           "https://darkreading.com/threat-intelligence/3am-ransomware-adopts-email-bombing-vishing"
-        ],
-        "ttp": [
-          "Create Account - T1136",
-          "Bypass User Account Control - T1548.002",
-          "Windows Service - T1543.003",
-          "Service Execution - T1569.002",
-          "Disable or Modify System Firewall Settings - T1562.004",
-          "Clear Windows Event Logs - T1070.001",
-          "Network Share Discovery - T1135",
-          "Group Policy Discovery - T1615",
-          "Remote System Discovery - T1018",
-          "Exfiltration Over Alternative Protocol - T1048",
-          "Inhibit System Recovery - T1490",
-          "Data Encrypted for Impact - T1486"
         ]
       },
       "related": [
@@ -50688,7 +50667,7 @@
         "ransomlook-reference": [
           "https://www.ransomlook.io/group/safepay"
         ],
-        "ransomnotes-filesnames": [
+        "ransomnotes-filenames": [
           "readme_safepay.txt"
         ],
         "refs": [
@@ -53258,7 +53237,7 @@
           "~~~ SHINRA ~~~\n>>> What happened?\nWe encrypted and stolen all of your files.\nWe use AES and ECC algorithms.\nNobody can recover your files without our decryption service.\n>>> What guarantees?\nYou can send us an unimportant file less than 1 MG, We decrypt it as guarantee.\nIf we do not send you the decryption software or delete stolen data, no one will pay us in future so we will keep our promise.\n>>> How to contact us?\nOur email address: qq.decrypt@gmail.com\nIn case of no answer within 24 hours, contact to this email: qq.encrypt@gmail.com\nWrite your personal ID in the subject of the email.\n>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>\n>>>>>>>>>>> Your ID: - <<<<<<<<<<<<<<<<<<<<<<<<<<<<<< >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>\n>>> Warnings!\n- Do not go to recovery companies, they are just middlemen who will make money off you and cheat you.\nThey secretly negotiate with us, buy decryption software and will sell it to you many times more expensive or they will simply scam you.\n- Do not hesitate for a long time. The faster you pay, the lower the price.\n- Do not delete or modify encrypted files, it will lead to problems with decryption of files.",
           "Email us for recovery: qq.decrypt@gmail.com\nIn case of no answer, send to this email:\nqq.encrypt@gmail.com\nYour unique ID:\nCF2BD8EED988807E19AAB4F3DCB27DC4"
         ],
-        "ransomnotes-filesnames": [
+        "ransomnotes-filenames": [
           "SHINRA-Recovery.txt"
         ]
       },
@@ -56687,7 +56666,7 @@
         "ransomnotes": [
           "--* No news is a good news ! *--\n\nYour network has been breached and all your  files Personal data, financial reports and important documents  has been stolen , encrypted and ready to publish to public,\n\nif you willing to continue your bussines and make more money and keep bussines secret safe you need to restore your files first, And to restore all your files you have to pay the ransom in Bitcoin.\ndon't bother your self and wast your time or make it more harder on your bussines , we developed a locker that can't be decrypted using third part decrypter .\n\nmaking your self geek and trying to restore the files with third part decrypter this will leads to lose all your date ! and then the even you pay the ransom can't help you to restore the files even us.\n\nto chat with us :\n\n1 - Download tor browser https://www.torproject.org/download/\n2 - go to one of these links above\n\thttp://vanhel[REDACTED].onion\n\thttp://vanhel[REDACTED].onion\n\thttp://vanhel[REDACTED].onion\n\thttp://vanhel[REDACTED].onion\n\n3 - you will be asked for your ticket id to enter the chat this for you : TICKET ID [REDACTED]\n\nusefull links :\n#OUR TOR BLOG :\nhttp://vanhel[REDACTED].onion\nhttp://vanhel[REDACTED].onion\nhttp://vanhel[REDACTED].onion"
         ],
-        "ransomnotes-files": [
+        "ransomnotes-filenames": [
           "README.txt"
         ],
         "refs": [
@@ -69551,5 +69530,5 @@
       "value": "bagira"
     }
   ],
-  "version": 183
+  "version": 184
 }
