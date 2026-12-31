@@ -82,6 +82,12 @@ def is_web_url(value):
     return parts.scheme in ("http", "https") and bool(parts.netloc)
 
 
+def clean_link(slug):
+    """Repair site URLs with stray spaces or a second scheme, as in "http://ftp://"."""
+    link = re.sub(r"^(https?://)\s+", r"\1", slug.strip())
+    return re.sub(r"^https?://(?=(?:https?|ftp)://)", "", link)
+
+
 def public_metadata(group):
     """Keep public metadata only. Locations can contain very large page captures."""
     if not isinstance(group, dict) or not group or group.get("private"):
@@ -214,7 +220,7 @@ def merge_group(entry, fields, name, group):
     if not any(unquote(ref).casefold() == (GROUP_URL + name).casefold() for ref in meta.get("refs", [])):
         refs.append(page)
     add_values(meta, "refs", refs)
-    add_values(meta, "links", [site["slug"] for site in group["locations"]])
+    add_values(meta, "links", [clean_link(site["slug"]) for site in group["locations"]])
     for site in group["locations"]:
         fields["locations"].add(as_record(name, site))
         if site.get("fqdn"):
