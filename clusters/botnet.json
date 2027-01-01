@@ -12,10 +12,20 @@
     {
       "description": "A new botnet appeared over the weekend, and it's targeting Android devices by scanning for open debug ports so it can infect victims with malware that mines the Monero cryptocurrency.\n\nThe botnet came to life on Saturday, February 3, and is targeting port 5555, which on devices running the Android OS is the port used by the operating system's native Android Debug Bridge (ADB), a debugging interface that grants access to some of the operating system's most sensitive features.\n\nOnly devices running the Android OS have been infected until now, such as smartphones, smart TVs, and TV top boxes, according to security researchers from Qihoo 360's Network Security Research Lab [Netlab] division, the ones who discovered the botnet, which the named ADB.miner.",
       "meta": {
+        "date": "February 2018",
         "refs": [
           "https://www.bleepingcomputer.com/news/security/android-devices-targeted-by-new-monero-mining-botnet/"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "fcdfd4af-da35-49a8-9610-19be8a487185",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        }
+      ],
       "uuid": "6d7fc046-61c8-4f4e-add9-eebe5b5f4f69",
       "value": "ADB.miner"
     },
@@ -113,10 +123,12 @@
       "value": "Storm"
     },
     {
+      "description": "Rustock was a botnet of Windows computers that sent large volumes of spam. A coordinated operation disrupted it in March 2011.",
       "meta": {
         "date": "2006",
         "refs": [
-          "https://en.wikipedia.org/wiki/Rustock_botnet"
+          "https://en.wikipedia.org/wiki/Rustock_botnet",
+          "https://www.sophos.com/en-us/research/topbotnets"
         ],
         "synonyms": [
           "RKRustok",
@@ -136,6 +148,7 @@
       "value": "Rustock"
     },
     {
+      "description": "Donbot was a spam botnet that promoted pharmaceuticals and stocks by email.",
       "meta": {
         "refs": [
           "https://en.wikipedia.org/wiki/Donbot_botnet"
@@ -158,11 +171,12 @@
       "value": "Donbot"
     },
     {
-      "description": "The Cutwail botnet, founded around 2007, is a botnet mostly involved in sending spam e-mails. The bot is typically installed on infected machines by a Trojan component called Pushdo.] It affects computers running Microsoft Windows. related to: Wigon, Pushdo",
+      "description": "Cutwail is a spam botnet of Windows computers. The Pushdo downloader installed the Cutwail spam component on infected computers.",
       "meta": {
         "date": "2007",
         "refs": [
-          "https://en.wikipedia.org/wiki/Cutwail_botnet"
+          "https://en.wikipedia.org/wiki/Cutwail_botnet",
+          "https://www.sophos.com/en-us/research/topbotnets"
         ],
         "synonyms": [
           "Pandex",
@@ -176,6 +190,13 @@
             "estimative-language:likelihood-probability=\"likely\""
           ],
           "type": "similar"
+        },
+        {
+          "dest-uuid": "94d12a03-6ae8-4006-a98f-80c15e6f95c0",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "delivered-by"
         }
       ],
       "uuid": "35e25aad-7c39-4a1d-aa17-73fa638362e8",
@@ -206,13 +227,24 @@
       "meta": {
         "date": "March 2007",
         "refs": [
-          "https://en.wikipedia.org/wiki/Srizbi_botnet"
+          "https://en.wikipedia.org/wiki/Srizbi_botnet",
+          "https://www.sophos.com/en-us/research/topbotnets",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.szribi"
         ],
         "synonyms": [
           "Cbeplay",
           "Exchanger"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "66b1094f-7779-43ad-a32b-a9414babcc76",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        }
+      ],
       "uuid": "6df98396-b52a-4f84-bec2-0060bc46bdbf",
       "value": "Srizbi"
     },
@@ -237,15 +269,26 @@
       "value": "Lethic"
     },
     {
+      "description": "Xarvester was a spam botnet that appeared shortly after Srizbi went offline. Researchers noted similarities between the two botnets.",
       "meta": {
         "refs": [
-          "https://krebsonsecurity.com/tag/xarvester/"
+          "https://krebsonsecurity.com/tag/xarvester/",
+          "https://krebsonsecurity.com/2012/08/harvesting-data-on-the-xarvester-botmaster/"
         ],
         "synonyms": [
           "Rlsloup",
           "Pixoliz"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "6df98396-b52a-4f84-bec2-0060bc46bdbf",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        }
+      ],
       "uuid": "e965dd3a-bfd9-4c88-b7a5-a8fc328ac859",
       "value": "Xarvester"
     },
@@ -282,9 +325,24 @@
       "meta": {
         "date": "2008",
         "refs": [
-          "https://en.wikipedia.org/wiki/Mariposa_botnet"
+          "https://en.wikipedia.org/wiki/Mariposa_botnet",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.mariposa"
+        ],
+        "synonyms": [
+          "Butterfly Bot",
+          "Palevo",
+          "Rimecud"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "6adb6fa0-1974-4d24-9c39-e76d5356cf6a",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        }
+      ],
       "uuid": "f4878385-c6c7-4f6b-8637-08146841d2a2",
       "value": "Mariposa"
     },
@@ -293,7 +351,8 @@
       "meta": {
         "date": "November 2008",
         "refs": [
-          "https://en.wikipedia.org/wiki/Conficker"
+          "https://en.wikipedia.org/wiki/Conficker",
+          "https://attack.mitre.org/software/S0608/"
         ],
         "synonyms": [
           "DownUp",
@@ -309,6 +368,13 @@
             "estimative-language:likelihood-probability=\"likely\""
           ],
           "type": "similar"
+        },
+        {
+          "dest-uuid": "58eddbaf-7416-419a-ad7b-e65b9d4c3b55",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
         }
       ],
       "uuid": "ab49815e-8ba6-41ec-9f51-8a9587334069",
@@ -319,13 +385,23 @@
       "meta": {
         "date": "November 2008",
         "refs": [
-          "https://en.wikipedia.org/wiki/Waledac_botnet"
+          "https://en.wikipedia.org/wiki/Waledac_botnet",
+          "https://en.wikipedia.org/wiki/Storm_botnet"
         ],
         "synonyms": [
           "Waled",
           "Waledpak"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "74ebec0c-6db3-47b9-9879-0d125e413e76",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        }
+      ],
       "uuid": "4e324956-3177-4c8f-b0b6-e3bc4c3ede2f",
       "value": "Waledac"
     },
@@ -340,9 +416,12 @@
       "value": "Maazben"
     },
     {
+      "description": "SecureWorks identified OneWordSub as a spam botnet in 2008 and estimated that it consisted of 40,000 bots.",
       "meta": {
+        "date": "2008",
         "refs": [
-          "https://www.botnets.fr/wiki/OneWordSub"
+          "https://www.botnets.fr/wiki/OneWordSub",
+          "https://www.sophos.com/en-us/research/topbotnets"
         ]
       },
       "uuid": "4cc97d31-c9ab-4682-aae4-21dcbc02118f",
@@ -372,18 +451,34 @@
       "value": "Gheg"
     },
     {
+      "description": "Nucrypt was a spam botnet that advertised online pharmacies. SecureWorks estimated its size at 20,000 bots in 2008.",
       "meta": {
+        "date": "2008",
         "refs": [
-          "https://www.botnets.fr/wiki.old/index.php?title=Nucrypt&setlang=en"
+          "https://www.botnets.fr/wiki.old/index.php?title=Nucrypt&setlang=en",
+          "https://www.botnets.fr/wiki/Nucrypt",
+          "https://www.sophos.com/en-us/research/topbotnets"
+        ],
+        "synonyms": [
+          "Loosky",
+          "Locksky"
         ]
       },
       "uuid": "ec9917f4-006b-4a32-9a58-c03b5c85abe4",
       "value": "Nucrypt"
     },
     {
+      "description": "Wopla was a spam botnet that sent mail both directly and through a public webmail service. SecureWorks documented it in 2008.",
       "meta": {
+        "date": "2008",
         "refs": [
-          "https://www.botnets.fr/wiki.old/index.php/Wopla"
+          "https://www.botnets.fr/wiki.old/index.php/Wopla",
+          "https://www.botnets.fr/wiki/Wopla",
+          "https://www.sophos.com/en-us/research/topbotnets"
+        ],
+        "synonyms": [
+          "Pokier",
+          "Slogger"
         ]
       },
       "uuid": "b2ec8e6b-414d-4d76-b51c-8ba3eee2918d",
@@ -446,7 +541,8 @@
       "meta": {
         "date": "May 2009",
         "refs": [
-          "https://en.wikipedia.org/wiki/Bredolab_botnet"
+          "https://en.wikipedia.org/wiki/Bredolab_botnet",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.bredolab"
         ],
         "synonyms": [
           "Oficla"
@@ -455,6 +551,13 @@
       "related": [
         {
           "dest-uuid": "b3ea33fd-eaa0-4bab-9bd0-12534c9aa987",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "55d343a1-7e80-4254-92eb-dfb433b91a90",
           "tags": [
             "estimative-language:likelihood-probability=\"likely\""
           ],
@@ -496,15 +599,26 @@
       "description": "The Kraken botnet was the world's largest botnet as of April 2008. Researchers say that Kraken infected machines in at least 50 of the Fortune 500 companies and grew to over 400,000 bots. It was estimated to send 9 billion spam messages per day. Kraken botnet malware may have been designed to evade anti-virus software, and employed techniques to stymie conventional anti-virus software.",
       "meta": {
         "refs": [
-          "https://en.wikipedia.org/wiki/Kraken_botnet"
+          "https://en.wikipedia.org/wiki/Kraken_botnet",
+          "https://www.sophos.com/en-us/research/topbotnets",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.oderoor"
         ],
         "synonyms": [
-          "Kracken"
+          "Kracken",
+          "Bobax",
+          "Oderoor"
         ]
       },
       "related": [
         {
           "dest-uuid": "7296f769-9bb7-474d-bbc7-5839f71d052a",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "fb5c1af2-9028-47c7-937b-ab0ba0078485",
           "tags": [
             "estimative-language:likelihood-probability=\"likely\""
           ],
@@ -578,6 +692,7 @@
     {
       "description": "Zeus, ZeuS, or Zbot is a Trojan horse malware package that runs on versions of Microsoft Windows. While it can be used to carry out many malicious and criminal tasks, it is often used to steal banking information by man-in-the-browser keystroke logging and form grabbing. It is also used to install the CryptoLocker ransomware. Zeus is spread mainly through drive-by downloads and phishing schemes. First identified in July 2007 when it was used to steal information from the United States Department of Transportation, it became more widespread in March 2009. In June 2009 security company Prevx discovered that Zeus had compromised over 74,000 FTP accounts on websites of such companies as the Bank of America, NASA, Monster.com, ABC, Oracle, Play.com, Cisco, Amazon, and BusinessWeek. Similarly to Koobface, Zeus has also been used to trick victims of tech support scams into giving the scam artists money through pop-up messages that claim the user has a virus, when in reality they might have no viruses at all. The scammers may use programs such as Command prompt or Event viewer to make the user believe that their computer is infected.",
       "meta": {
+        "date": "July 2007",
         "refs": [
           "https://en.wikipedia.org/wiki/Zeus_(malware)"
         ],
@@ -644,7 +759,11 @@
       "meta": {
         "date": "2011",
         "refs": [
-          "https://en.wikipedia.org/wiki/Botnet"
+          "https://en.wikipedia.org/wiki/Botnet",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.ramnit"
+        ],
+        "synonyms": [
+          "Nimnul"
         ]
       },
       "related": [
@@ -733,21 +852,39 @@
       "value": "Mirai"
     },
     {
-      "description": "XOR DDOS is a Linux trojan used to perform large-scale DDoS",
+      "description": "XorDDoS is a Linux Trojan that turns infected servers and other devices into a botnet for distributed denial-of-service attacks.",
       "meta": {
+        "date": "2014",
         "refs": [
-          "https://en.wikipedia.org/wiki/Xor_DDoS"
+          "https://en.wikipedia.org/wiki/Xor_DDoS",
+          "https://www.microsoft.com/en-us/security/blog/2022/05/19/rise-in-xorddos-a-deeper-look-at-the-stealthy-ddos-malware-targeting-linux-devices/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/elf.xorddos"
+        ],
+        "synonyms": [
+          "XOR DDoS"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "7f9df618-4bd1-44a1-ad88-e5930373aac4",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        }
+      ],
       "uuid": "5485d149-79b5-451e-b48c-a020eced3515",
       "value": "XorDDoS"
     },
     {
       "description": "According to a report Li shared with Bleeping Computer today, the Mirai Satori variant is quite different from all previous pure Mirai variants.Previous Mirai versions infected IoT devices and then downloaded a Telnet scanner component that attempted to find other victims and infect them with the Mirai bot.The Satori variant does not use a scanner but uses two embedded exploits that will try to connect to remote devices on ports 37215 and 52869.Effectively, this makes Satori an IoT worm, being able to spread by itself without the need for separate components.",
       "meta": {
+        "date": "November 2017",
         "refs": [
           "https://www.bleepingcomputer.com/news/security/satori-botnet-has-sudden-awakening-with-over-280-000-active-bots/",
-          "https://blog.fortinet.com/2017/12/12/rise-of-one-more-mirai-worm-variant"
+          "https://blog.fortinet.com/2017/12/12/rise-of-one-more-mirai-worm-variant",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/elf.satori",
+          "https://blog.netlab.360.com/warning-satori-a-new-mirai-variant-is-spreading-in-worm-style-on-port-37215-and-52869-en/"
         ],
         "synonyms": [
           "Okiru"
@@ -767,14 +904,28 @@
             "estimative-language:likelihood-probability=\"likely\""
           ],
           "type": "similar"
+        },
+        {
+          "dest-uuid": "fcdfd4af-da35-49a8-9610-19be8a487185",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "variant-of"
         }
       ],
       "uuid": "e77cf495-632a-4459-aad1-cdf29d73683f",
       "value": "Satori"
     },
     {
+      "description": "BetaBot, also known as Neurevt, began as a banking Trojan in late 2012. Later versions allowed operators to control infected Windows computers and steal information.",
       "meta": {
-        "date": "April 2017"
+        "date": "2012",
+        "refs": [
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.betabot"
+        ],
+        "synonyms": [
+          "Neurevt"
+        ]
       },
       "related": [
         {
@@ -791,6 +942,7 @@
     {
       "description": "Hajime (meaning ‘beginning’ in Japanese) is an IoT worm that was first mentioned on 16 October 2016 in a public report by RapidityNetworks. One month later we saw the first samples being uploaded from Spain to VT. This worm builds a huge P2P botnet (almost 300,000 devices at the time of publishing this blogpost), but its real purpose remains unknown.\nIt is worth mentioning that in the past, the Hajime IoT botnet was never used for massive DDoS attacks, and its existence was a mystery for many researchers, as the botnet only gathered infected devices but almost never did anything with them (except scan for other vulnerable devices).",
       "meta": {
+        "date": "October 2016",
         "refs": [
           "https://www.bleepingcomputer.com/news/security/hajime-botnet-makes-a-comeback-with-massive-scan-for-mikrotik-routers/",
           "https://en.wikipedia.org/wiki/Hajime_(malware)",
@@ -812,16 +964,28 @@
     {
       "description": "The botnet is exploiting the CVE-2018-7600 vulnerability —also known as Drupalgeddon 2— to access a specific URL and gain the ability to execute commands on a server running the Drupal CMS.\nAt the technical level, Netlab says Muhstik is built on top of Tsunami, a very old strain of malware that has been used for years to create botnets by infecting Linux servers and smart devices running Linux-based firmware.\nCrooks have used Tsunami initially for DDoS attacks, but its feature-set has greatly expanded after its source code leaked online.\nThe Muhstik version of Tsunami, according to a Netlab report published today, can launch DDoS attacks, install the XMRig Monero miner, or install the CGMiner to mine Dash cryptocurrency on infected hosts. Muhstik operators are using these three payloads to make money via the infected hosts.",
       "meta": {
+        "date": "2018",
         "refs": [
-          "https://www.bleepingcomputer.com/news/security/big-iot-botnet-starts-large-scale-exploitation-of-drupalgeddon-2-vulnerability/"
+          "https://www.bleepingcomputer.com/news/security/big-iot-botnet-starts-large-scale-exploitation-of-drupalgeddon-2-vulnerability/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/elf.tsunami"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "21540126-d0bb-42ce-9b93-341fedb94cac",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "variant-of"
+        }
+      ],
       "uuid": "8364b00c-46c6-11e8-a78e-9bcc5609574f",
       "value": "Muhstik"
     },
     {
       "description": "Security researchers have discovered the first IoT botnet malware strain that can survive device reboots and remain on infected devices after the initial compromise.\nThis is a major game-changing moment in the realm of IoT and router malware. Until today, equipment owners could always remove IoT malware from their smart devices, modems, and routers by resetting the device.\nThe reset operation flushed the device's flash memory, where the device would keep all its working data, including IoT malware strains.\nBut today, Bitdefender researchers announced they found an IoT malware strain that under certain circumstances copies itself to /etc/init.d/, a folder that houses daemon scripts on Linux-based operating systems —like the ones on routers and IoT devices.\nBy placing itself in this menu, the device's OS will automatically start the malware's process after the next reboot.",
       "meta": {
+        "date": "January 2018",
         "refs": [
           "https://www.bleepingcomputer.com/news/security/hide-and-seek-becomes-first-iot-botnet-capable-of-surviving-device-reboots/",
           "https://www.bleepingcomputer.com/news/security/new-hns-iot-botnet-has-already-amassed-14k-bots/",
@@ -922,21 +1086,35 @@
       "value": "Pontoeb"
     },
     {
+      "description": "Trik is another name for the Phorpiex botnet. In 2018, researchers found that one of its spam campaigns exposed a list of 43 million email addresses.",
       "meta": {
         "refs": [
-          "https://www.bleepingcomputer.com/news/security/trik-spam-botnet-leaks-43-million-email-addresses/"
+          "https://www.bleepingcomputer.com/news/security/trik-spam-botnet-leaks-43-million-email-addresses/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.phorpiex"
         ],
         "synonyms": [
           "Trik Trojan"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "26339b2e-7d82-4844-a9f0-81b0dd85e37c",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        }
+      ],
       "uuid": "c68d5e64-7485-11e8-8625-2b14141f0501",
       "value": "Trik Spam Botnet"
     },
     {
+      "description": "Mad Max is a Trojan first observed in 2016. Arbor Networks researchers analysed how the malware selected domain names so that defenders could disrupt communication with the botnet.",
       "meta": {
+        "date": "2016",
         "refs": [
-          "https://news.softpedia.com/news/researchers-crack-mad-max-botnet-algorithm-and-see-in-the-future-506696.shtml"
+          "https://news.softpedia.com/news/researchers-crack-mad-max-botnet-algorithm-and-see-in-the-future-506696.shtml",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.madmax"
         ],
         "synonyms": [
           "Mad Max"
@@ -949,15 +1127,25 @@
             "estimative-language:likelihood-probability=\"likely\""
           ],
           "type": "similar"
+        },
+        {
+          "dest-uuid": "42760c2c-bf00-4ace-871c-6dcbbd90b2de",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
         }
       ],
       "uuid": "7a6fcec7-3408-4371-907b-cbf8fc931b66",
       "value": "Madmax"
     },
     {
+      "description": "Pushdo is a Windows downloader that installed the Cutwail spam component and other malware on infected computers.",
       "meta": {
         "refs": [
-          "https://labs.bitdefender.com/2013/12/in-depth-analysis-of-pushdo-botnet/"
+          "https://labs.bitdefender.com/2013/12/in-depth-analysis-of-pushdo-botnet/",
+          "https://www.sophos.com/en-us/research/topbotnets",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.pushdo"
         ]
       },
       "related": [
@@ -967,15 +1155,28 @@
             "estimative-language:likelihood-probability=\"likely\""
           ],
           "type": "similar"
+        },
+        {
+          "dest-uuid": "35e25aad-7c39-4a1d-aa17-73fa638362e8",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "delivers"
         }
       ],
       "uuid": "94d12a03-6ae8-4006-a98f-80c15e6f95c0",
       "value": "Pushdo"
     },
     {
+      "description": "Simda is a botnet that allowed criminals to steal banking information and install additional malware on infected computers. INTERPOL coordinated an international operation against it in April 2015.",
       "meta": {
         "refs": [
-          "https://www.us-cert.gov/ncas/alerts/TA15-105A"
+          "https://www.us-cert.gov/ncas/alerts/TA15-105A",
+          "https://www.interpol.int/en/News-and-Events/News/2015/INTERPOL-coordinates-global-operation-to-take-down-Simda-botnet",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.simda"
+        ],
+        "synonyms": [
+          "iBank"
         ]
       },
       "related": [
@@ -991,9 +1192,12 @@
       "value": "Simda"
     },
     {
+      "description": "Virut is a file-infecting virus that recruited Windows computers into a botnet used for spam, malware distribution and denial-of-service attacks. In 2013, the Polish domain registry NASK disrupted the network.",
       "meta": {
+        "date": "2006",
         "refs": [
-          "https://en.wikipedia.org/wiki/Virut"
+          "https://en.wikipedia.org/wiki/Virut",
+          "https://krebsonsecurity.com/2013/01/polish-takedown-targets-virut-botnet/"
         ]
       },
       "related": [
@@ -1003,31 +1207,76 @@
             "estimative-language:likelihood-probability=\"likely\""
           ],
           "type": "similar"
+        },
+        {
+          "dest-uuid": "4e324956-3177-4c8f-b0b6-e3bc4c3ede2f",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
         }
       ],
       "uuid": "cc1432a1-6580-4338-b119-a43236528ea1",
       "value": "Virut"
     },
     {
+      "description": "Beebone is a family of Windows downloaders that installed additional malware, including Vobfus, Necurs and Zbot. Europol reported that an international police operation targeted the botnet.",
       "meta": {
         "refs": [
-          "https://www.trendmicro.com/vinfo/us/threat-encyclopedia/web-attack/151/beebone-botnet-takedown-trend-micro-solutions"
+          "https://www.trendmicro.com/vinfo/us/threat-encyclopedia/web-attack/151/beebone-botnet-takedown-trend-micro-solutions",
+          "https://www.microsoft.com/en-us/wdsi/threats/malware-encyclopedia-description?Name=Win32%2FBeebone",
+          "https://www.europol.europa.eu/media-press/newsroom/news/international-police-operation-targets-polymorphic-beebone-botnet"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "92e12541-a834-49e6-857e-d36847551a3c",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "delivers"
+        },
+        {
+          "dest-uuid": "e878d24d-f122-48c4-930c-f6b6d5f0ee28",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "delivers"
+        },
+        {
+          "dest-uuid": "60f7b1b9-c283-4395-909f-7b8b1731e840",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "delivers"
+        }
+      ],
       "uuid": "49b13880-9baf-4ae0-9171-814094b03d89",
       "value": "Beebone"
     },
     {
+      "description": "Bamital was a Windows botnet that redirected search results and generated fraudulent advertising clicks. Microsoft and Symantec disrupted the botnet in February 2013.",
       "meta": {
         "refs": [
           "https://www.microsoft.com/en-us/wdsi/threats/malware-encyclopedia-description?Name=Win32%2FBamital",
-          "https://www.symantec.com/security-center/writeup/2010-070108-5941-99"
+          "https://www.symantec.com/security-center/writeup/2010-070108-5941-99",
+          "https://blogs.microsoft.com/blog/2013/02/22/bamital-botnet-takedown-is-successful-cleanup-underway/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.bamital"
         ],
         "synonyms": [
           "Mdrop-CSK",
           "Agent-OCF"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "f355f41b-a6b2-48b7-9c5c-da99a41cb1ad",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        }
+      ],
       "uuid": "07815089-e2c6-4084-9a62-3ece7210f33f",
       "value": "Bamital"
     },
@@ -1036,10 +1285,13 @@
       "meta": {
         "refs": [
           "https://researchcenter.paloaltonetworks.com/2018/09/unit42-multi-exploit-iotlinux-botnets-mirai-gafgyt-target-apache-struts-sonicwall/",
-          "https://www.symantec.com/security-center/writeup/2014-100222-5658-99"
+          "https://www.symantec.com/security-center/writeup/2014-100222-5658-99",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/elf.bashlite"
         ],
         "synonyms": [
-          "Bashlite"
+          "Bashlite",
+          "Torlus",
+          "Lizkebab"
         ]
       },
       "related": [
@@ -1052,6 +1304,13 @@
         },
         {
           "dest-uuid": "81917a93-6a70-4334-afe2-56904c1fafe9",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "55f8fb60-6339-4bc2-baa0-41e698e11f95",
           "tags": [
             "estimative-language:likelihood-probability=\"likely\""
           ],
@@ -1120,6 +1379,7 @@
     {
       "description": "A new Internet of Things (IoT) botnet called Persirai (Detected by Trend Micro as ELF_PERSIRAI.A) has been discovered targeting over 1,000 Internet Protocol (IP) Camera models based on various Original Equipment Manufacturer (OEM) products. This development comes on the heels of Mirai—an open-source backdoor malware that caused some of the most notable incidents of 2016 via Distributed Denial-of-Service (DDoS) attacks that compromised IoT devices such as Digital Video Recorders (DVRs) and CCTV cameras—as well as the Hajime botnet.",
       "meta": {
+        "date": "May 2017",
         "refs": [
           "https://blog.trendmicro.com/trendlabs-security-intelligence/persirai-new-internet-things-iot-botnet-targets-ip-cameras/"
         ]
@@ -1139,10 +1399,38 @@
     {
       "description": "Since early September, SophosLabs has been monitoring an increasingly prolific attack targeting Internet-facing SSH servers on Linux-based systems that has been dropping a newly-discovered family of denial-of-service bots we’re calling Chalubo. The attackers encrypt both the main bot component and its corresponding Lua script using the ChaCha stream cipher. This adoption of anti-analysis techniques demonstrates an evolution in Linux malware, as the authors have adopted principles more common to Windows malware in an effort to thwart detection. Like some of its predecessors, Chalubo incorporates code from the Xor.DDoS and Mirai malware families.",
       "meta": {
+        "date": "2018",
         "refs": [
-          "https://news.sophos.com/en-us/2018/10/22/chalubo-botnet-wants-to-ddos-from-your-server-or-iot-device/"
+          "https://news.sophos.com/en-us/2018/10/22/chalubo-botnet-wants-to-ddos-from-your-server-or-iot-device/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/elf.chalubo"
+        ],
+        "synonyms": [
+          "ChaChaDDoS"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "af91c777-93f7-4b7f-981f-141478972011",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "5485d149-79b5-451e-b48c-a020eced3515",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "fcdfd4af-da35-49a8-9610-19be8a487185",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        }
+      ],
       "uuid": "f387e30a-dc48-11e8-b9f4-370bc63008bf",
       "value": "Chalubo"
     },
@@ -1150,9 +1438,22 @@
       "description": "Our honeypot sensors recently detected an AESDDoS botnet malware variant (detected by Trend Micro as Backdoor.Linux.AESDDOS.J) exploiting a server-side template injection vulnerability (CVE-2019-3396) in the Widget Connector macro in Atlassian Confluence Server, a collaboration software program used by DevOps professionals.",
       "meta": {
         "refs": [
-          "https://blog.trendmicro.com/trendlabs-security-intelligence/aesddos-botnet-malware-exploits-cve-2019-3396-to-perform-remote-code-execution-ddos-attacks-and-cryptocurrency-mining/"
+          "https://blog.trendmicro.com/trendlabs-security-intelligence/aesddos-botnet-malware-exploits-cve-2019-3396-to-perform-remote-code-execution-ddos-attacks-and-cryptocurrency-mining/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/elf.dofloo"
+        ],
+        "synonyms": [
+          "Dofloo"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "ffb5789f-d7e6-4723-a447-e5bb2fe713a0",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        }
+      ],
       "uuid": "809d100b-d46d-40f4-b498-5371f46bb9d6",
       "value": "AESDDoS"
     },
@@ -1169,30 +1470,81 @@
       "value": "Arceus"
     },
     {
-      "description": "Mozi infects new devices through weak telnet passwords and exploitation.",
+      "description": "Mozi is a peer-to-peer botnet that infected routers and gateways with weak passwords or unpatched software. It reuses code from Gafgyt, Mirai and IoT Reaper.",
       "meta": {
+        "date": "September 2019",
         "refs": [
           "https://blog.netlab.360.com/mozi-another-botnet-using-dht/",
           "https://threatpost.com/mozi-botnet-majority-iot-traffic/159337/",
-          "https://securityintelligence.com/posts/botnet-attack-mozi-mozied-into-town/"
+          "https://securityintelligence.com/posts/botnet-attack-mozi-mozied-into-town/",
+          "https://www.microsoft.com/en-us/security/blog/2021/08/19/how-to-proactively-defend-against-mozi-iot-botnet/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/elf.mozi"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "236ba358-4c70-434c-a7ac-7a31e76c398a",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "40795af6-b721-11e8-9fcb-570c0b384135",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "fcdfd4af-da35-49a8-9610-19be8a487185",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "7247e3b2-adc5-45a3-9246-45b239e17f67",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        }
+      ],
       "uuid": "ea2906a5-d493-4afa-b770-436c0c246c78",
       "value": "Mozi"
     },
     {
       "description": "UPAS-Kit was advertised by auroras a/k/a vinny in middle of june 2012 via exploit.in. Upas is the predecessor of Kronos. Marcus Hutchins helped create and, in partnership with another, sell malicious computer code, a/k/a malware, known as UPAS-Kit.",
       "meta": {
+        "date": "June 2012",
         "refs": [
           "https://research.checkpoint.com/2018/deep-dive-upas-kit-vs-kronos/",
           "https://malware.dontneedcoffee.com/2012/08/inside-upas-kit1.0.1.1.html",
           "https://web.archive.org/web/20130120062602/http://onthar.in/articles/upas-kit-analysis/",
-          "https://regmedia.co.uk/2019/04/19/plea.pdf"
+          "https://regmedia.co.uk/2019/04/19/plea.pdf",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.upas"
         ],
         "synonyms": [
           "Rombrast"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "b64ea39b-3ec2-49e3-8992-02d71c21b1bd",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "5b42af8e-8fdc-11e8-bf48-f32ff64d5502",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        }
+      ],
       "uuid": "099223a1-4a6e-4024-8e48-dbe199ec7244",
       "value": "UPAS-Kit"
     },
@@ -1200,18 +1552,57 @@
       "description": "Proofpoint describes Phorpiex/Trik as a SDBot fork (thus IRC-based) that has been used to distribute GandCrab, Pushdo, Pony, and coinminers. The name Trik is derived from PDB strings.",
       "meta": {
         "refs": [
-          "https://malpedia.caad.fkie.fraunhofer.de/details/win.phorpiex"
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.phorpiex",
+          "https://www.microsoft.com/security/blog/2021/05/20/phorpiex-morphs-how-a-longstanding-botnet-persists-and-thrives-in-the-current-threat-environment/"
         ],
         "synonyms": [
           "Trik"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "9759f99b-6d6c-4633-aa70-cb1d2bacc540",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "c68d5e64-7485-11e8-8625-2b14141f0501",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "94d12a03-6ae8-4006-a98f-80c15e6f95c0",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "delivers"
+        },
+        {
+          "dest-uuid": "cd201689-4bf1-4c5b-ac4d-21c4dcc39e7d",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "delivers"
+        },
+        {
+          "dest-uuid": "5920464b-e093-4fa0-a275-438dffef228f",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "delivers"
+        }
+      ],
       "uuid": "26339b2e-7d82-4844-a9f0-81b0dd85e37c",
       "value": "Phorpiex"
     },
     {
       "description": "First activity observed in October 2017. DDG is a botnet with P2P capability that is targeting crypto currency mining (Monero).",
       "meta": {
+        "date": "October 2017",
         "refs": [
           "https://twitter.com/JiaYu_521/status/1204248344043778048",
           "https://blog.netlab.360.com/ddg-a-mining-botnet-aiming-at-database-servers/",
@@ -1238,51 +1629,117 @@
       "description": "A multi-component botnet targeting Windows Computer. Glupteba is known to steal user credentials and cookies, mine cryptocurrencies on infected hosts, deploy and operate proxy components targeting Windows systems and IoT devices. The botnet has been observed targeting victims worldwide, including the US, India, Brazil and Southeast Asia. The Glupteba malware family is primarily distributed through pay per install (PPI) networks and via traffic purchased from traffic distribution systems (TDS).",
       "meta": {
         "refs": [
-          "https://blog.google/threat-analysis-group/disrupting-glupteba-operation/"
+          "https://blog.google/threat-analysis-group/disrupting-glupteba-operation/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.glupteba"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "978cfb82-5fe9-46d2-9607-9bcdfeaaa58c",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        }
+      ],
       "uuid": "37c5d3ad-9057-4fcb-9fb3-4f7e5377a304",
       "value": "Glupteba"
     },
     {
-      "description": "DDoS Botnet",
+      "description": "Elknot, also known as BillGates, is a family of botnets that use compromised Linux and Windows systems to carry out distributed denial-of-service attacks.",
       "meta": {
         "refs": [
           "https://www.virusbulletin.com/conference/vb2016/abstracts/elknot-ddos-botnets-we-watched",
-          "https://www.virusbulletin.com/uploads/pdf/conference_slides/2016/Liu_Wang-vb-2016-TheElknotDDoSBotnetsWeWatched.pdf"
+          "https://www.virusbulletin.com/uploads/pdf/conference_slides/2016/Liu_Wang-vb-2016-TheElknotDDoSBotnetsWeWatched.pdf",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.billgates"
         ],
         "synonyms": [
           "Linux/BillGates",
           "BillGates"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "42ed9fc4-08ba-4c1c-bf15-d789ee4e3ca6",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        }
+      ],
       "uuid": "98392af9-d4a4-4e63-aded-f802a0fa6ef7",
       "value": "Elknot"
     },
     {
-      "description": "Advanced modular botnet that is reportedly linked to the Sandworm or Voodoo Bear advanced persistent threat (APT) group.",
+      "description": "Cyclops Blink is a modular botnet that Sandworm used against network appliances, including WatchGuard and ASUS devices. UK and US authorities assess that it replaced VPNFilter.",
       "meta": {
+        "date": "2019",
         "refs": [
           "https://www.trendmicro.com/en_us/research/22/c/cyclops-blink-sets-sights-on-asus-routers--.html",
-          "https://www.cisa.gov/uscert/ncas/alerts/aa22-054a"
+          "https://www.cisa.gov/uscert/ncas/alerts/aa22-054a",
+          "https://www.ncsc.gov.uk/news/joint-advisory-shows-new-sandworm-malware-cyclops-blink-replaces-vpnfilter",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/elf.cyclops_blink",
+          "https://attack.mitre.org/software/S0687/"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "76d4b754-e025-41c5-a767-7b00a39bd255",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "b350b47f-88fe-4921-8538-6d9c59bac84e",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "5898d34d-6ddc-427e-9450-0f619b7b714e",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "successor-of"
+        },
+        {
+          "dest-uuid": "f512de42-f76b-40d2-9923-59e7dbdfec35",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        }
+      ],
       "uuid": "b184c123-6d3e-4152-8c2e-72e3e61d2f5a",
       "value": "Cyclops Blink"
     },
     {
-      "description": "Botnet",
+      "description": "Abcbot is a Go-based botnet that Netlab observed on Linux systems hosted by cloud providers. Its operators added distributed denial-of-service capabilities in 2021.",
       "meta": {
+        "date": "July 2021",
         "refs": [
-          "https://blog.netlab.360.com/abcbot_an_evolving_botnet_en"
+          "https://blog.netlab.360.com/abcbot_an_evolving_botnet_en",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/elf.abcbot"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "8d17175b-4e9f-43a9-851d-898bb6696984",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        }
+      ],
       "uuid": "bcc60155-e824-4adb-a906-eec43c2d1ae8",
       "value": "Abcbot"
     },
     {
-      "description": "Botnet",
+      "description": "Ripprbot is one of the botnets that Netlab observed in distributed denial-of-service attacks targeting Ukraine and Russia in February 2022.",
       "meta": {
+        "date": "February 2022",
         "refs": [
           "https://blog.netlab.360.com/some_details_of_the_ddos_attacks_targeting_ukraine_and_russia_in_recent_days"
         ]
@@ -1293,6 +1750,7 @@
     {
       "description": "In mid-March [2022], FortiGuard Labs observed a new DDoS botnet calling itself “Enemybot” and attributing itself to Keksec, a threat group that specializes in cryptomining and DDoS attacks.\n\nThis botnet is mainly derived from Gafgyt’s source code but has been observed to borrow several modules from Mirai’s original source code.\n\nIt uses several methods of obfuscation for its strings to hinder analysis and hide itself from other botnets. Furthermore, it connects to a command-and-control (C2) server that is hidden in the Tor network, making its takedown more complicated.\n\nEnemybot has been seen targeting routers from Seowon Intech, D-Link, and exploits a recently reported iRZ router vulnerability to infect more devices.",
       "meta": {
+        "date": "March 2022",
         "refs": [
           "https://www.securonix.com/blog/detecting-the-enemybot-botnet-advisory/",
           "https://malpedia.caad.fkie.fraunhofer.de/details/elf.enemybot",
@@ -1335,6 +1793,13 @@
             "estimative-language:likelihood-probability=\"likely\""
           ],
           "type": "variant-of"
+        },
+        {
+          "dest-uuid": "39ef9941-4f9c-4807-ab10-88e863ce7953",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
         }
       ],
       "uuid": "a5a067c9-c4d7-4f33-8e6f-01b903f89908",
@@ -1346,11 +1811,17 @@
         "refs": [
           "https://www.cisa.gov/sites/default/files/publications/202010221030_QakBot%20TLPWHITE.pdf",
           "https://www.trendmicro.com/en_us/research/22/f/black-basta-ransomware-operators-expand-their-attack-arsenal-wit.html",
-          "https://www.cynet.com/blog/orion-threat-alert-qakbot-ttps-arsenal-and-the-black-basta-ransomware/"
+          "https://www.cynet.com/blog/orion-threat-alert-qakbot-ttps-arsenal-and-the-black-basta-ransomware/",
+          "https://www.crowdstrike.com/blog/duck-hunting-with-falcon-complete-analyzing-a-fowl-banking-trojan-part-1/",
+          "https://www.justice.gov/opa/pr/qakbot-malware-disrupted-international-cyber-takedown",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.qakbot",
+          "https://attack.mitre.org/software/S0650/"
         ],
         "synonyms": [
           "QakBot",
-          "Pinkslipbot"
+          "Pinkslipbot",
+          "QuackBot",
+          "Oakboat"
         ]
       },
       "related": [
@@ -1367,6 +1838,41 @@
             "estimative-language:likelihood-probability=\"likely\""
           ],
           "type": "used-by"
+        },
+        {
+          "dest-uuid": "2ccaccd0-8362-4224-8497-2012e7cc7549",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "edc5e045-5401-42bb-ad92-52b5b2ee0de9",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "b2ec1f16-2a76-4910-adc5-ecb3570e7c1a",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "08f4bfa6-8326-42b5-a9e2-d6e1c360a160",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "8bd094a7-103f-465f-8640-18dcc53042e5",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "delivers"
         }
       ],
       "uuid": "421a3805-7741-4315-82c2-6c9aa30d0953",
@@ -1376,7 +1882,8 @@
       "description": "This malware is characterized by alternative DNS connections and connects to several *.lib domains using custom DNS servers.",
       "meta": {
         "refs": [
-          "https://www.lacework.com/blog/kinsing-dark-iot-botnet-among-threats-targeting-cve-2022-26134/"
+          "https://www.lacework.com/blog/kinsing-dark-iot-botnet-among-threats-targeting-cve-2022-26134/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/elf.dark"
         ]
       },
       "related": [
@@ -1386,6 +1893,13 @@
             "estimative-language:likelihood-probability=\"likely\""
           ],
           "type": "variant-of"
+        },
+        {
+          "dest-uuid": "d499e7ad-332f-4057-b31d-a69916408057",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
         }
       ],
       "uuid": "505c6a54-a701-4a4b-85d4-0f2038b7b46a",
@@ -1404,6 +1918,7 @@
     {
       "description": "Akamai researchers on the Security Intelligence Response Team (SIRT) have discovered a new Go-based, DDoS-focused botnet. The malware appears to have been named “Hinata” by the malware author after a character from the popular anime series, Naruto. We are calling it “HinataBot.” Looks like an attempt to rewrite Mirai in Go. The threat actors behind HinataBot originally distributed Mirai binaries.",
       "meta": {
+        "date": "January 2023",
         "refs": [
           "https://www.akamai.com/blog/security-research/hinatabot-uncovering-new-golang-ddos-botnet",
           "https://malpedia.caad.fkie.fraunhofer.de/details/elf.hinata_bot"
@@ -1412,6 +1927,13 @@
       "related": [
         {
           "dest-uuid": "fcdfd4af-da35-49a8-9610-19be8a487185",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "b10fc382-b740-417a-98fa-e23d10223958",
           "tags": [
             "estimative-language:likelihood-probability=\"likely\""
           ],
@@ -1426,19 +1948,47 @@
       "meta": {
         "date": "2018",
         "refs": [
-          "https://en.wikipedia.org/wiki/3ve"
+          "https://en.wikipedia.org/wiki/3ve",
+          "https://www.justice.gov/usao-edny/pr/two-international-cybercriminal-rings-dismantled-and-eight-defendants-indicted-causing"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "af3a0643-7a80-4b8f-961b-aea18e78715e",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "2f11eb73-4faa-48c5-b217-11e139962c6f",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        }
+      ],
       "uuid": "43db3e92-8c98-11ee-b9d1-0242ac120002",
       "value": "3ve"
     },
     {
       "description": "7777-Botnet has been observed brute forcing Microsoft Azure instances via Microsoft Azure PowerShell bruteforcing. The botnet has a unique pattern of opening port 7777 on infected devices, returning an “xlogin:” message. The botnet has been used for low-volume attacks against targets of all industry sectors at a global scale, almost exclusively targeting C-Level employee logins. Due to the very low volume of around 2–3 login requests per week, the botnet is able to evade most security solutions. ",
       "meta": {
+        "date": "October 2023",
         "refs": [
-          "https://gi7w0rm.medium.com/the-curious-case-of-the-7777-botnet-86e3464c3ffd"
+          "https://gi7w0rm.medium.com/the-curious-case-of-the-7777-botnet-86e3464c3ffd",
+          "https://www.team-cymru.com/post/botnet-7777-are-you-betting-on-a-compromised-router"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "3e027dad-9c0a-437e-9938-dd3cf13b0c22",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        }
+      ],
       "uuid": "9b3699d1-00bf-4f37-8e67-c4548b5c829a",
       "value": "7777-Botnet"
     },
@@ -1447,9 +1997,41 @@
       "meta": {
         "date": "October 2018",
         "refs": [
-          "https://malpedia.caad.fkie.fraunhofer.de/details/win.amadey"
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.amadey",
+          "https://www.bitsight.com/blog/unveiling-socks5systemz-rise-new-proxy-service-privateloader-and-amadey",
+          "https://attack.mitre.org/software/S1025/"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "77f2c81f-be07-475a-8d77-f59b4847f696",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "05318127-5962-444b-b900-a9dcfe0ff6e9",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "996c0284-cd30-4ecc-9bde-29bbc4018118",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "fbc646fd-4881-4007-a1b7-df1687c031d2",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "delivers"
+        }
+      ],
       "uuid": "063e95fc-8c98-11ee-b9d1-0242ac120002",
       "value": "Amadey"
     },
@@ -1469,13 +2051,38 @@
         "date": "2011",
         "refs": [
           "https://blogs.blackberry.com/en/2020/05/threat-spotlight-andromeda",
-          "https://en.wikipedia.org/wiki/Andromeda_(trojan)"
+          "https://en.wikipedia.org/wiki/Andromeda_(trojan)",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.andromeda",
+          "https://attack.mitre.org/software/S1074/"
         ],
         "synonyms": [
           "Gamarue",
           "Wauchos"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "07f46d21-a5d4-4359-8873-18e30950df1a",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "dcd9548e-df9e-47c2-81f3-bc084289959d",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "b9f00c61-6cd1-4112-a632-c8d3837a7ddd",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        }
+      ],
       "uuid": "520d2484-8c99-11ee-b9d1-0242ac120002",
       "value": "Andromeda"
     },
@@ -1490,12 +2097,22 @@
       "value": "ArrkiiSDK"
     },
     {
-      "description": "Avalanche refers to a large global network hosting infrastructure used by cyber criminals to conduct phishing and malware distribution campaigns and money mule schemes. is a set of computer programs to conduct a DDoS attack. It is believed that trinoo networks have been set up on thousands of systems on the Internet that have been compromised by remote buffer overrun exploits. Cyber criminals utilized Avalanche botnet infrastructure to host and distribute a variety of malware variants to victims, including the targeting of over 40 major financial institutions. Victims may have had their sensitive personal information stolen (e.g., user account credentials). Victims’ compromised systems may also have been used to conduct other malicious activity, such as launching denial-of-service (DoS) attacks or distributing malware variants to other victims’ computers. In addition, Avalanche infrastructure was used to run money mule schemes where criminals recruited people to commit fraud involving transporting and laundering stolen money or merchandise. Avalanche used fast-flux DNS, a technique to hide the criminal servers, behind a constantly changing network of compromised systems acting as proxies.",
+      "description": "Avalanche was a criminal hosting network that supported phishing, malware distribution and money laundering. Its operators used a changing pool of compromised computers as proxies. An international operation dismantled the network in 2016.",
       "meta": {
         "refs": [
-          "https://www.cisa.gov/news-events/alerts/2016/12/01/avalanche-crimeware-service-infrastructure"
+          "https://www.cisa.gov/news-events/alerts/2016/12/01/avalanche-crimeware-service-infrastructure",
+          "https://www.justice.gov/archives/opa/pr/avalanche-network-dismantled-international-cyber-operation"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "bcefac9a-a928-490f-9cb6-a8863f40c949",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        }
+      ],
       "uuid": "da635b2e-22f3-4374-8fca-67c4bd3cb978",
       "value": "Avalanche"
     },
@@ -1517,6 +2134,29 @@
           "https://malpedia.caad.fkie.fraunhofer.de/details/win.bedep"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "af338ac2-8103-4419-8393-fb4f3b43af4b",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "066f8ad3-0c99-43eb-990c-8fae2c232f62",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "5daf41c7-b297-4228-85d1-eb040d5b7c90",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "dropped-by"
+        }
+      ],
       "uuid": "b97f3868-8c9a-11ee-b9d1-0242ac120002",
       "value": "Bedep"
     },
@@ -1525,12 +2165,20 @@
       "meta": {
         "date": "May 2016",
         "refs": [
-          "https://www.bitsight.com/blog/bolek-an-evolving-botnet-targets-poland-and-ukraine"
+          "https://www.bitsight.com/blog/bolek-an-evolving-botnet-targets-poland-and-ukraine",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.bolek"
         ]
       },
       "related": [
         {
           "dest-uuid": "0cac5b2b-a06d-40c1-b192-159148dd0132",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "d3af810f-e657-409c-b821-4b1cf727ad18",
           "tags": [
             "estimative-language:likelihood-probability=\"likely\""
           ],
@@ -1561,11 +2209,11 @@
       },
       "related": [
         {
-          "dest-uuid": "93e26758-6848-4e53-ae92-a4dc9804c2f2",
+          "dest-uuid": "7df0c79b-a394-40a9-9292-ea5ef96825d3",
           "tags": [
             "estimative-language:likelihood-probability=\"likely\""
           ],
-          "type": "variant-of"
+          "type": "related-to"
         }
       ],
       "uuid": "8b21d8e6-8ca3-11ee-b9d1-0242ac120002",
@@ -1579,6 +2227,15 @@
           "https://www.fortinet.com/blog/threat-research/condi-ddos-botnet-spreads-via-tp-links-cve-2023-1389"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "fcdfd4af-da35-49a8-9610-19be8a487185",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "variant-of"
+        }
+      ],
       "uuid": "0913ea8c-8ca4-11ee-b9d1-0242ac120002",
       "value": "Condi"
     },
@@ -1598,7 +2255,8 @@
       "meta": {
         "date": "2010",
         "refs": [
-          "https://en.wikipedia.org/wiki/Coreflood"
+          "https://en.wikipedia.org/wiki/Coreflood",
+          "https://www.justice.gov/opa/pr/department-justice-takes-action-disable-international-botnet"
         ]
       },
       "uuid": "4f24b1dd-01a0-43cf-a0bb-eb2d70f727c1",
@@ -1620,23 +2278,59 @@
       "meta": {
         "date": "2021",
         "refs": [
-          "https://malpedia.caad.fkie.fraunhofer.de/details/apk.flubot"
+          "https://malpedia.caad.fkie.fraunhofer.de/details/apk.flubot",
+          "https://attack.mitre.org/software/S1067/"
         ],
         "synonyms": [
           "Cabassous",
           "FakeChat"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "ef91833f-3334-4955-9218-f106494e9fc0",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "f5ff006c-702f-4ded-8e60-ca6c540d91bc",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "11ce956e-2431-4a2c-9662-858340373886",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        }
+      ],
       "uuid": "4fc7daf0-c88f-4bbd-bf3c-7189ca1fdc69",
       "value": "FluBot"
     },
     {
       "description": "FritzFrog is a decentralized botnet that uses P2P protocols to distribute control over all of its nodes, thereby avoiding having one controller or single point of failure.",
       "meta": {
+        "date": "January 2020",
         "refs": [
-          "https://en.wikipedia.org/wiki/FritzFrog"
+          "https://en.wikipedia.org/wiki/FritzFrog",
+          "https://www.akamai.com/blog/security/fritzfrog-a-new-generation-of-peer-to-peer-botnets",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/elf.fritzfrog"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "b43b7b4a-9cf4-4f98-b4d2-617a7d84bfa7",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        }
+      ],
       "uuid": "fc903c58-145a-4b68-98e6-3f496c5c1a19",
       "value": "FritzFrog"
     },
@@ -1644,9 +2338,30 @@
       "description": "Gootkit is a trojan that steals confidential information and allows criminals to take control of infected systems remotely. Gootkit can also be used to install additional malware, such as Emotet. This botnet is a type of malware bot that may perform many malicious tasks, such as downloading and executing additional malware, receiving commands from a control server and relaying specific information and telemetry back to the control server, updating or deleting itself, stealing login and password information, logging keystrokes, participating in a Distributed Denial of Service (DDoS) attack, or locking and encrypting the contents of your computer and demanding payment for its safe return.",
       "meta": {
         "refs": [
-          "https://www.fortiguard.com/encyclopedia/botnet/7630462"
+          "https://www.fortiguard.com/encyclopedia/botnet/7630462",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.gootkit"
+        ],
+        "synonyms": [
+          "Waldek",
+          "Xswkit"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "329efac7-922e-4d8b-90a9-4a87c3281753",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "07ffcf9f-b9c0-4b22-af4b-78527427e6f5",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        }
+      ],
       "uuid": "410685be-999d-472e-8fd9-15366b6031a1",
       "value": "Gootkit"
     },
@@ -1674,9 +2389,30 @@
       "description": "Joker is a trojan that is included in several unsuspecting apps that have been offered via the Google Play Store, among others. The malware silently interacts with ad networks to perform clicks on ad banners and subscribe to paid premium services. To do this, Joker is able to read SMS messages, contact lists and device information from the victim system. It collects data from infected systems, intercepts sensitive communications and transmits the information to a remote attacker.",
       "meta": {
         "refs": [
-          "https://www.bsi.bund.de/EN/Themen/Verbraucherinnen-und-Verbraucher/Cyber-Sicherheitslage/Methoden-der-Cyber-Kriminalitaet/Botnetze/Steckbriefe-aktueller-Botnetze/Steckbriefe/Joker/Joker.html"
+          "https://www.bsi.bund.de/EN/Themen/Verbraucherinnen-und-Verbraucher/Cyber-Sicherheitslage/Methoden-der-Cyber-Kriminalitaet/Botnetze/Steckbriefe-aktueller-Botnetze/Steckbriefe/Joker/Joker.html",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/apk.joker",
+          "https://attack.mitre.org/software/S0432/"
+        ],
+        "synonyms": [
+          "Bread"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "aa2ad8f4-3c46-4f16-994b-2a79c7481cac",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "108b2817-bc01-404e-8e1b-8cdeec846326",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        }
+      ],
       "uuid": "879bbd30-4f89-4dcb-a225-ecfed25a552f",
       "value": "Joker"
     },
@@ -1694,6 +2430,7 @@
     {
       "description": "Linux.Darlloz is a worm which infects Linux embedded systems. Linux.Darlloz was first discovered by Symantec in 2013.[3] Linux.Darlloz targets the Internet of things and infects routers, security cameras, set-top boxes by exploiting a PHP vulnerability. The worm was based on a Proof of concept code that was released in October 2013. inux.Darlloz utilizes vulnerability (CVE-2012-1823) to exploit systems in order to compromise systems. Linux.Darlloz was later found in March 2014 to have started mining crypto currencies such as Mincoin and Dogecoin. Linux.Aidra, the malware that Linux.Darlloz attempts usurp - like some of the variants of Darlloz, Linux.Aidra targets smaller devices, specifically cable and DSL modems. The worm adds them to a botnet, which can be utilized by the attackers to perform DDoS attacks.",
       "meta": {
+        "date": "2013",
         "refs": [
           "https://en.wikipedia.org/wiki/Linux.Darlloz",
           "https://www.wired.com/2014/01/spime-watch-linux-darlloz-internet-things-worm/"
@@ -1707,9 +2444,19 @@
       "meta": {
         "refs": [
           "https://www.bsi.bund.de/EN/Themen/Verbraucherinnen-und-Verbraucher/Cyber-Sicherheitslage/Methoden-der-Cyber-Kriminalitaet/Botnetze/Steckbriefe-aktueller-Botnetze/steckbriefe-aktueller-botnetze.html",
-          "https://www.securityweek.com/thousands-android-devices-infected-marcher-trojan/"
+          "https://www.securityweek.com/thousands-android-devices-infected-marcher-trojan/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/apk.marcher"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "f691663a-b360-4c0d-a4ee-e9203139c38e",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        }
+      ],
       "uuid": "3b27313a-3122-4f7e-970e-4dc50f90526d",
       "value": "Marcher"
     },
@@ -1718,9 +2465,19 @@
       "meta": {
         "refs": [
           "https://www.bsi.bund.de/EN/Themen/Verbraucherinnen-und-Verbraucher/Cyber-Sicherheitslage/Methoden-der-Cyber-Kriminalitaet/Botnetze/Steckbriefe-aktueller-Botnetze/steckbriefe-aktueller-botnetze.html",
-          "https://threatpost.com/matsnu-botnet-dga-discovers-power-of-words/109426/"
+          "https://threatpost.com/matsnu-botnet-dga-discovers-power-of-words/109426/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.matsnu"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "f566d597-d0c4-4932-b738-ac5774eedb7a",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        }
+      ],
       "uuid": "f69bc11f-871b-49c6-a2d9-66ac6a4a8ea6",
       "value": "Matsnu"
     },
@@ -1740,9 +2497,19 @@
       "meta": {
         "date": "2011",
         "refs": [
-          "https://en.wikipedia.org/wiki/Metulji_botnet"
+          "https://en.wikipedia.org/wiki/Metulji_botnet",
+          "https://en.wikipedia.org/wiki/Mariposa_botnet"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "f4878385-c6c7-4f6b-8637-08146841d2a2",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        }
+      ],
       "uuid": "e3727560-aa99-47fb-8639-8bcf9c722168",
       "value": "Metulji"
     },
@@ -1750,13 +2517,23 @@
       "description": "The Mevade Botnet, also known as Sefnit or SBC, is a massive botnet. Its operators are unknown and its motives seems to be multi-purpose. In late 2013 the Tor anonymity network saw a very sudden and significant increase in users, from 800,000 daily to more than 5,000,000. A botnet was suspected and fingers pointed at Mevade. Trend Micro reported that its Smart Protection Network saw a tor module being distributed to Mevade Trojans.",
       "meta": {
         "refs": [
-          "https://en.wikipedia.org/wiki/Mevade_Botnet"
+          "https://en.wikipedia.org/wiki/Mevade_Botnet",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.mevade"
         ],
         "synonyms": [
           "Sefnit",
           "SBC"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "3454bd71-29e1-498b-82d8-111aeadedee5",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        }
+      ],
       "uuid": "9531f3c0-edb4-4bc9-9b4a-5b55d482b235",
       "value": "Mevade"
     },
@@ -1774,30 +2551,88 @@
       "description": "Mutabaha is a Trojan for Windows devices. Outfire, a Chromium-based browser, is downloaded and installed. This pretends to be the version of the Google Chrome browser. Mutabaha is able to drain data and manipulate advertisements. Mutabaha is downloaded and installed by another malware. As a rule, this dropper is removed after the malware has been installed, making it almost impossible to trace the infection.",
       "meta": {
         "refs": [
-          "https://www.bsi.bund.de/EN/Themen/Verbraucherinnen-und-Verbraucher/Cyber-Sicherheitslage/Methoden-der-Cyber-Kriminalitaet/Botnetze/Steckbriefe-aktueller-Botnetze/steckbriefe-aktueller-botnetze.html"
+          "https://www.bsi.bund.de/EN/Themen/Verbraucherinnen-und-Verbraucher/Cyber-Sicherheitslage/Methoden-der-Cyber-Kriminalitaet/Botnetze/Steckbriefe-aktueller-Botnetze/steckbriefe-aktueller-botnetze.html",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.mutabaha"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "771113e1-8550-4dc2-b2ad-7298ae381cb5",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        }
+      ],
       "uuid": "ee68d82a-c0c1-472a-a14b-127c4f811161",
       "value": "Mutabaha"
     },
     {
       "description": "MyDoom is a malicious program that opens a backdoor to the infected device. Through this backdoor the attacker can gain access to the system and carry out further actions. The attack possibilities are diverse and range from information theft to the reloading of additional malware. MyDoom adds infected computers to a botnet and then carries out distributed denial of service (DDoS) attacks. When the worm takes control over the victim’s OS, it then opens various ports and provides a backdoor to invite even more malware in.",
       "meta": {
+        "date": "January 2004",
         "refs": [
           "https://www.bsi.bund.de/EN/Themen/Verbraucherinnen-und-Verbraucher/Cyber-Sicherheitslage/Methoden-der-Cyber-Kriminalitaet/Botnetze/Steckbriefe-aktueller-Botnetze/steckbriefe-aktueller-botnetze.html",
-          "https://nordvpn.com/blog/mydoom-virus/"
+          "https://nordvpn.com/blog/mydoom-virus/",
+          "https://en.wikipedia.org/wiki/Mydoom",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.mydoom"
+        ],
+        "synonyms": [
+          "Novarg"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "ac3483f9-522e-4fbc-b072-e5f76972e7b3",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        }
+      ],
       "uuid": "51f0388c-6984-40ac-9cbc-15c5f8685005",
       "value": "MyDoom"
     },
     {
       "description": "The Necurs botnet is a distributor of many pieces of malware, most notably Locky. Around June 1, 2016, the botnet went offline, perhaps due to a glitch in the command and control server running Necurs. However, three weeks later, Jon French from AppRiver discovered a spike in spam emails, signifying either a temporary spike in the botnet's activity or return to its normal pre-June 1 state. In a 2020 report, it was noted to have particularly targeted India, Southeast Asia, Turkey and Mexico.",
       "meta": {
+        "date": "2012",
         "refs": [
-          "https://en.wikipedia.org/wiki/Necurs_botnet"
+          "https://en.wikipedia.org/wiki/Necurs_botnet",
+          "https://blogs.microsoft.com/on-the-issues/2020/03/10/necurs-botnet-cyber-crime-disrupt/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.necurs"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "53ad08a6-cca9-401a-a6da-3c0bff2890eb",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "97d34770-44cc-4ecb-bdce-ba11581c0e2a",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "03f95b2b-95b6-4fe1-af90-61b4887173ff",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "delivers"
+        },
+        {
+          "dest-uuid": "8d51a22e-3485-4480-af96-8ed0305a7aa6",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "delivers"
+        }
+      ],
       "uuid": "92e12541-a834-49e6-857e-d36847551a3c",
       "value": "Necurs"
     },
@@ -1806,9 +2641,19 @@
       "meta": {
         "date": "2012",
         "refs": [
-          "https://en.wikipedia.org/wiki/Nitol_botnet"
+          "https://en.wikipedia.org/wiki/Nitol_botnet",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.nitol"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "e1fb348b-5e2b-4a26-95af-431065498ff5",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        }
+      ],
       "uuid": "ff0e33a7-0c68-4c53-bfc2-8d22eca09748",
       "value": "Nitol"
     },
@@ -1817,9 +2662,40 @@
       "meta": {
         "date": "2013",
         "refs": [
-          "https://cert.pl/en/posts/2017/01/nymaim-revisited/"
+          "https://cert.pl/en/posts/2017/01/nymaim-revisited/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.nymaim"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "9b5255c6-44e5-4ec3-bc03-7e00e220c937",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "d36f4834-b958-4f32-aff0-5263e0034408",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "b817ce63-f1c3-49de-bd8b-fd56c3f956c9",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "delivers"
+        },
+        {
+          "dest-uuid": "bcefac9a-a928-490f-9cb6-a8863f40c949",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        }
+      ],
       "uuid": "629cae99-a671-4162-a080-b971de54d7a1",
       "value": "Nymaim"
     },
@@ -1842,19 +2718,40 @@
       "description": "Pirrit is a potentially unwanted application (PUA) for Windows and MacOS devices. It displays additional pop-ups and advertisements when the device is used. Pirrit downloads other malicious programs from a server and runs these programs; it can also manipulate system files.",
       "meta": {
         "refs": [
-          "https://www.bsi.bund.de/EN/Themen/Verbraucherinnen-und-Verbraucher/Cyber-Sicherheitslage/Methoden-der-Cyber-Kriminalitaet/Botnetze/Steckbriefe-aktueller-Botnetze/steckbriefe-aktueller-botnetze.html"
+          "https://www.bsi.bund.de/EN/Themen/Verbraucherinnen-und-Verbraucher/Cyber-Sicherheitslage/Methoden-der-Cyber-Kriminalitaet/Botnetze/Steckbriefe-aktueller-Botnetze/steckbriefe-aktueller-botnetze.html",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/osx.pirrit"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "b749ff3a-df68-4b38-91f1-649864eae52c",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        }
+      ],
       "uuid": "42fc0e31-60c0-4a7d-8ad8-1121bb65c629",
       "value": "Pirrit"
     },
     {
-      "description": "Pitou is a trojan for Windows devices. Its functions are to steal passwords and collect various pieces of information about the mobile phone, such as its location and contacts.",
+      "description": "Pitou is a Windows spambot that uses a rootkit to hide on infected computers. Researchers documented the family in 2014.",
       "meta": {
+        "date": "2014",
         "refs": [
-          "https://www.bsi.bund.de/EN/Themen/Verbraucherinnen-und-Verbraucher/Cyber-Sicherheitslage/Methoden-der-Cyber-Kriminalitaet/Botnetze/Steckbriefe-aktueller-Botnetze/steckbriefe-aktueller-botnetze.html"
+          "https://www.bsi.bund.de/EN/Themen/Verbraucherinnen-und-Verbraucher/Cyber-Sicherheitslage/Methoden-der-Cyber-Kriminalitaet/Botnetze/Steckbriefe-aktueller-Botnetze/steckbriefe-aktueller-botnetze.html",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.pitou"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "f371c85c-56f6-4ddf-8502-81866da4965b",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        }
+      ],
       "uuid": "76ed7f49-6f18-4e86-a429-7aab82468ef6",
       "value": "Pitou"
     },
@@ -1863,9 +2760,34 @@
       "meta": {
         "date": "2020",
         "refs": [
-          "https://blog.talosintelligence.com/prometei-botnet-and-its-quest-for-monero/"
+          "https://blog.talosintelligence.com/prometei-botnet-and-its-quest-for-monero/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.prometei",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/elf.prometei"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "eddb73d8-a33b-4cc6-b1d5-4697f2f4d0ee",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "b6899bda-54e9-4953-8af5-22af39776b69",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "88efd461-03dd-42eb-976c-5e9fe403fce6",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        }
+      ],
       "uuid": "64d360dd-a48f-4b85-98ea-b2b5dcf81898",
       "value": "Prometei"
     },
@@ -1893,19 +2815,41 @@
       "description": "Pykspa is a piece of malware that can be used to remotely control infected systems. It also enables attackers to download other malware or extract personal data. There are a number of versions of this malware and it has been developed over a long period of time. Some of the most recent versions of Pykspa are able to deactivate security systems such as anti-virus programs.",
       "meta": {
         "refs": [
-          "https://www.bsi.bund.de/EN/Themen/Verbraucherinnen-und-Verbraucher/Cyber-Sicherheitslage/Methoden-der-Cyber-Kriminalitaet/Botnetze/Steckbriefe-aktueller-Botnetze/steckbriefe-aktueller-botnetze.html"
+          "https://www.bsi.bund.de/EN/Themen/Verbraucherinnen-und-Verbraucher/Cyber-Sicherheitslage/Methoden-der-Cyber-Kriminalitaet/Botnetze/Steckbriefe-aktueller-Botnetze/steckbriefe-aktueller-botnetze.html",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.pykspa"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "3f0e7db1-5944-4137-89d1-d36940f596d2",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        }
+      ],
       "uuid": "c49b614b-c158-42e4-91e5-c96c7573b510",
       "value": "Pykspa"
     },
     {
       "description": "Qsnatch is a trojan for Linux devices that primarily attacks network drives manufactured by QNAP. Its functions include stealing access data and opening backdoors to infected devices. Through this backdoor, the attacker can gain access to the system and perform other actions. The malware is capable of a wide range of attack types, from information theft to downloading other malware.",
       "meta": {
+        "date": "2019",
         "refs": [
-          "https://www.bsi.bund.de/EN/Themen/Verbraucherinnen-und-Verbraucher/Cyber-Sicherheitslage/Methoden-der-Cyber-Kriminalitaet/Botnetze/Steckbriefe-aktueller-Botnetze/steckbriefe-aktueller-botnetze.html"
+          "https://www.bsi.bund.de/EN/Themen/Verbraucherinnen-und-Verbraucher/Cyber-Sicherheitslage/Methoden-der-Cyber-Kriminalitaet/Botnetze/Steckbriefe-aktueller-Botnetze/steckbriefe-aktueller-botnetze.html",
+          "https://www.qnap.com/en/security-advisory/nas-201911-01",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/elf.qsnatch"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "48389957-30e2-4747-b4c6-8b8a9f15250f",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        }
+      ],
       "uuid": "513ec176-3772-40be-be88-3bcd08382f54",
       "value": "Qsnatch"
     },
@@ -1913,9 +2857,27 @@
       "description": "Remaiten is malware which infects Linux on embedded systems by brute forcing using frequently used default username and passwords combinations from a list in order to infect a system. Remaiten combines the features of the Tsunami and LizardStresser (aka Torlus) malware families. The command and control for Remaiten are handled by IRC communications. Additionally the command and control is done by an actual IRC channel rather than only the IRC protocol. This is an improvement over bots such as Tsunami and Torlus making Remaiten a greater threat than both combined. To avoid detection, Remaiten tries to determine the platform of a device to download the architecture-appropriate component from the command & control server. Once Remaiten infects a device it is able to perform actions such as launching distributed denial of service attacks or download more malware on a device.[5] Remaiten is able to scan and remove competing bots on a system compromised by it.",
       "meta": {
         "refs": [
-          "https://en.wikipedia.org/wiki/Remaiten"
+          "https://en.wikipedia.org/wiki/Remaiten",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/elf.tsunami",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/elf.bashlite"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "21540126-d0bb-42ce-9b93-341fedb94cac",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "40795af6-b721-11e8-9fcb-570c0b384135",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        }
+      ],
       "uuid": "44460f62-85b9-4a36-99f7-553f58231ae2",
       "value": "Remaiten"
     },
@@ -1924,9 +2886,19 @@
       "meta": {
         "refs": [
           "https://decoded.avast.io/janvojtesek/putting-an-end-to-retadup-a-malicious-worm-that-infected-hundreds-of-thousands/",
-          "https://thehackernews.com/2019/08/retadup-botnet-malware.html"
+          "https://thehackernews.com/2019/08/retadup-botnet-malware.html",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.retadup"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "42fa55e3-e708-4c11-b807-f31573639941",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        }
+      ],
       "uuid": "a860f4b7-68e9-4252-8ef5-2bb2ce0bc790",
       "value": "Retadup"
     },
@@ -1944,17 +2916,36 @@
       "description": "Rovnix is a data-stealing trojan that spreads by email and infects Windows PCs. Initial versions of the malware featured the extraction of data from compromised machines using unencrypted comms but more recently this has evolved to feature encryption during broadcast. The malware spread via e-mails infected with the Andromeda downloader. The infected attachment gets executed by an unwary user and this in turn downloads and runs Rovnix. The whole attack is designed to steal financial information, mainly credit card numbers. A new cluster of infections by the Rovnix Trojan has infected more than 130,000 Windows computers in the UK alone.",
       "meta": {
         "refs": [
-          "https://www.theregister.com/2014/11/06/rovnix_trojan_outbreak/"
+          "https://www.theregister.com/2014/11/06/rovnix_trojan_outbreak/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.rovnix"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "8d984309-b7fa-4ccf-a6b7-da17283aae2f",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "a4036a28-3d94-11e8-ad9f-97ada3c6d5fb",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        }
+      ],
       "uuid": "3c4b55a6-fff0-4faf-9f7f-19f18d35223f",
       "value": "Rovnix"
     },
     {
       "description": "Slenfbot was first discovered in 2007 and, since then, numerous variants have followed; each with slightly different characteristics and new additions to the worm's payload, such as the ability to provide the attacker with unauthorized access to the compromised host. Slenfbot primarily spreads by luring users to follow links to websites, which contain a malicious payload. Slenfbot propagates via instant messaging applications, removable drives and/or the local network via network shares. The code for Slenfbot appears to be closely managed, which may provide attribution to a single group and/or indicate that a large portion of the code is shared amongst multiple groups. The inclusion of other malware families and variants as well as its own continuous evolution, makes Slenfbot a highly effective downloader with a propensity to cause even more damage to compromised systems.",
       "meta": {
+        "date": "2007",
         "refs": [
-          "https://en.wikipedia.org/wiki/Slenfbot"
+          "https://en.wikipedia.org/wiki/Slenfbot",
+          "https://www.microsoft.com/en-us/wdsi/threats/malware-encyclopedia-description?Name=Win32%2FSlenfbot"
         ]
       },
       "uuid": "03d4ec41-3042-44fa-8de0-127981e21e63",
@@ -1974,26 +2965,62 @@
       "description": "Suppobox is a trojan that intercepts any network traffic connected with a monetary transaction when users buy or sell products online. The malware focuses on auction websites.",
       "meta": {
         "refs": [
-          "https://www.bsi.bund.de/EN/Themen/Verbraucherinnen-und-Verbraucher/Cyber-Sicherheitslage/Methoden-der-Cyber-Kriminalitaet/Botnetze/Steckbriefe-aktueller-Botnetze/steckbriefe-aktueller-botnetze.html"
+          "https://www.bsi.bund.de/EN/Themen/Verbraucherinnen-und-Verbraucher/Cyber-Sicherheitslage/Methoden-der-Cyber-Kriminalitaet/Botnetze/Steckbriefe-aktueller-Botnetze/steckbriefe-aktueller-botnetze.html",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.suppobox"
         ],
         "synonyms": [
           "Bayrob",
           "Nivdort"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "dd9939a4-df45-4c7c-8a8d-83b40766aacd",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        }
+      ],
       "uuid": "de003ee4-ab51-44fb-891d-133a1efaa7d7",
       "value": "Suppobox"
     },
     {
       "description": "Triada is a trojan for Android devices. Triada's primary function is to record text messages. For example, it intercepts in-app purchases via text message and redirects payments made. Triada downloads other malware from a server and runs these programs.",
       "meta": {
+        "date": "2016",
         "refs": [
-          "https://www.bsi.bund.de/EN/Themen/Verbraucherinnen-und-Verbraucher/Cyber-Sicherheitslage/Methoden-der-Cyber-Kriminalitaet/Botnetze/Steckbriefe-aktueller-Botnetze/steckbriefe-aktueller-botnetze.html"
+          "https://www.bsi.bund.de/EN/Themen/Verbraucherinnen-und-Verbraucher/Cyber-Sicherheitslage/Methoden-der-Cyber-Kriminalitaet/Botnetze/Steckbriefe-aktueller-Botnetze/steckbriefe-aktueller-botnetze.html",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/apk.triada",
+          "https://attack.mitre.org/software/S0424/"
         ],
         "synonyms": [
           "APK. Triada"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "fa5fdfd2-8142-43f5-9b48-d1033b5398c8",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "f082fc59-0317-49cf-971f-a1b6296ebb52",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "3897bd45-a94d-51c8-a50f-dae87ef6cdb1",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        }
+      ],
       "uuid": "0f1cc805-dd9c-483d-b6b8-8c1b67861a7d",
       "value": "Triada"
     },
@@ -2013,6 +3040,7 @@
     {
       "description": "Zemra is a DDoS Bot which was first discovered in underground forums in May 2012. Zemra is capable of HTTP and SYN Flood flooding and also has a simple Command & Control panel that is protected with 256-bit DES encryption for communicating with its command and control (C&C) server. Zemra also sends information such as Computer name, Language settings, and Windows version. It will send this data to a remote location on a specific date and time. It also opens a backdoor on TCP port 7710 to receive commands from a remote command-and-control server, and it is able to monitor devices, collect system information, execute files, and even update or uninstall itself if necessary.",
       "meta": {
+        "date": "May 2012",
         "refs": [
           "https://en.wikipedia.org/wiki/Zemra"
         ]
@@ -2024,14 +3052,29 @@
       "description": "Ztorg is a trojan for Android devices. Its functions include unauthorised user tracking, stealing passwords, the silent installation of additional applications without the user's permission, and the collection of data on the mobile phone, such as its location and contacts. Ztorg is a piece of malware that opens a backdoor to an infected device. Through this backdoor, the attacker can gain access to the system and perform other actions. The malware is capable of a wide range of attack types, from information theft to downloading other malware.",
       "meta": {
         "refs": [
-          "https://www.bsi.bund.de/EN/Themen/Verbraucherinnen-und-Verbraucher/Cyber-Sicherheitslage/Methoden-der-Cyber-Kriminalitaet/Botnetze/Steckbriefe-aktueller-Botnetze/steckbriefe-aktueller-botnetze_node.html"
+          "https://www.bsi.bund.de/EN/Themen/Verbraucherinnen-und-Verbraucher/Cyber-Sicherheitslage/Methoden-der-Cyber-Kriminalitaet/Botnetze/Steckbriefe-aktueller-Botnetze/steckbriefe-aktueller-botnetze_node.html",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/apk.ztorg"
+        ],
+        "synonyms": [
+          "Qysly"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "9fbf97c0-d87a-47b0-a511-0147a58b5202",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        }
+      ],
       "uuid": "40cd57f6-39c9-4a9f-b4cf-de4762642bff",
       "value": "Ztorg"
     },
     {
+      "description": "Quad7, also known as the 7777 botnet, is a network of compromised routers. Researchers first reported it in October 2023 and observed activity targeting Microsoft Azure accounts.",
       "meta": {
+        "date": "October 2023",
         "refs": [
           "https://www.team-cymru.com/post/botnet-7777-are-you-betting-on-a-compromised-router",
           "https://gi7w0rm.medium.com/the-curious-case-of-the-7777-botnet-86e3464c3ffd"
@@ -2040,21 +3083,42 @@
           "7777"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "9b3699d1-00bf-4f37-8e67-c4548b5c829a",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        }
+      ],
       "uuid": "3e027dad-9c0a-437e-9938-dd3cf13b0c22",
       "value": "Quad7"
     },
     {
+      "description": "In August 2024, Team Cymru reported a botnet composed mainly of ASUS routers. The researchers found evidence that the Quad7 operators may also have controlled this network.",
       "meta": {
+        "date": "August 2024",
         "refs": [
           "https://www.team-cymru.com/post/botnet-7777-are-you-betting-on-a-compromised-router"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "3e027dad-9c0a-437e-9938-dd3cf13b0c22",
+          "tags": [
+            "estimative-language:likelihood-probability=\"roughly-even-chance\""
+          ],
+          "type": "related-to"
+        }
+      ],
       "uuid": "963d898f-dc48-409e-8069-aaa51ad6664c",
       "value": "63256 botnet"
     },
     {
       "description": "According to BitSight, BADBOX is a large-scale cybercriminal operation selling off-brand Android TV boxes, smartphones, and other Android electronics with preinstalled malware.",
       "meta": {
+        "date": "2023",
         "refs": [
           "https://www.humansecurity.com/learn/blog/satori-threat-intelligence-disruption-badbox-2-0/",
           "https://malpedia.caad.fkie.fraunhofer.de/details/apk.badbox"
@@ -2067,6 +3131,13 @@
             "estimative-language:likelihood-probability=\"likely\""
           ],
           "type": "similar"
+        },
+        {
+          "dest-uuid": "0f1cc805-dd9c-483d-b6b8-8c1b67861a7d",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
         }
       ],
       "uuid": "5c9d70ae-35bc-4ee0-87c0-8faa58ccb687",
@@ -2076,19 +3147,31 @@
       "description": "The Black Lotus Labs team at Lumen has discovered a sophisticated new malware named “KadNap.” This threat primarily targets Asus routers, conscripting them into a botnet that proxies malicious traffic. Since August 2025, we have been monitoring the growth of this network, which is now above 14,000 infected devices.",
       "meta": {
         "refs": [
-          "https://blog.lumen.com/silence-of-the-hops-the-kadnap-botnet/"
+          "https://blog.lumen.com/silence-of-the-hops-the-kadnap-botnet/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/elf.kadnap"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "249b9f71-2a9d-4b23-b704-1fec143017b0",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        }
+      ],
       "uuid": "fb2f0a46-ee08-4c20-b234-021dfea39e5a",
       "value": "KadNap"
     },
     {
       "description": "Aisuru is a Mirai-derivative DDoS botnet active since at least August 2024. The botnet has evolved through two distinct generations — transitioning from DNS A record C2 resolution to a DNS TXT scheme using CAFEBABE XOR-encoded IP addresses, and most recently adopting HMAC-SHA256 authentication with a new 0x1CEB00DA protocol magic.",
       "meta": {
+        "date": "August 2024",
         "refs": [
           "https://github.com/deepfield/public-research",
           "https://blog.xlab.qianxin.com/super-large-scale-botnet-aisuru-en/",
-          "https://github.com/deepfield/public-research/blob/main/reports/2026-03-20-aisuru-ecosystem.md"
+          "https://github.com/deepfield/public-research/blob/main/reports/2026-03-20-aisuru-ecosystem.md",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/elf.aisuru"
         ]
       },
       "related": [
@@ -2105,6 +3188,13 @@
             "estimative-language:likelihood-probability=\"likely\""
           ],
           "type": "variant-of"
+        },
+        {
+          "dest-uuid": "e288425b-40f0-441e-977f-5f1264ed61b6",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
         }
       ],
       "uuid": "825591d0-dba5-4084-b9f9-3a5bc16604ef",
@@ -2118,6 +3208,15 @@
           "https://digitalcommons.fiu.edu/record/13555/files/FIDC010451.pdf"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "8478c985-3620-4bf9-86e1-87eacd265dde",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "successor-of"
+        }
+      ],
       "uuid": "9f33caea-0c33-4f3e-8b26-f7a86c8d0dae",
       "value": "CECbot"
     },
@@ -2152,12 +3251,23 @@
       "value": "cecilio"
     },
     {
+      "description": "CatDDoS is a Mirai variant first observed in August 2023. Researchers named it after the cat and meow references in early samples and domain names. Several groups later used its code to build their own DDoS botnets.",
       "meta": {
+        "date": "August 2023",
         "refs": [
           "https://blog.xlab.qianxin.com/catddos-derivative-en/",
           "https://ti.qianxin.com/blog/articles/new-botnet-catddos-continues-to-evolve-en/"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "fcdfd4af-da35-49a8-9610-19be8a487185",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "variant-of"
+        }
+      ],
       "uuid": "f72bbd9f-28b7-4b2f-8fb0-55708c2390c9",
       "value": "CatDDoS"
     },
@@ -2259,12 +3369,30 @@
     {
       "description": "Dual-purpose residential proxy and DDoS botnet, 3M+ devices observed",
       "meta": {
+        "date": "August 2025",
         "refs": [
           "https://github.com/deepfield/public-research",
           "https://blog.xlab.qianxin.com/kimwolf-botnet-en/",
-          "https://synthient.com/blog/a-broken-system-fueling-botnets"
+          "https://synthient.com/blog/a-broken-system-fueling-botnets",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/apk.kimwolf"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "e2ca108a-3d4b-4988-bdac-e79038ced814",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "825591d0-dba5-4084-b9f9-3a5bc16604ef",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "variant-of"
+        }
+      ],
       "uuid": "29f64438-a96a-457e-879e-bbb8ec6251f5",
       "value": "kimwolf"
     },
@@ -2283,7 +3411,8 @@
       "meta": {
         "refs": [
           "https://blog.xlab.qianxin.com/large-scale-botnet-airashi-en/",
-          "https://blog.polyswarm.io/airashi-botnet"
+          "https://blog.polyswarm.io/airashi-botnet",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/elf.airashi"
         ]
       },
       "related": [
@@ -2293,6 +3422,13 @@
             "estimative-language:likelihood-probability=\"likely\""
           ],
           "type": "variant-of"
+        },
+        {
+          "dest-uuid": "833056f7-9aae-4846-bc6c-e8a1b00c06b7",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
         }
       ],
       "uuid": "0ab63bf2-a47a-4a5d-b562-7986518c0ee8",
@@ -2305,6 +3441,15 @@
           "https://malpedia.caad.fkie.fraunhofer.de/details/elf.fodcha"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "4a64a1ca-e5bc-4a27-bff2-1c68cea05ba7",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        }
+      ],
       "uuid": "09e9e0dc-7520-4479-b7e6-2a4b68f51379",
       "value": "Fodcha"
     },
@@ -2324,6 +3469,23 @@
       "value": "Maskify"
     },
     {
+      "description": "Ballista is a botnet of compromised TP-Link Archer AX21 routers. Cato CTRL documented the botnet in March 2025 and reported that its operators could use the routers for distributed denial-of-service attacks.",
+      "meta": {
+        "date": "March 2025",
+        "refs": [
+          "https://www.catonetworks.com/blog/cato-ctrl-ballista-new-iot-botnet-targeting-thousands-of-tp-link-archer-routers/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/elf.ballista"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "a4364bfb-e440-4a57-9c0f-ad5aa76c3868",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        }
+      ],
       "uuid": "416f4ed1-a480-445b-a790-16c73d03ab2f",
       "value": "Ballista"
     },
@@ -2345,6 +3507,15 @@
           "https://thehackernews.com/2026/10/php2shell-exploit-attempts-hit-millions.html"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "fcdfd4af-da35-49a8-9610-19be8a487185",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "variant-of"
+        }
+      ],
       "uuid": "09d1387f-b576-4cf2-9072-d9fc01295ed8",
       "value": "Potassium"
     },
@@ -2363,19 +3534,824 @@
           "x.cpe"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "5c9d70ae-35bc-4ee0-87c0-8faa58ccb687",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        }
+      ],
       "uuid": "e0e37cef-bdfd-4bc3-bd2b-124d38ac78da",
       "value": "XCPE"
     },
     {
       "description": "Panchan is a peer-to-peer botnet and SSH worm for Linux servers, written in Go, that Akamai documented in June 2022 after first seeing it in March of that year. It spreads by SSH dictionary attacks and also by reusing the victim's existing SSH private key against hosts the victim already knows, a credential harvesting method Akamai called novel. Peers talk in plaintext over TCP, and an admin panel called \"godmode\" is built into the binary. Infected machines run two cryptominers from memory only, and Akamai believes the operator is Japanese.",
       "meta": {
+        "date": "March 2022",
         "refs": [
           "https://www.akamai.com/blog/security-research/new-p2p-botnet-panchan"
         ]
       },
       "uuid": "6de932b4-0bd5-403a-90ac-b326843f1561",
       "value": "Panchan"
+    },
+    {
+      "description": "Koobface is a Windows botnet that spread through social networks including Facebook and MySpace. Its operators used infected computers to generate advertising revenue, distribute other malware and steal information.",
+      "meta": {
+        "refs": [
+          "https://www.microsoft.com/en-us/wdsi/threats/malware-encyclopedia-description?Name=Win32%2FKoobface",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.koobface"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "9430ce27-c8c5-44fb-9255-47d76a8903b3",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        }
+      ],
+      "uuid": "5aabd461-c7a4-4ec5-92ac-0a41a365e84d",
+      "value": "Koobface"
+    },
+    {
+      "description": "Ebury is an OpenSSH backdoor that Windigo uses to maintain a botnet of Linux servers. ESET documented its use in spam campaigns, traffic redirection and cryptocurrency theft.",
+      "meta": {
+        "date": "2009",
+        "refs": [
+          "https://www.welivesecurity.com/en/eset-research/ebury-alive-unseen-400k-linux-servers-compromised-cryptotheft-financial-gain/",
+          "https://attack.mitre.org/software/S0377/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/elf.ebury"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "ce79265c-a467-4a17-b27d-7ec7954688d5",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "d6b3fcd0-1c86-4350-96f0-965ed02fcc51",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "4e868dad-682d-4897-b8df-2dc98f46c68a",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        }
+      ],
+      "uuid": "71c639aa-338e-4a9d-a3c3-f6f44b3b1742",
+      "value": "Ebury"
+    },
+    {
+      "description": "ZeroAccess is a Windows botnet that operators used for advertising click fraud and Bitcoin mining. The malware used a rootkit to conceal its presence on infected computers.",
+      "meta": {
+        "date": "2010",
+        "refs": [
+          "https://attack.mitre.org/software/S0027/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.zeroaccess"
+        ],
+        "synonyms": [
+          "Sirefef",
+          "Max++",
+          "ZAccess"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "c7ff274f-2acc-4ee2-b74d-f1def12918d7",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "552462b9-ae79-49dd-855c-5973014e157f",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "641464a6-b690-11e8-976e-bffc9a17c6a4",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        }
+      ],
+      "uuid": "7962763f-fb6a-4d40-8b75-9c303b226cd5",
+      "value": "ZeroAccess"
+    },
+    {
+      "description": "Dorkbot is a family of Windows worms that spread through instant messages, social networks and removable drives. Operators used infected computers to steal passwords, download other malware and launch denial-of-service attacks.",
+      "meta": {
+        "date": "2011",
+        "refs": [
+          "https://www.microsoft.com/en-us/wdsi/threats/malware-encyclopedia-description?Name=Win32%2FDorkbot",
+          "https://research.checkpoint.com/2018/dorkbot-an-investigation/",
+          "https://en.wikipedia.org/wiki/Code_Shikara",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.dorkbot_ngrbot"
+        ],
+        "synonyms": [
+          "NgrBot"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "91191c0a-96d8-40b8-b8fb-daa0ad009c87",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        }
+      ],
+      "uuid": "7df0c79b-a394-40a9-9292-ea5ef96825d3",
+      "value": "Dorkbot"
+    },
+    {
+      "description": "Gameover Zeus is a peer-to-peer variant of Zeus. Its operators used the botnet for banking fraud and to distribute CryptoLocker ransomware. An international operation disrupted the network in 2014.",
+      "meta": {
+        "date": "September 2011",
+        "refs": [
+          "https://www.justice.gov/archives/opa/pr/us-leads-multi-national-action-against-gameover-zeus-botnet-and-cryptolocker-ransomware",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.gameover_p2p",
+          "https://blogs.microsoft.com/on-the-issues/2020/03/10/necurs-botnet-cyber-crime-disrupt/"
+        ],
+        "synonyms": [
+          "GOZ",
+          "ZeuS P2P",
+          "Gameover P2P"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "ffc8c386-e9d6-4889-afdf-ebf37621bc4f",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "8653a94e-3eb3-4d88-8683-a1ae4a524774",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "e878d24d-f122-48c4-930c-f6b6d5f0ee28",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "variant-of"
+        },
+        {
+          "dest-uuid": "92e12541-a834-49e6-857e-d36847551a3c",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "delivered-by"
+        },
+        {
+          "dest-uuid": "b35b1ca2-f99c-4495-97a5-b8f30225cb90",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "delivers"
+        }
+      ],
+      "uuid": "03f95b2b-95b6-4fe1-af90-61b4887173ff",
+      "value": "Gameover Zeus"
+    },
+    {
+      "description": "Dridex is a banking Trojan operated by Evil Corp. Compromised Windows computers relayed traffic to one another over a peer-to-peer network.",
+      "meta": {
+        "date": "2014",
+        "refs": [
+          "https://attack.mitre.org/software/S0384/",
+          "https://home.treasury.gov/news/press-releases/sm845",
+          "https://securelist.com/dridex-a-history-of-evolution/78531/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.dridex"
+        ],
+        "synonyms": [
+          "Bugat v5"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "b4216929-1626-4444-bdd7-bfd4b68a766e",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "f01e2711-4b48-4192-a2e8-5f56c945ca19",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "276c2c2e-09da-44cf-a3f7-806b3feb41da",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "44754726-e1d5-4e5f-a113-234c4a8ca65e",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "c30fbdc8-b66d-4242-a02a-e01946bc86d8",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        }
+      ],
+      "uuid": "d15f0415-3e79-446c-9b6a-c3419852c817",
+      "value": "Dridex"
+    },
+    {
+      "description": "Emotet began as a banking Trojan and evolved into a botnet that distributed other malware, including TrickBot and IcedID. An international law enforcement operation disrupted its infrastructure in January 2021.",
+      "meta": {
+        "date": "June 2014",
+        "refs": [
+          "https://attack.mitre.org/software/S0367/",
+          "https://www.justice.gov/opa/pr/emotet-botnet-disrupted-international-cyber-operation",
+          "https://www.crowdstrike.com/blog/meet-crowdstrikes-adversary-of-the-month-for-february-mummy-spider/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.emotet"
+        ],
+        "synonyms": [
+          "Geodo",
+          "Heodo"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "d29eb927-d53d-4af2-b6ce-17b3a1b34fe7",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "32066e94-3112-48ca-b9eb-ba2b59d2f023",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "3f7616bd-f1de-46ee-87c2-43c0c2edaa28",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "8e002f78-7fb8-4e70-afd7-0b4ac655be26",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "c93281be-f6cd-4cd0-a5a3-defde9d77d8b",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "982c4df1-900e-4079-b928-070a563ce5cd",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "delivers"
+        },
+        {
+          "dest-uuid": "dcd4cb20-e7bc-415f-960f-98f64910e830",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "delivers"
+        }
+      ],
+      "uuid": "19937c39-f59b-4131-ad24-fa630257f4be",
+      "value": "Emotet"
+    },
+    {
+      "description": "TheMoon is a router botnet first identified in 2014. The FBI documented how proxy services used infected routers to relay their customers’ traffic.",
+      "meta": {
+        "date": "2014",
+        "refs": [
+          "https://www.ic3.gov/PSA/2025/PSA250507",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/elf.themoon"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "ed098719-797b-4cb3-a73c-65b6d08ebdfa",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        }
+      ],
+      "uuid": "64e0f124-9bd9-4807-be11-06e418573fd9",
+      "value": "TheMoon"
+    },
+    {
+      "description": "911 S5 was a residential proxy service that sold access to a botnet of compromised Windows computers. An international law enforcement operation dismantled the service in May 2024.",
+      "meta": {
+        "date": "2014",
+        "refs": [
+          "https://www.justice.gov/opa/pr/911-s5-botnet-dismantled-and-its-administrator-arrested-coordinated-international-operation"
+        ]
+      },
+      "uuid": "90faf21d-bdae-4493-aeae-4715b3ab3797",
+      "value": "911 S5"
+    },
+    {
+      "description": "TrickBot is a modular Windows banking Trojan that Wizard Spider used to steal financial information. Its botnet later distributed other malware and facilitated ransomware campaigns.",
+      "meta": {
+        "date": "September 2016",
+        "refs": [
+          "https://attack.mitre.org/software/S0266/",
+          "https://blogs.microsoft.com/on-the-issues/2020/10/12/trickbot-ransomware-cyberthreat-us-elections/",
+          "https://www.crowdstrike.com/blog/wizard-spider-lunar-spider-shared-proxy-module/",
+          "https://attack.mitre.org/software/S0367/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.trickbot"
+        ],
+        "synonyms": [
+          "TrickLoader",
+          "Trickster",
+          "TheTrick",
+          "Totbrick"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "c824813c-9c79-4917-829a-af72529e8329",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "00806466-754d-44ea-ad6f-0caf59cb8556",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "07e3260b-d80c-4c86-bd28-8adc111bbec6",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "bdf4fe4f-af8a-495f-a719-cf175cecda1f",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "19937c39-f59b-4131-ad24-fa630257f4be",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "delivered-by"
+        },
+        {
+          "dest-uuid": "f9464c80-b776-4f37-8682-ffde0cf8f718",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "delivers"
+        }
+      ],
+      "uuid": "982c4df1-900e-4079-b928-070a563ce5cd",
+      "value": "TrickBot"
+    },
+    {
+      "description": "Socks5Systemz turns infected Windows computers into proxies that its operators rent to customers. BitSight documented campaigns in which PrivateLoader and Amadey distributed the bot malware.",
+      "meta": {
+        "date": "2016",
+        "refs": [
+          "https://www.bitsight.com/blog/unveiling-socks5systemz-rise-new-proxy-service-privateloader-and-amadey",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.socks5_systemz"
+        ],
+        "synonyms": [
+          "Socks5 Systemz"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "38734f44-ebc4-4250-a20e-5dac0fb5c0ed",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "063e95fc-8c98-11ee-b9d1-0242ac120002",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "delivered-by"
+        },
+        {
+          "dest-uuid": "dc62452c-a563-4a98-a4cd-174a7125e566",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "delivered-by"
+        }
+      ],
+      "uuid": "fbc646fd-4881-4007-a1b7-df1687c031d2",
+      "value": "Socks5Systemz"
+    },
+    {
+      "description": "ZLoader is a Zeus-derived banking Trojan that grew into a network for distributing other malware, including ransomware. Microsoft and its partners disrupted the botnet in April 2022.",
+      "meta": {
+        "date": "2016",
+        "refs": [
+          "https://blogs.microsoft.com/on-the-issues/2022/04/13/zloader-botnet-disrupted-malware-ukraine/",
+          "https://www.microsoft.com/en-us/security/blog/2022/04/13/dismantling-zloader-how-malicious-ads-led-to-disabled-security-tools-and-ransomware/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.zloader"
+        ],
+        "synonyms": [
+          "Terdot",
+          "DELoader"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "13236f94-802b-4abc-aaa9-cb80cf4df9ed",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "2eb658ed-aff4-4253-a21f-9059b133ce17",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "e878d24d-f122-48c4-930c-f6b6d5f0ee28",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "variant-of"
+        }
+      ],
+      "uuid": "c371b5e2-ca21-4238-9e81-c0643b819246",
+      "value": "ZLoader"
+    },
+    {
+      "description": "Chamois is an Android botnet that Google investigated for advertising fraud. Infected apps generated fraudulent ad traffic, sent premium text messages and installed additional modules.",
+      "meta": {
+        "date": "2017",
+        "refs": [
+          "https://android-developers.googleblog.com/2017/03/detecting-and-eliminating-chamois-fraud.html",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/apk.chamois"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "2e230ff8-3971-4168-a966-176316cbdbf2",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "a53e93e6-2d17-11e8-a718-0bb6e34b87d0",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        }
+      ],
+      "uuid": "68e91c41-3439-4f68-b977-31f06cf47a93",
+      "value": "Chamois"
+    },
+    {
+      "description": "IcedID is a banking Trojan that formed a botnet of infected Windows computers. Lunar Spider operated the malware, which also served as a downloader. Emotet distributed IcedID in multiple campaigns.",
+      "meta": {
+        "date": "2017",
+        "refs": [
+          "https://attack.mitre.org/software/S0483/",
+          "https://www.trendmicro.com/en_us/research/22/l/icedid-botnet-distributors-abuse-google-ppc-to-distribute-malware.html",
+          "https://www.crowdstrike.com/blog/wizard-spider-lunar-spider-shared-proxy-module/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.icedid"
+        ],
+        "synonyms": [
+          "BokBot",
+          "IceID"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "26f5afaf-0bd7-4741-91ab-917bdd837330",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "5147ef15-1cae-4707-8ea1-bee8d98b7f1d",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "9d67069c-b778-486f-8158-53f5dcd05d08",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "0db4c708-f33d-4d46-906d-12fdf7415f62",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "19937c39-f59b-4131-ad24-fa630257f4be",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "delivered-by"
+        }
+      ],
+      "uuid": "dcd4cb20-e7bc-415f-960f-98f64910e830",
+      "value": "IcedID"
+    },
+    {
+      "description": "IoT Reaper is a botnet of compromised routers, cameras and other networked devices. Netlab identified the family in 2017 and reported that it reused parts of the Mirai codebase.",
+      "meta": {
+        "date": "September 2017",
+        "refs": [
+          "https://blog.netlab.360.com/iot_reaper-a-rappid-spreading-new-iot-botnet-en/",
+          "https://research.checkpoint.com/2017/new-iot-botnet-storm-coming/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/elf.iot_reaper"
+        ],
+        "synonyms": [
+          "Reaper",
+          "IoTroop",
+          "IoT_reaper"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "37c357a1-ec09-449f-b5a9-c1ef1fba2de2",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "6052becf-3060-444c-8ed7-d4a3901ae7dd",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "fcdfd4af-da35-49a8-9610-19be8a487185",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        }
+      ],
+      "uuid": "7247e3b2-adc5-45a3-9246-45b239e17f67",
+      "value": "IoT Reaper"
+    },
+    {
+      "description": "VPNFilter is a modular malware platform that Sandworm used to build a botnet of routers and network-attached storage devices. Cisco Talos reported at least 500,000 infected devices in 2018. UK and US authorities assess that Cyclops Blink succeeded VPNFilter.",
+      "meta": {
+        "date": "2018",
+        "refs": [
+          "https://blog.talosintelligence.com/2018/05/VPNFilter.html",
+          "https://www.ncsc.gov.uk/news/joint-advisory-shows-new-sandworm-malware-cyclops-blink-replaces-vpnfilter",
+          "https://attack.mitre.org/software/S1010/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/elf.vpnfilter"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "5ad30da2-2645-4893-acd9-3f8e0fbb5500",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "6108f800-10b8-4090-944e-be579f01263d",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "895d769e-b288-4977-a4e1-7d64eb134bf9",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "f512de42-f76b-40d2-9923-59e7dbdfec35",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        }
+      ],
+      "uuid": "5898d34d-6ddc-427e-9450-0f619b7b714e",
+      "value": "VPNFilter"
+    },
+    {
+      "description": "Echobot is a Mirai variant that targeted a range of internet-connected devices, including routers, cameras and firewalls. Unit 42 documented several versions in 2019.",
+      "meta": {
+        "date": "2019",
+        "refs": [
+          "https://unit42.paloaltonetworks.com/mirai-variant-echobot-resurfaces-with-13-previously-unexploited-vulnerabilities/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/elf.echobot"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "040ac9c6-e3ab-4b51-88a9-5380101c74f8",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "fcdfd4af-da35-49a8-9610-19be8a487185",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "variant-of"
+        }
+      ],
+      "uuid": "8debe793-c529-4b06-ac01-e117f2ea60d3",
+      "value": "Echobot"
+    },
+    {
+      "description": "MooBot is a Mirai variant that formed botnets of routers and other connected devices for distributed denial-of-service attacks. In 2024, the US Department of Justice reported that APT28 had repurposed routers previously infected by criminal operators.",
+      "meta": {
+        "date": "July 2019",
+        "refs": [
+          "https://blog.netlab.360.com/ddos-botnet-moobot-en/",
+          "https://www.justice.gov/opa/pr/justice-department-conducts-court-authorized-disruption-botnet-controlled-russian",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/elf.moobot"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "cd8deffe-eb0b-4451-8a13-11f6d291064a",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "fcdfd4af-da35-49a8-9610-19be8a487185",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "variant-of"
+        },
+        {
+          "dest-uuid": "5b4ee3ea-eee3-4c8e-8323-85ae32658754",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        }
+      ],
+      "uuid": "6fc35cc6-14dd-498e-90ae-afedb419bb9d",
+      "value": "MooBot"
+    },
+    {
+      "description": "Pink is a botnet of fibre-optic routers, most of them in China. Netlab observed more than 1.6 million infected devices at its peak and documented both peer-to-peer and centralised management.",
+      "meta": {
+        "date": "November 2019",
+        "refs": [
+          "https://blog.netlab.360.com/pink-en/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/elf.pink"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "67063764-a47c-4058-9cb2-1685ffa14fe8",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        }
+      ],
+      "uuid": "d0001832-5c3e-48a2-8cbd-62f29a8ce0ed",
+      "value": "Pink"
+    },
+    {
+      "description": "Raptor Train is a botnet of routers, cameras and other small office and home devices that Black Lotus Labs linked to Flax Typhoon. Most of the devices it studied ran Nosedive, a variant of Mirai.",
+      "meta": {
+        "date": "May 2020",
+        "refs": [
+          "https://www.lumen.com/blog/en-us/derailing-raptor-train",
+          "https://www.justice.gov/opa/pr/court-authorized-operation-disrupts-worldwide-botnet-used-peoples-republic-china-state"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "13840bb0-494d-403e-a37d-65cf144d71e9",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "50ee2b1b-979e-4507-8747-8597a95938f6",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        }
+      ],
+      "uuid": "43c79066-c87f-4fb8-a37b-3f3f3616e75d",
+      "value": "Raptor Train"
+    },
+    {
+      "description": "Mēris is a distributed denial-of-service botnet made up of compromised MikroTik routers and other networking equipment. Qrator Labs and Yandex first identified its activity in June 2021.",
+      "meta": {
+        "date": "June 2021",
+        "refs": [
+          "https://blog.qrator.net/en/meris-botnet-climbing-to-the-record_142/",
+          "https://blog.cloudflare.com/meris-botnet/"
+        ],
+        "synonyms": [
+          "Meris"
+        ]
+      },
+      "uuid": "493beebf-0586-49d2-95cb-37d1002e25d4",
+      "value": "Mēris"
+    },
+    {
+      "description": "KV Botnet is a network of compromised small office and home routers. Black Lotus Labs traced its activity back to February 2022. Volt Typhoon used the network to conceal the origin of its traffic.",
+      "meta": {
+        "date": "February 2022",
+        "refs": [
+          "https://www.lumen.com/blog/en-us/kv-botnet-investigation",
+          "https://www.justice.gov/opa/pr/us-government-disrupts-botnet-peoples-republic-china-used-conceal-hacking-critical"
+        ],
+        "synonyms": [
+          "KV-botnet"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "f02679fa-5e85-4050-8eb5-c2677d93306f",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        }
+      ],
+      "uuid": "abe0a1bc-7686-458e-8f74-9426f6ba6c2d",
+      "value": "KV Botnet"
     }
   ],
-  "version": 48
+  "version": 49
 }
