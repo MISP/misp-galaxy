@@ -13,8 +13,16 @@
       "description": "Cross-platform malware written in Golang, compatible with Linux and Windows. Although there are some minor differences, both variants have the same functionality. The malware communicates with a CnC server using HTTP requests and performs functions based on the received commands. Results of command execution are sent in HTTP POST requests data (RSA-encrypted). Main functionalities are: (1) Execute arbitrary shell commands, (2) Upload/Download files. The PE variant of the infection, in addition, executes PowerShell scripts. A .Net version was also observed in the wild.",
       "meta": {
         "date": "July 2018.",
+        "operating-system": [
+          "Windows",
+          "Linux"
+        ],
         "refs": [
-          "https://blog.jpcert.or.jp/2018/07/malware-wellmes-9b78.html"
+          "https://blog.jpcert.or.jp/2018/07/malware-wellmes-9b78.html",
+          "https://www.ncsc.gov.uk/files/Advisory-APT29-targets-COVID-19-vaccine-development-V1-1.pdf",
+          "https://attack.mitre.org/software/S0514/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.wellmess",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/elf.wellmess"
         ]
       },
       "related": [
@@ -24,6 +32,41 @@
             "estimative-language:likelihood-probability=\"likely\""
           ],
           "type": "similar"
+        },
+        {
+          "dest-uuid": "3a4197ae-ec63-4162-907b-9a073d1157e4",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "b0046a6e-3b8b-45ad-a357-dabc46aba7de",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "4fe80228-1142-4e70-9df8-c8f1f3356cfb",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "b2056ff0-00b9-482e-b11c-c771daa5f28a",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "75038cd0-8cca-406f-8f12-6c2fd7cfa648",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
         }
       ],
       "uuid": "e0e79fab-0f1d-4fc2-b424-208cb019a9cd",
@@ -43,30 +86,110 @@
       "value": "Rosenbridge"
     },
     {
-      "description": "The purpose of the macro was to download and execute a variant of ServHelper that set up reverse SSH tunnels that enabled access to the infected host through the Remote Desktop Protocol (RDP) port 3389.\n\n\"Once ServHelper establishes remote desktop access, the malware contains functionality for the threat actor to “hijack” legitimate user accounts or their web browser profiles and use them as they see fit,\" researchers from Proofpoint explain in an analysis released today.\n\nThe other ServHelper variant does not include the tunneling and hijacking capabilities and functions only as a downloader for the FlawedGrace RAT.",
+      "description": "ServHelper is a Windows backdoor that TA505 distributed in email campaigns. Proofpoint identified a remote access variant and a downloader variant that delivered FlawedGrace.",
       "meta": {
+        "date": "November 2018",
+        "operating-system": [
+          "Windows"
+        ],
         "refs": [
-          "https://www.bleepingcomputer.com/news/security/new-servhelper-backdoor-and-flawedgrace-rat-pushed-by-necurs-botnet/"
+          "https://www.bleepingcomputer.com/news/security/new-servhelper-backdoor-and-flawedgrace-rat-pushed-by-necurs-botnet/",
+          "https://www.proofpoint.com/us/threat-insight/post/servhelper-and-flawedgrace-new-malware-introduced-ta505",
+          "https://attack.mitre.org/software/S0382/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.servhelper"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "aae22730-e571-4d17-b037-65f2a3e26213",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "cebfa7af-8c31-4dda-8373-82893c7f43f4",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "03c80674-35f8-4fe0-be2b-226ed0fcd69f",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "43155329-3edf-47a6-9a14-7dac899b01e4",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "delivers"
+        }
+      ],
       "uuid": "8b50360c-4d16-4f52-be75-e74c27f533df",
       "value": "ServHelper"
     },
     {
       "description": "The Rising Sun backdoor uses the RC4 cipher to encrypt its configuration data and communications. As with most backdoors, on initial infection, Rising Sun will send data regarding the infected system to a command and control (C2) site. That information captures computer and user name, IP address, operating system version and network adapter information. Rising Sun contains 14 functions  including executing commands, obtaining information on disk drives and running processes, terminating processes, obtaining file creation and last access times, reading and writing files, deleting files, altering file attributes, clearing the memory of processes and connecting to a specified IP address.",
       "meta": {
+        "date": "2017",
+        "operating-system": [
+          "Windows"
+        ],
         "refs": [
-          "https://www.bluvector.io/threat-report-rising-sun-operation-sharpshooter/"
+          "https://www.bluvector.io/threat-report-rising-sun-operation-sharpshooter/",
+          "https://attack.mitre.org/software/S0448/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.rising_sun",
+          "https://attack.mitre.org/campaigns/C0013/"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "56e6b6c2-e573-4969-8bab-783205cebbbf",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "148a7078-3a38-4974-8990-9d5881f8267b",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "37764c78-2a99-46d1-a7ea-6454b9bf93a0",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "7d23b1f7-1dc6-4f85-a564-20997f4a82dc",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        }
+      ],
       "uuid": "0ae6636e-87e4-4b4c-a1c8-e14e1cab964f",
       "value": "Rising Sun"
     },
     {
       "description": "A new backdoor was observed using the Github Gist service and the Slack messaging system as communication channels with its masters, as well as targeting a very specific type of victim using a watering hole attack.\nThe backdoor dubbed SLUB by the Trend Micro Cyber Safety Solutions Team who detected it in the wild is part of a multi-stage infection process designed by capable threat actors who programmed it in C++.\nSLUB uses statically-linked curl, boost, and JsonCpp libraries for performing HTTP request, \"extracting commands from gist snippets,\" and \"parsing Slack channel communication.\"\nThe campaign recently observed by the Trend Micro security researchers abusing the Github and Slack uses a multi-stage infection process.",
       "meta": {
+        "date": "March 2019",
+        "operating-system": [
+          "Windows"
+        ],
         "refs": [
-          "https://www.bleepingcomputer.com/news/security/new-slub-backdoor-uses-slack-github-as-communication-channels/"
+          "https://www.bleepingcomputer.com/news/security/new-slub-backdoor-uses-slack-github-as-communication-channels/",
+          "https://www.trendmicro.com/en_us/research/20/j/operation-earth-kitsune-a-dance-of-two-new-backdoors.html",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.slub"
         ]
       },
       "related": [
@@ -76,6 +199,34 @@
             "estimative-language:likelihood-probability=\"likely\""
           ],
           "type": "similar"
+        },
+        {
+          "dest-uuid": "1bc01fca-9a1e-4669-bd9d-8dd29416f9c1",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "a9f29636-26e4-42f0-95d1-7a49dd6f0a79",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "31d44ec0-5935-4a49-81fb-b568ab5fbbda",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "c3e5bd44-8139-49e4-9702-d8025a1ccaf7",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
         }
       ],
       "uuid": "a4757e11-0837-42c0-958a-7490cff58687",
@@ -84,27 +235,76 @@
     {
       "description": "Since it first emerged in 2015, Asruex has been known for its backdoor capabilities and connection to the spyware DarkHotel. However, when we encountered Asruex in a PDF file, we found that a variant of the malware can also act as an infector particularly through the use of old vulnerabilities CVE-2012-0158 and CVE-2010-2883, which inject code in Word and PDF files respectively.",
       "meta": {
+        "date": "2015",
+        "operating-system": [
+          "Windows"
+        ],
         "refs": [
-          "https://blog.trendmicro.com/trendlabs-security-intelligence/asruex-backdoor-variant-infects-word-documents-and-pdfs-through-old-ms-office-and-adobe-vulnerabilities/"
+          "https://blog.trendmicro.com/trendlabs-security-intelligence/asruex-backdoor-variant-infects-word-documents-and-pdfs-through-old-ms-office-and-adobe-vulnerabilities/",
+          "https://www.trendmicro.com/en_us/research/19/h/asruex-backdoor-variant-infects-word-documents-and-pdfs-through-old-ms-office-and-adobe-vulnerabilities.html",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.asruex"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "a51595aa-a399-4332-a14d-a378bae609e7",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "b8c8b96d-61e6-47b1-8e38-fd8ad5d9854d",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        }
+      ],
       "uuid": "b7ad60a0-d648-4775-adec-c78b1a92fc34",
       "value": "Asruex"
     },
     {
+      "description": "FlowerPippi is a C++ backdoor and downloader that TA505 used in a spam campaign targeting Japan, the Philippines and Argentina. Trend Micro also observed Gelup in the same campaign.",
       "meta": {
+        "date": "June 2019",
+        "operating-system": [
+          "Windows"
+        ],
         "refs": [
-          "https://securityintelligence.com/news/ta505-delivers-new-gelup-malware-tool-flowerpippi-backdoor-via-spam-campaign/"
+          "https://securityintelligence.com/news/ta505-delivers-new-gelup-malware-tool-flowerpippi-backdoor-via-spam-campaign/",
+          "https://documents.trendmicro.com/assets/Tech-Brief-Latest-Spam-Campaigns-from-TA505-Now-Using-New-Malware-Tools-Gelup-and-FlowerPippi.pdf"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "03c80674-35f8-4fe0-be2b-226ed0fcd69f",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "32a6065c-4f4e-4a60-8717-5872b5f21ac4",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        }
+      ],
       "uuid": "aefe3603-8f96-425c-9f71-9fe21334f224",
       "value": "FlowerPippi"
     },
     {
       "description": "FreeBSD-based payload, Speculoos was delivered by exploiting CVE-2019-19781, a vulnerability affecting the Citrix Application Delivery Controller, Citrix Gateway, and Citrix SD-WAN WANOP appliances that allowed an adversary to remotely execute arbitrary commands. This vulnerability was first disclosed on December 17, 2019 via security bulletin CTX267679 which contained several mitigation recommendations. By January 24, 2020, permanent patches for the affected appliances were issued. Based on the spread of industries and regions, in addition to the timing of the vulnerability disclosure, we believe this campaign may have been more opportunistic in nature compared to the highly targeted attack campaigns that are often associated with these types of adversaries. However, considering the exploitation of the vulnerability in conjunction with delivery of a backdoor specifically designed to execute on the associated FreeBSD operating system indicates the adversary was absolutely targeting the affected devices.",
       "meta": {
+        "date": "January 2020",
+        "operating-system": [
+          "FreeBSD"
+        ],
         "refs": [
-          "https://unit42.paloaltonetworks.com/apt41-using-new-speculoos-backdoor-to-target-organizations-globally/"
+          "https://unit42.paloaltonetworks.com/apt41-using-new-speculoos-backdoor-to-target-organizations-globally/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/elf.speculoos"
         ]
       },
       "related": [
@@ -114,27 +314,66 @@
             "estimative-language:likelihood-probability=\"very-likely\""
           ],
           "type": "used-by"
+        },
+        {
+          "dest-uuid": "df23ae3a-e10d-4c49-b379-2ea2fd1925af",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
         }
       ],
       "uuid": "201e8794-a93b-476f-9436-1dd859c6e5d9",
       "value": "Speculoos"
     },
     {
-      "description": "Mori Backdoor has been used by Seedworm.",
+      "description": "Mori is a Windows backdoor used by MuddyWater, also known as Seedworm. Symantec documented its installation on a database server in December 2019.",
       "meta": {
+        "date": "December 2019",
+        "operating-system": [
+          "Windows"
+        ],
         "refs": [
-          "https://symantec-enterprise-blogs.security.com/blogs/threat-intelligence/seedworm-apt-iran-middle-east"
+          "https://symantec-enterprise-blogs.security.com/blogs/threat-intelligence/seedworm-apt-iran-middle-east",
+          "https://attack.mitre.org/software/S1047/"
+        ],
+        "synonyms": [
+          "Mori",
+          "Backdoor.Mori"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "7e100ca4-e639-48d9-9a9d-8ad84aa7b448",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "a29af069-03c3-4534-b78b-7d1a77ea085b",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        }
+      ],
       "uuid": "e663ac1b-9474-4f9a-b0c8-184861327dd7",
       "value": "Mori Backdoor"
     },
     {
-      "description": "Something that made the brute-force attacks on RDP connections easier was a new module of the notorious Trojan, TrickBot. It now seems that the TrickBot developers have a new tactic. Cybersecurity researchers have discovered a new phishing campaign that delivers a stealthy backdoor called BazarBackdoor, which can be used to compromise and gain full access to corporate networks.\nAs is the case with 91% of cyberattacks, this one starts with a phishing email. A range of subjects are used to personalize the emails: Customer complaints, coronavirus-themed payroll reports, or employee termination lists. All these emails contain links to documents hosted on Google Docs. To send the malicious emails, the cybercriminals use the marketing platform Sendgrid.\nThis campaign uses spear phishing, which means that the perpetrators have made an effort to ensure that the websites sent in the emails seem legitimate and correspond to the emails subjects.",
+      "description": "BazarBackdoor is a Windows backdoor and downloader linked to TrickBot campaigns. It has been used in intrusions that led to ransomware deployment, including Conti.",
       "meta": {
+        "date": "April 2020",
+        "operating-system": [
+          "Windows"
+        ],
         "refs": [
           "https://www.advanced-intel.com/post/anatomy-of-attack-inside-bazarbackdoor-to-ryuk-ransomware-one-group-via-cobalt-strike",
-          "https://www.pandasecurity.com/en/mediacenter/business/bazarbackdoor-trickbot-backdoor/"
+          "https://www.pandasecurity.com/en/mediacenter/business/bazarbackdoor-trickbot-backdoor/",
+          "https://attack.mitre.org/software/S0534/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.bazarbackdoor",
+          "https://attack.mitre.org/campaigns/C0015/"
         ],
         "synonyms": [
           "BEERBOT",
@@ -142,24 +381,87 @@
           "Team9Backdoor",
           "bazaloader",
           "bazarloader",
-          "bazaarloader"
+          "bazaarloader",
+          "Bazar",
+          "Team9"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "99fdf3b4-96ef-4ab9-b191-fc683441cad0",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "3b1a6ba7-9617-4413-a4ad-66f5d9870bb7",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "bdf4fe4f-af8a-495f-a719-cf175cecda1f",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "3ce2a9e0-c435-402a-a7f3-d48b64d1ab9d",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "78068e68-4124-4243-b6f4-76e4e5be8a06",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "982c4df1-900e-4079-b928-070a563ce5cd",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "201eff54-d41e-4f70-916c-5dfb9301730a",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        }
+      ],
       "uuid": "1523a693-5d90-4da1-86d2-b5d22317820d",
       "value": "BazarBackdoor"
     },
     {
-      "description": "Backdoor.Sunburst is Malwarebytes’ detection name for a trojanized update to SolarWind’s Orion IT monitoring and management software.",
+      "description": "SUNBURST is the backdoor that APT29 distributed through compromised updates to the SolarWinds Orion platform. Microsoft tracks it as Solorigate.",
       "meta": {
+        "date": "February 2020",
+        "operating-system": [
+          "Windows"
+        ],
         "refs": [
           "https://www.microsoft.com/security/blog/2021/05/27/new-sophisticated-email-based-attack-from-nobelium/",
           "https://www.varonis.com/blog/solarwinds-sunburst-backdoor-inside-the-stealthy-apt-campaign/",
           "https://blog.malwarebytes.com/detections/backdoor-sunburst/",
           "https://www.microsoft.com/security/blog/2021/01/20/deep-dive-into-the-solorigate-second-stage-activation-from-sunburst-to-teardrop-and-raindrop/",
-          "https://www.microsoft.com/security/blog/2020/12/18/analyzing-solorigate-the-compromised-dll-file-that-started-a-sophisticated-cyberattack-and-how-microsoft-defender-helps-protect/"
+          "https://www.microsoft.com/security/blog/2020/12/18/analyzing-solorigate-the-compromised-dll-file-that-started-a-sophisticated-cyberattack-and-how-microsoft-defender-helps-protect/",
+          "https://cloud.google.com/blog/topics/threat-intelligence/evasive-attacker-leverages-solarwinds-supply-chain-compromises-with-sunburst-backdoor",
+          "https://attack.mitre.org/software/S0559/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.sunburst",
+          "https://attack.mitre.org/campaigns/C0024/"
         ],
         "synonyms": [
-          "Solarigate"
+          "Solarigate",
+          "Solorigate",
+          "Backdoor.Sunburst"
         ]
       },
       "related": [
@@ -176,70 +478,277 @@
             "estimative-language:likelihood-probability=\"likely\""
           ],
           "type": "used-by"
+        },
+        {
+          "dest-uuid": "a8839c95-029f-44cf-8f3d-a3cf2039e927",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "34e50688-6955-4c28-8e18-50252e5ea711",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "b2056ff0-00b9-482e-b11c-c771daa5f28a",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "808d6b30-df4e-4341-8248-724da4bac650",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "32f49626-87f4-4d6c-8f59-a0dca953fe26",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "4efc3e00-72f2-466a-ab7c-8a7dc6603b19",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
         }
       ],
       "uuid": "16902832-0118-40f2-b29e-eaba799b2bf4",
       "value": "SUNBURST"
     },
     {
-      "description": "BPFDoor is a passive backdoor used by a China-based threat actor. This backdoor supports multiple protocols for communicating with a C2 including TCP, UDP, and ICMP allowing the threat actor a variety of mechanisms to interact with the implant",
+      "description": "BPFDoor is a passive backdoor documented on Linux and Solaris systems. Researchers have linked it to Red Menshen, also known as Earth Bluecrow.",
       "meta": {
+        "date": "2021",
+        "operating-system": [
+          "Linux",
+          "Solaris"
+        ],
         "refs": [
           "https://troopers.de/troopers22/talks/7cv8pz/",
           "https://doublepulsar.com/bpfdoor-an-active-chinese-global-surveillance-tool-54b078f1a896?gi=1effe9eb6507",
           "https://twitter.com/cyb3rops/status/1523227511551033349",
-          "https://twitter.com/CraigHRowland/status/1523266585133457408"
+          "https://twitter.com/CraigHRowland/status/1523266585133457408",
+          "https://www.trendmicro.com/en_us/research/23/g/detecting-bpfdoor-backdoor-variants-abusing-bpf-filters.html",
+          "https://www.trendmicro.com/en_us/research/25/d/bpfdoor-hidden-controller.html",
+          "https://attack.mitre.org/software/S1161/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/elf.bpfdoor"
+        ],
+        "synonyms": [
+          "JustForFun",
+          "Backdoor.Linux.BPFDOOR",
+          "Backdoor.Solaris.BPFDOOR.ZAJE"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "8d1f89fd-4dde-40ab-80e0-a7b80249162e",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "3c7082b6-0181-4064-8e35-ab522b49200f",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "bfe66711-32dc-4c1f-b78b-9b2f9e4c1525",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        }
+      ],
       "uuid": "0c3b1aa5-3a33-493e-9126-28ebced4ed09",
       "value": "BPFDoor"
     },
     {
-      "description": "According to Mandiant, this malware family is attributed to potential chinese background and its Linux variant is related to exploitation of Fortinet's SSL-VPN (CVE-2022-42475).",
+      "description": "BOLDMOVE is a backdoor written in C with Windows and Linux variants. Mandiant identified a Linux version designed for Fortinet devices running FortiOS.",
       "meta": {
+        "date": "2022",
+        "operating-system": [
+          "Windows",
+          "Linux"
+        ],
         "refs": [
           "https://malpedia.caad.fkie.fraunhofer.de/details/win.boldmove",
           "https://malpedia.caad.fkie.fraunhofer.de/details/elf.boldmove",
-          "https://www.mandiant.com/resources/blog/chinese-actors-exploit-fortios-flaw"
+          "https://www.mandiant.com/resources/blog/chinese-actors-exploit-fortios-flaw",
+          "https://cloud.google.com/blog/topics/threat-intelligence/chinese-actors-exploit-fortios-flaw",
+          "https://attack.mitre.org/software/S1184/"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "325fa466-4a2a-45a0-acc6-f6bed9b45ebe",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "4212b386-b6de-4b06-86f1-ba20b5c01447",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "8f347147-c34e-4698-9439-c640233fca15",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        }
+      ],
       "uuid": "2cef78bd-f097-4477-8888-79359042b515",
       "value": "BOLDMOVE"
     },
     {
+      "description": "PowerMagic is a PowerShell backdoor that Kaspersky identified at government, agriculture and transportation organizations in the Donetsk, Lugansk and Crimea regions. The same victims later received the CommonMagic framework.",
       "meta": {
+        "date": "October 2022",
+        "operating-system": [
+          "Windows"
+        ],
         "refs": [
-          "https://securelist.com/bad-magic-apt/109087/"
+          "https://securelist.com/bad-magic-apt/109087/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/ps1.power_magic"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "7ee51054-1d3b-45ec-a7fd-1e212c891b99",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "600b553b-660b-4bbd-9c5d-4e91af9d276a",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        }
+      ],
       "uuid": "c866b002-1cb6-4c91-8a8b-f0b0c6ac2b1a",
       "value": "PowerMagic"
     },
     {
       "description": "VEILEDSIGNAL is a backdoor written in C that is able to execute shellcode and terminate itself. Additionally, VEILEDSIGNAL relies on additional modules that connect via Windows named pipes to interact with the Command and Control(C2) infrastructure.",
       "meta": {
+        "date": "2022",
+        "operating-system": [
+          "Windows"
+        ],
         "refs": [
-          "https://www.mandiant.com/resources/blog/3cx-software-supply-chain-compromise"
+          "https://www.mandiant.com/resources/blog/3cx-software-supply-chain-compromise",
+          "https://cloud.google.com/blog/topics/threat-intelligence/3cx-software-supply-chain-compromise",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.veiledsignal",
+          "https://attack.mitre.org/campaigns/C0057/"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "b75f0dfd-15df-439d-8ff0-8e8f87656565",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "afe5526e-e5e4-4b05-bc69-2bfb6785fc7e",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "4fd53ccc-c6b1-4e3c-abe8-a456d46d789e",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        }
+      ],
       "uuid": "f482f9bb-ced1-4a2f-90cd-07df7163b44f",
       "value": "VEILEDSIGNAL"
     },
     {
-      "description": "POOLRAT is a C/C++ macOS backdoor capable of collecting basic system information and executing commands. The commands performed include running arbitrary commands, secure deleting files, reading and writing files, updating the configuration.",
+      "description": "POOLRAT is a macOS backdoor associated with the AppleJeus operation. Mandiant identified it on the 3CX macOS build server and initially reported that sample as SIMPLESEA.",
       "meta": {
+        "date": "April 2023",
+        "operating-system": [
+          "macOS"
+        ],
         "refs": [
-          "https://www.mandiant.com/resources/blog/3cx-software-supply-chain-compromise"
+          "https://www.mandiant.com/resources/blog/3cx-software-supply-chain-compromise",
+          "https://cloud.google.com/blog/topics/threat-intelligence/3cx-software-supply-chain-compromise",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/osx.poolrat",
+          "https://attack.mitre.org/campaigns/C0057/"
+        ],
+        "synonyms": [
+          "SIMPLESEA",
+          "SIMPLETEA"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "bfd9e30e-ddc7-426f-8f77-4d2e1a846541",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "afe5526e-e5e4-4b05-bc69-2bfb6785fc7e",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "4fd53ccc-c6b1-4e3c-abe8-a456d46d789e",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "e2d34c63-6f5a-41f5-86a2-e2380f27f858",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        }
+      ],
       "uuid": "617009c2-e6bc-4881-8f46-b9b4a68f4c04",
       "value": "POOLRAT"
     },
     {
-      "description": "BIGRAISIN is a C\\C++ Windows based backdoor. It is capable of executing downloaded commands, executing downloaded files, and deleting files. Availability: Non-public",
+      "description": "BIGRAISIN is a C/C++ Windows backdoor. It is capable of executing downloaded commands, executing downloaded files, and deleting files. Availability: Non-public",
       "meta": {
+        "date": "March 2023",
+        "operating-system": [
+          "Windows"
+        ],
         "refs": [
-          "https://mandiant.widen.net/s/zvmfw5fnjs/apt43-report"
+          "https://mandiant.widen.net/s/zvmfw5fnjs/apt43-report",
+          "https://services.google.com/fh/files/misc/apt43-report-en.pdf"
         ]
       },
       "related": [
@@ -257,8 +766,14 @@
     {
       "description": "FASTFIRE is a malicious APK that connects to a server and sends details of the compromised device back to command and control (C2). Availability: Non-public",
       "meta": {
+        "date": "March 2023",
+        "operating-system": [
+          "Android"
+        ],
         "refs": [
-          "https://mandiant.widen.net/s/zvmfw5fnjs/apt43-report"
+          "https://mandiant.widen.net/s/zvmfw5fnjs/apt43-report",
+          "https://services.google.com/fh/files/misc/apt43-report-en.pdf",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/apk.fastfire"
         ]
       },
       "related": [
@@ -268,6 +783,13 @@
             "estimative-language:likelihood-probability=\"likely\""
           ],
           "type": "used-by"
+        },
+        {
+          "dest-uuid": "5613da3a-06f5-4363-b468-0b8a03ffc292",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
         }
       ],
       "uuid": "767b4d07-2746-4ad2-bc79-de15fc495e3a",
@@ -276,8 +798,13 @@
     {
       "description": "GRAYZONE is a C/C++ Windows backdoor capable of collecting system information, logging keystrokes, and downloading additional stages from the C2 server. Availability: Non-public",
       "meta": {
+        "date": "March 2023",
+        "operating-system": [
+          "Windows"
+        ],
         "refs": [
-          "https://mandiant.widen.net/s/zvmfw5fnjs/apt43-report"
+          "https://mandiant.widen.net/s/zvmfw5fnjs/apt43-report",
+          "https://services.google.com/fh/files/misc/apt43-report-en.pdf"
         ]
       },
       "related": [
@@ -295,8 +822,10 @@
     {
       "description": "HANGMAN.V2 is a variant of the backdoor HANGMAN. HANGMAN.V2 is very similar to HANGMAN, but uses HTTP for the network communications and formats data passed to the C2 server differently. Availability: Non-public",
       "meta": {
+        "date": "March 2023",
         "refs": [
-          "https://mandiant.widen.net/s/zvmfw5fnjs/apt43-report"
+          "https://mandiant.widen.net/s/zvmfw5fnjs/apt43-report",
+          "https://services.google.com/fh/files/misc/apt43-report-en.pdf"
         ]
       },
       "related": [
@@ -313,6 +842,13 @@
             "estimative-language:likelihood-probability=\"likely\""
           ],
           "type": "used-by"
+        },
+        {
+          "dest-uuid": "10c7ae03-dfaa-40e5-9978-5cfee20907ee",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "variant-of"
         }
       ],
       "uuid": "f62813e9-251f-4f5c-bf27-cba2d933392b",
@@ -321,8 +857,13 @@
     {
       "description": "LOGCABIN is a file-less and modular backdoor with multiple stages. The stages consist of several VisualBasic and PowerShell scripts that are downloaded and executed. LOGCABIN collects detailed system information and sends it to the C2 before performing additional commands. Availability: Non-public",
       "meta": {
+        "date": "March 2023",
+        "operating-system": [
+          "Windows"
+        ],
         "refs": [
-          "https://mandiant.widen.net/s/zvmfw5fnjs/apt43-report"
+          "https://mandiant.widen.net/s/zvmfw5fnjs/apt43-report",
+          "https://services.google.com/fh/files/misc/apt43-report-en.pdf"
         ]
       },
       "related": [
@@ -340,8 +881,10 @@
     {
       "description": "SOURDOUGH is a backdoor written in C that communicates via HTTP. Its capabilities include keylogging, screenshot capture, file transfer, file execution, and directory enumeration. Availability: Non-public",
       "meta": {
+        "date": "March 2023",
         "refs": [
-          "https://mandiant.widen.net/s/zvmfw5fnjs/apt43-report"
+          "https://mandiant.widen.net/s/zvmfw5fnjs/apt43-report",
+          "https://services.google.com/fh/files/misc/apt43-report-en.pdf"
         ]
       },
       "related": [
@@ -359,8 +902,13 @@
     {
       "description": "TROIBOMB is a C/C++ Windows backdoor that is capable of collecting system information and performing commands from the C2 server. Availability: Non-public",
       "meta": {
+        "date": "March 2023",
+        "operating-system": [
+          "Windows"
+        ],
         "refs": [
-          "https://mandiant.widen.net/s/zvmfw5fnjs/apt43-report"
+          "https://mandiant.widen.net/s/zvmfw5fnjs/apt43-report",
+          "https://services.google.com/fh/files/misc/apt43-report-en.pdf"
         ]
       },
       "related": [
@@ -376,18 +924,39 @@
       "value": "TROIBOMB"
     },
     {
-      "description": "ZIPLINE makes use of extensive functionality to ensure the authentication of its custom protocol used to establish command and control (C2).",
+      "description": "ZIPLINE is a passive backdoor found on compromised Ivanti Connect Secure VPN appliances during the Cutting Edge campaign.",
       "meta": {
+        "date": "January 2024",
         "refs": [
-          "https://www.mandiant.com/resources/blog/investigating-ivanti-zero-day-exploitation"
+          "https://www.mandiant.com/resources/blog/investigating-ivanti-zero-day-exploitation",
+          "https://cloud.google.com/blog/topics/threat-intelligence/investigating-ivanti-zero-day-exploitation",
+          "https://attack.mitre.org/software/S1114/",
+          "https://attack.mitre.org/campaigns/C0029/"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "d9765cbd-4c88-4805-ba98-4c6ccb56b864",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "4fdd2487-26c1-494e-8702-ec5abe9aa1d9",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        }
+      ],
       "uuid": "14504cbe-8423-47aa-a947-a3ab5549a068",
       "value": "ZIPLINE"
     },
     {
       "description": "SPAWNSNAIL is a backdoor that listens on localhost. It is designed to run by injecting into the dsmdm process (process responsible for supporting mobile device management features). It creates a backdoor by exposing a limited SSH server on localhost port 8300. We assess that the attacker uses the SPAWNMOLE tunneler to interact with SPAWNSNAIL.\n\nSPAWNSNAIL's second purpose is to inject SPAWNSLOTH into dslogserver, a process supporting event logging on Connect Secure.",
       "meta": {
+        "date": "January 2024",
         "refs": [
           "https://cloud.google.com/blog/topics/threat-intelligence/ivanti-post-exploitation-lateral-movement"
         ]
@@ -420,21 +989,65 @@
             "estimative-language:likelihood-probability=\"likely\""
           ],
           "type": "injects"
+        },
+        {
+          "dest-uuid": "be24c912-7528-473f-8543-28231683c68a",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
         }
       ],
       "uuid": "de390f3e-c0d1-4c70-b121-a7a98f7326aa",
       "value": "SPAWNSNAIL"
     },
     {
-      "description": "BRICKSTORM is a Go backdoor targeting VMware vCenter servers. It supports the ability to set itself up as a web server, perform file system and directory manipulation, perform file operations such as upload/download, run shell commands, and perform SOCKS relaying. BRICKSTORM communicates over WebSockets to a hard-coded C2.",
+      "description": "BRICKSTORM is a cross-platform backdoor used in espionage operations. Mandiant observed UNC5221 deploying it on a VMware vCenter appliance. Researchers have also identified Windows and ESXi variants.",
       "meta": {
+        "date": "April 2024",
+        "operating-system": [
+          "Linux",
+          "Windows",
+          "ESXi"
+        ],
         "refs": [
-          "https://cloud.google.com/blog/topics/threat-intelligence/ivanti-post-exploitation-lateral-movement"
+          "https://cloud.google.com/blog/topics/threat-intelligence/ivanti-post-exploitation-lateral-movement",
+          "https://cloud.google.com/blog/topics/threat-intelligence/brickstorm-espionage-campaign",
+          "https://attack.mitre.org/software/S9015/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/elf.brickstorm"
         ]
       },
       "related": [
         {
           "dest-uuid": "f288f686-b5b3-4c86-9960-5f8fb18709a3",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "0450ed20-e9a7-4799-b601-2f2710300796",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "3b503e48-c50c-49ee-ab68-3c2f87eae398",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "a8386969-bf32-47f7-b460-78e0d0a9ef38",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "820afecb-e91f-424e-8e70-0ac880963191",
           "tags": [
             "estimative-language:likelihood-probability=\"likely\""
           ],
@@ -447,8 +1060,17 @@
     {
       "description": "PHANTOMNET is a modular backdoor that communicates using a custom communication protocol over TCP. PHANTOMNET's core functionality involves expanding its capabilities through a plugin management system. The downloaded plugins are mapped directly into memory and executed.",
       "meta": {
+        "date": "2020",
+        "operating-system": [
+          "Windows"
+        ],
         "refs": [
-          "https://cloud.google.com/blog/topics/threat-intelligence/ivanti-post-exploitation-lateral-movement"
+          "https://cloud.google.com/blog/topics/threat-intelligence/ivanti-post-exploitation-lateral-movement",
+          "https://www.welivesecurity.com/2020/12/17/operation-signsight-supply-chain-attack-southeast-asia/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.smanager"
+        ],
+        "synonyms": [
+          "SManager"
         ]
       },
       "related": [
@@ -465,6 +1087,13 @@
             "estimative-language:likelihood-probability=\"likely\""
           ],
           "type": "executed-by"
+        },
+        {
+          "dest-uuid": "1a6a6e4c-3e0e-422b-9840-9c6286dc7b17",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
         }
       ],
       "uuid": "f97ea150-a727-4d47-823a-41de07a43ea9",
@@ -473,6 +1102,10 @@
     {
       "description": "TERRIBLETEA is a Go backdoor that communicates over HTTP using XXTEA for encrypted communications. It is built using multiple open-source Go modules and has a multitude of capabilities including Command execution, Keystroke logging, SOCKS5 proxy, Port scanning, File system interaction, SQL query execution, Screen captures, Ability to open a new SSH session, execute commands, and upload files to a remote server. ",
       "meta": {
+        "date": "2024",
+        "operating-system": [
+          "Linux"
+        ],
         "refs": [
           "https://cloud.google.com/blog/topics/threat-intelligence/ivanti-post-exploitation-lateral-movement"
         ]
@@ -484,30 +1117,3994 @@
             "estimative-language:likelihood-probability=\"likely\""
           ],
           "type": "is-deployed-by"
+        },
+        {
+          "dest-uuid": "a5818d36-e9b0-46da-842d-b727a5e36ea6",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
         }
       ],
       "uuid": "4838b37b-2d1f-4cb8-945d-7185580f0bff",
       "value": "TERRIBLETEA"
     },
     {
-      "description": "Merdoor is a fully-featured backdoor that appears to have been in existence since 2018.\nThe backdoor contains the following functionality: Installing itself as a service, Keylogging, A variety of methods to communicate with its command-and-control (C&C) server (HTTP, HTTPS, DNS, UDP, TCP), Ability to listen on a local port for commands\nInstances of the Merdoor backdoor are usually identical with the exception of embedded and encrypted configuration, which determines: C&C communication method, Service details, Installation directory\nTypically, the backdoor is injected into the legitimate processes perfhost.exe or svchost.exe.",
+      "description": "Merdoor is a Windows backdoor that Lancefly used in espionage operations against organizations in South and Southeast Asia. Symantec traced the family back to 2018.",
       "meta": {
+        "date": "2018",
+        "operating-system": [
+          "Windows"
+        ],
         "refs": [
-          "https://symantec-enterprise-blogs.security.com/blogs/threat-intelligence/lancefly-merdoor-zxshell-custom-backdoor"
+          "https://symantec-enterprise-blogs.security.com/blogs/threat-intelligence/lancefly-merdoor-zxshell-custom-backdoor",
+          "https://symantec-blogs.broadcom.com/blogs/threat-intelligence/lancefly-merdoor-zxshell-custom-backdoor",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.merdoor"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "bf604927-77df-46e5-9bdb-ee9b631461a2",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "2ceeab57-85e3-468b-a1b8-c035c496dcdc",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        }
+      ],
       "uuid": "8ebda9f4-f8f2-4d35-ba2b-d6ecb54b23d4",
       "value": "Merdoor"
     },
     {
+      "description": "TONESHELL is a Windows backdoor used in espionage operations in Asia. MITRE documents its use by Mustang Panda. ESET also observed CeranaKeeper using it against government organizations in Thailand.",
       "meta": {
+        "date": "2021",
+        "operating-system": [
+          "Windows"
+        ],
         "refs": [
-          "https://web-assets.esetstatic.com/wls/en/papers/white-papers/ceranakeeper.pdf"
+          "https://web-assets.esetstatic.com/wls/en/papers/white-papers/ceranakeeper.pdf",
+          "https://www.trendmicro.com/en_us/research/22/k/earth-preta-spear-phishing-governments-worldwide.html",
+          "https://www.welivesecurity.com/en/eset-research/separating-bee-panda-ceranakeeper-making-beeline-thailand/",
+          "https://attack.mitre.org/software/S1239/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.toneshell"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "2683fde8-1dc4-415c-94bd-9bb95cc5b7ff",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "83bfa615-a1d4-4b61-bda0-beb560d24a97",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "78bf726c-a9e6-11e8-9e43-77249a2f7339",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "a798eb63-b0b2-4da5-8a9e-d6e821f775eb",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        }
+      ],
       "uuid": "d7aff7bd-8639-4546-b1c1-8a8321b3be37",
       "value": "TONESHELL"
+    },
+    {
+      "description": "ADVSTORESHELL is a Windows backdoor that APT28 used for long-term espionage against selected targets.",
+      "meta": {
+        "date": "2012",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://attack.mitre.org/software/S0045/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.sedreco"
+        ],
+        "synonyms": [
+          "AZZY",
+          "EVILTOSS",
+          "NETUI",
+          "Sedreco"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "fb575479-14ef-41e9-bfab-0b7cf10bec73",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "21ab9e14-602a-4a76-a308-dbf5d6a91d75",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "6374fc53-9a0d-41ba-b9cf-2a9765d69fbb",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "5b4ee3ea-eee3-4c8e-8323-85ae32658754",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        }
+      ],
+      "uuid": "4f8b46ef-d628-4497-ad5f-ec95772cab04",
+      "value": "ADVSTORESHELL"
+    },
+    {
+      "description": "Trend Micro identified agfSpy as one of two Windows espionage backdoors used alongside SLUB in Operation Earth Kitsune.",
+      "meta": {
+        "date": "October 2020",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://www.trendmicro.com/en_us/research/20/j/operation-earth-kitsune-a-dance-of-two-new-backdoors.html",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.agfspy"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "405fe149-1454-4e8c-a4a3-d56e0c5f62d7",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "a9f29636-26e4-42f0-95d1-7a49dd6f0a79",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "a4757e11-0837-42c0-958a-7490cff58687",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "c3e5bd44-8139-49e4-9702-d8025a1ccaf7",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        }
+      ],
+      "uuid": "31d44ec0-5935-4a49-81fb-b568ab5fbbda",
+      "value": "agfSpy"
+    },
+    {
+      "description": "AppleSeed is a backdoor used by Kimsuky against government, academic and commercial targets in South Korea. ATT&CK documents Windows and Android versions.",
+      "meta": {
+        "date": "2021",
+        "operating-system": [
+          "Windows",
+          "Android"
+        ],
+        "refs": [
+          "https://attack.mitre.org/software/S0622/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.appleseed"
+        ],
+        "synonyms": [
+          "JamBog"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "295721d2-ee20-4fa3-ade3-37f4146b4570",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "c7f8e3b8-328d-43c3-9235-9a2f704389b4",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "bcaaad6f-0597-4b89-b69b-84a6be2b7bc3",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        }
+      ],
+      "uuid": "65adaa29-f6ad-4ff0-94d6-faaca4993686",
+      "value": "AppleSeed"
+    },
+    {
+      "description": "Aria-body is a custom Windows backdoor associated with the Naikon espionage group. Its use dates to approximately 2017.",
+      "meta": {
+        "date": "2017",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://attack.mitre.org/software/S0456/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.ariabody"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "3161d76a-e2b2-4b97-9906-24909b735386",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "5fa1c068-8e73-4930-b6fe-8c92c6357df6",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "2f1fd017-9df6-4759-91fb-e7039609b5ff",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        }
+      ],
+      "uuid": "9315def4-f8f9-4eaf-9850-11d129e53334",
+      "value": "Aria-body"
+    },
+    {
+      "description": "BADHATCH is a Windows backdoor used by FIN8 in attacks on the insurance, retail, technology and chemical industries.",
+      "meta": {
+        "date": "2019",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://symantec-enterprise-blogs.security.com/blogs/threat-intelligence/syssphinx-fin8-backdoor",
+          "https://attack.mitre.org/software/S1081/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.badhatch"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "3553b49d-d4ae-4fb6-ab17-0adbc520c888",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "8e8880bf-d016-4759-a138-2fdb4e54f9ab",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "a78ae9fe-71cd-4563-9213-7b6260bd9a73",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        }
+      ],
+      "uuid": "32da1df8-0c10-4b8b-9f47-d284e830313f",
+      "value": "BADHATCH"
+    },
+    {
+      "description": "Carbanak is a Windows backdoor used in attacks on financial institutions. Both the Carbanak group and FIN7 have used it to steal data and maintain remote access.",
+      "meta": {
+        "date": "2013",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://securelist.com/the-great-bank-robbery-the-carbanak-apt/68732/",
+          "https://attack.mitre.org/software/S0030/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.carbanak"
+        ],
+        "synonyms": [
+          "Anunak",
+          "Sekur RAT"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "72f54d66-675d-4587-9bd3-4ed09f9522e4",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "8c246ec4-eaa5-42c0-b137-29f28cbb6832",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "55033a4d-3ffe-46b2-99b4-2c1541e9ce1c",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "00220228-a5a4-4032-a30d-826bb55aa3fb",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        }
+      ],
+      "uuid": "67f0f75a-901e-4a2d-a588-fd04f5b7fc54",
+      "value": "Carbanak"
+    },
+    {
+      "description": "Carbon is a second-stage Windows backdoor and espionage framework. Turla used it against government and foreign affairs organizations in Central Asia.",
+      "meta": {
+        "date": "2014",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://securelist.com/shedding-skin-turlas-fresh-faces/88069/",
+          "https://www.welivesecurity.com/2017/03/30/carbon-paper-peering-turlas-second-stage-backdoor/",
+          "https://attack.mitre.org/software/S0335/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.cobra"
+        ],
+        "synonyms": [
+          "Cobra Carbon System"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "b7e9880a-7a7c-4162-bddb-e28e8ef2bf1f",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "f75452f3-6a4a-4cd6-b3e0-089fa320e9b9",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "fa80877c-f509-4daf-8b62-20aba1635f68",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "0ae67ae9-f0fb-4a9b-a93d-52ba04a46e15",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        }
+      ],
+      "uuid": "ca0e71de-df64-4f1b-b069-e5b0ce67fdeb",
+      "value": "Carbon"
+    },
+    {
+      "description": "CASTLETAP is a backdoor found on FortiGate firewalls during the investigation of UNC3886 activity involving compromised Fortinet appliances.",
+      "meta": {
+        "date": "2022",
+        "operating-system": [
+          "FortiOS"
+        ],
+        "refs": [
+          "https://cloud.google.com/blog/topics/threat-intelligence/fortinet-malware-ecosystem",
+          "https://attack.mitre.org/software/S1224/"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "15c7bcdb-23e1-4ce3-81a7-b109b4d2a4f1",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "8c08dbe7-3ed0-4d7d-b315-22d8774a5bd9",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "3c4160b4-1b33-4670-9b31-e1a4ad8a03db",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        }
+      ],
+      "uuid": "95ee6361-8433-4ff8-b6c9-1ed929d7221e",
+      "value": "CASTLETAP"
+    },
+    {
+      "description": "cd00r is a backdoor for Unix and Unix-like systems first released in 2000. It is the basis for the later J-magic variant.",
+      "meta": {
+        "date": "2000",
+        "operating-system": [
+          "Unix"
+        ],
+        "refs": [
+          "https://attack.mitre.org/software/S1203/",
+          "https://attack.mitre.org/software/S1204/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/elf.cd00r"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "00936d7a-451d-4a9c-88fc-05b141aa2d3f",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "94b4c990-9beb-4bcd-bd19-9ad8fe4386b9",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        }
+      ],
+      "uuid": "5abb20f0-cc57-4292-99ed-38595e270ad1",
+      "value": "cd00r"
+    },
+    {
+      "description": "CHOPSTICK is a family of modular backdoors that APT28 used on Windows and Linux systems. Researchers also track it as X-Agent.",
+      "meta": {
+        "date": "2012",
+        "operating-system": [
+          "Windows",
+          "Linux"
+        ],
+        "refs": [
+          "https://attack.mitre.org/software/S0023/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/elf.xagent",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.xagent"
+        ],
+        "synonyms": [
+          "Backdoor.SofacyX",
+          "SPLM",
+          "Xagent",
+          "X-Agent",
+          "webhp"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "ccd61dfc-b03f-4689-8c18-7c97eab08472",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "a8404a31-968a-47e8-8434-533ceaf84c1f",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "e8b38fbd-a7ce-4073-a660-44dfabc1b678",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "0a32ceea-fa66-47ab-8bde-150dbd6d2e40",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "3e2c99f9-66cd-48be-86e9-d7c1c164d87c",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "5b4ee3ea-eee3-4c8e-8323-85ae32658754",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        }
+      ],
+      "uuid": "d42097d2-3d2b-4763-abdb-60323a0f5415",
+      "value": "CHOPSTICK"
+    },
+    {
+      "description": "CozyCar is a modular Windows malware platform used by APT29. Its backdoor component supports additional modules. Some victims also received SeaDuke.",
+      "meta": {
+        "date": "2010",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://attack.mitre.org/software/S0053/",
+          "https://attack.mitre.org/software/S0046/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.cozyduke"
+        ],
+        "synonyms": [
+          "CozyDuke",
+          "Cozer",
+          "EuroAPT"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "e6ef745b-077f-42e1-a37d-29eecff9c754",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "b461afd0-f5fd-4c25-8367-4235a6e8b9b1",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "b2056ff0-00b9-482e-b11c-c771daa5f28a",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "b7c6d321-0af7-46b3-857f-f0e7e1bf3ab9",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        }
+      ],
+      "uuid": "9640b956-c5ed-4fc5-914e-43b7ca2e591d",
+      "value": "CozyCar"
+    },
+    {
+      "description": "Crutch is a Windows backdoor that Turla used to steal documents. Researchers traced its use to at least 2015.",
+      "meta": {
+        "date": "2015",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://attack.mitre.org/software/S0538/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.crutch"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "925a6c52-5cf0-4fec-99de-b0d6917d8593",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "e7dc138f-00cb-4db6-a6e7-3ecac853285d",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "fa80877c-f509-4daf-8b62-20aba1635f68",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        }
+      ],
+      "uuid": "35d35ea6-a06b-40a1-b1a5-e9e94dd9bd7c",
+      "value": "Crutch"
+    },
+    {
+      "description": "DEEPROOT is a Linux backdoor written in Go. Researchers documented it in UNC1549 espionage operations targeting the aerospace and defense sectors.",
+      "meta": {
+        "date": "2025",
+        "operating-system": [
+          "Linux"
+        ],
+        "refs": [
+          "https://cloud.google.com/blog/topics/threat-intelligence/analysis-of-unc1549-ttps-targeting-aerospace-defense",
+          "https://attack.mitre.org/software/S9063/"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "8460166d-ba74-405b-9944-c6f0365bc085",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "a2a7d49f-f517-4eeb-9ec8-b9b74e3fe756",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        }
+      ],
+      "uuid": "22a75741-e761-4fa4-8ea9-9469ed84e6c7",
+      "value": "DEEPROOT"
+    },
+    {
+      "description": "dneSpy is a Windows backdoor that Trend Micro documented in Operation Earth Kitsune. The campaign also featured agfSpy and SLUB.",
+      "meta": {
+        "date": "October 2020",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://www.trendmicro.com/en_us/research/20/j/operation-earth-kitsune-a-dance-of-two-new-backdoors.html",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.dnespy"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "7c35d10d-b3da-459e-a272-da2ea7cee4c2",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "a9f29636-26e4-42f0-95d1-7a49dd6f0a79",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "a4757e11-0837-42c0-958a-7490cff58687",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "31d44ec0-5935-4a49-81fb-b568ab5fbbda",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        }
+      ],
+      "uuid": "c3e5bd44-8139-49e4-9702-d8025a1ccaf7",
+      "value": "dneSpy"
+    },
+    {
+      "description": "DOGCALL is a Windows backdoor used by APT37 against South Korean government and military organizations in 2017.",
+      "meta": {
+        "date": "2017",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://attack.mitre.org/software/S0213/"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "0852567d-7958-4f4b-8947-4f840ec8d57d",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "a5e851b4-e046-43b6-bc6e-c6c008e3c5aa",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "50cd027f-df14-40b2-aa22-bf5de5061163",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        }
+      ],
+      "uuid": "f35a2c68-048d-4e1f-ac42-42f5703df0f6",
+      "value": "DOGCALL"
+    },
+    {
+      "description": "DoublePulsar is a Windows backdoor. Symantec traced use of a variant by Buckeye, also known as APT3, to March 2016, before its public disclosure in 2017.",
+      "meta": {
+        "date": "March 2016",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://www.security.com/threat-intelligence/buckeye-windows-zero-day-exploit",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.doublepulsar"
+        ],
+        "synonyms": [
+          "Backdoor.Doublepulsar"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "32984744-c0f9-43f7-bfca-c3276248a4fa",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "d144c83e-2302-4947-9e24-856fbf7949ae",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        }
+      ],
+      "uuid": "0ac248a5-19fd-4f5d-b9f7-05e3b6389219",
+      "value": "DoublePulsar"
+    },
+    {
+      "description": "Duuzer is a Windows backdoor that Symantec documented in attacks against South Korean organizations, including manufacturers. Researchers later found code from Duuzer in Rising Sun.",
+      "meta": {
+        "date": "2015",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://community.broadcom.com/symantecenterprise/communities/community-home/librarydocuments/viewdocument?DocumentKey=5b9850b9-0fdd-48a9-b595-9234207ae7df&CommunityKey=1ecf5f55-9545-44d6-b0f4-4e4a7f5f5e68&tab=librarydocuments",
+          "https://attack.mitre.org/software/S0448/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.duuzer"
+        ],
+        "synonyms": [
+          "Escad"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "a5eb921e-17db-46de-a907-09f9ad05a7d7",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "68391641-859f-4a9a-9a1e-3e5cf71ec376",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "0ae6636e-87e4-4b4c-a1c8-e14e1cab964f",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        }
+      ],
+      "uuid": "7d23b1f7-1dc6-4f85-a564-20997f4a82dc",
+      "value": "Duuzer"
+    },
+    {
+      "description": "Ebury is an OpenSSH backdoor and credential stealer that targets Linux servers. Compromised hosts formed part of the Ebury botnet associated with Operation Windigo.",
+      "meta": {
+        "date": "2009",
+        "operating-system": [
+          "Linux"
+        ],
+        "refs": [
+          "https://www.welivesecurity.com/en/eset-research/ebury-alive-unseen-400k-linux-servers-compromised-cryptotheft-financial-gain/",
+          "https://attack.mitre.org/software/S0377/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/elf.ebury"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "d6b3fcd0-1c86-4350-96f0-965ed02fcc51",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "ce79265c-a467-4a17-b27d-7ec7954688d5",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "4e868dad-682d-4897-b8df-2dc98f46c68a",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "71c639aa-338e-4a9d-a3c3-f6f44b3b1742",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        }
+      ],
+      "uuid": "b344a224-19fd-4aa4-a143-646211570e6d",
+      "value": "Ebury"
+    },
+    {
+      "description": "Epic is a Windows backdoor used in Turla espionage operations. Researchers have also tracked it under the names Tavdig and Wipbot.",
+      "meta": {
+        "date": "August 2014",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://securelist.com/the-epic-turla-operation/65545/",
+          "https://attack.mitre.org/software/S0091/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.wipbot"
+        ],
+        "synonyms": [
+          "Tavdig",
+          "Wipbot",
+          "WorldCupSec",
+          "TadjMakhal"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "6b62e336-176f-417b-856a-8552dd8c44e1",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "6b6cf608-cc2c-40d7-8500-afca3e35e7e4",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "36c0faf0-428e-4e7f-93c5-824bb0495ac9",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "fa80877c-f509-4daf-8b62-20aba1635f68",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        }
+      ],
+      "uuid": "3eaadb1c-bcb1-4888-b08c-9f039bc042b2",
+      "value": "Epic"
+    },
+    {
+      "description": "Exaramel is a family of Windows and Linux backdoors used by Sandworm. ESET identified the Windows version while investigating TeleBots activity in Ukraine.",
+      "meta": {
+        "date": "2018",
+        "operating-system": [
+          "Windows",
+          "Linux"
+        ],
+        "refs": [
+          "https://www.welivesecurity.com/2018/10/11/new-telebots-backdoor-linking-industroyer-notpetya/",
+          "https://attack.mitre.org/software/S0343/",
+          "https://attack.mitre.org/software/S0401/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.exaramel",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/elf.exaramel"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "051eaca1-958f-4091-9e5f-a9acd8f820b5",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "11194d8b-fdce-45d2-8047-df15bb8f16bd",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "dd68abd7-b20a-40a5-be53-ae8d45c1dd27",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "1e0540f3-bad3-403f-b8ed-ce40a276559e",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "95174297-6dff-47d9-bcb9-263f9b2efcfb",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "f512de42-f76b-40d2-9923-59e7dbdfec35",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "d9eb8ebb-c78c-4c4a-9421-0f81068a81dd",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        }
+      ],
+      "uuid": "88650881-9a12-4484-84a6-0d07e384ded6",
+      "value": "Exaramel"
+    },
+    {
+      "description": "FatDuke is a Windows backdoor used by APT29 since at least 2016. ESET identified it during its investigation of Operation Ghost.",
+      "meta": {
+        "date": "2016",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://www.welivesecurity.com/2019/10/17/operation-ghost-dukes-never-left/",
+          "https://attack.mitre.org/software/S0512/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.fatduke",
+          "https://attack.mitre.org/campaigns/C0023/"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "54a01db0-9fab-4d5f-8209-53cef8425f4a",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "4325c84b-9a9b-4e7c-977f-20d7ae817b7e",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "b2056ff0-00b9-482e-b11c-c771daa5f28a",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "7854c1a0-f06c-4876-98a4-4bbd34751b05",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        }
+      ],
+      "uuid": "115ab8b3-57ec-4c98-a4a6-6d012cf03782",
+      "value": "FatDuke"
+    },
+    {
+      "description": "FoggyWeb is a backdoor used by APT29 to steal sensitive information from compromised Active Directory Federation Services servers.",
+      "meta": {
+        "date": "April 2021",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://attack.mitre.org/software/S0661/"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "72911fe3-f085-40f7-b4f2-f25a4221fe44",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "b2056ff0-00b9-482e-b11c-c771daa5f28a",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        }
+      ],
+      "uuid": "a8802831-86f0-47da-9056-f03632aeac79",
+      "value": "FoggyWeb"
+    },
+    {
+      "description": "Fysbis is a Linux backdoor used by APT28 since at least 2014.",
+      "meta": {
+        "date": "2014",
+        "operating-system": [
+          "Linux"
+        ],
+        "refs": [
+          "https://attack.mitre.org/software/S0410/"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "50d6688b-0985-4f3d-8cbe-0c796b30703b",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "bb929d1d-de95-4c3d-be79-55db3152dba1",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "5b4ee3ea-eee3-4c8e-8323-85ae32658754",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        }
+      ],
+      "uuid": "7ddd9386-5d1c-439d-a200-038d8adc7e7f",
+      "value": "Fysbis"
+    },
+    {
+      "description": "Gazer is a Windows espionage backdoor used by Turla since at least 2016. It is also known as WhiteBear.",
+      "meta": {
+        "date": "2016",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://attack.mitre.org/software/S0168/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.gazer"
+        ],
+        "synonyms": [
+          "WhiteBear"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "76abb3ef-dafd-4762-97cb-a35379429db4",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "0a3047b3-6a38-48ff-8f9c-49a5c28e3ada",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "fa80877c-f509-4daf-8b62-20aba1635f68",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        }
+      ],
+      "uuid": "b56c5fab-069d-42fa-84e6-6a6e8b64f51b",
+      "value": "Gazer"
+    },
+    {
+      "description": "GoBear is a Windows backdoor written in Go and linked to Kimsuky operations. Symantec identified a related Linux variant named Gomir.",
+      "meta": {
+        "date": "2024",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://www.security.com/threat-intelligence/springtail-kimsuky-backdoor-espionage",
+          "https://attack.mitre.org/software/S1197/"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "98943603-5be6-4551-8c98-bbaf0d229d39",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "bcaaad6f-0597-4b89-b69b-84a6be2b7bc3",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        }
+      ],
+      "uuid": "5eba31bd-091f-4566-85c3-860d5743ba02",
+      "value": "GoBear"
+    },
+    {
+      "description": "GoldMax, also called SUNSHUTTLE, is a Go backdoor with Windows and Linux variants. Investigators identified it while examining the SolarWinds compromise and traced likely use by APT29 to 2019.",
+      "meta": {
+        "date": "2019",
+        "operating-system": [
+          "Windows",
+          "Linux"
+        ],
+        "refs": [
+          "https://www.microsoft.com/en-us/security/blog/2021/03/04/goldmax-goldfinder-sibot-analyzing-nobelium-malware/",
+          "https://attack.mitre.org/software/S0588/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.goldmax",
+          "https://attack.mitre.org/campaigns/C0024/"
+        ],
+        "synonyms": [
+          "SUNSHUTTLE"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "5c747acd-47f0-4c5a-b9e5-213541fc01e0",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "9a3429d7-e4a8-43c5-8786-0b3a1c841a5f",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "1e912590-c879-4a9c-81b9-2d31e82ac718",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "b2056ff0-00b9-482e-b11c-c771daa5f28a",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "808d6b30-df4e-4341-8248-724da4bac650",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        }
+      ],
+      "uuid": "36615191-7839-4dcf-aaea-19a4ab4a4c48",
+      "value": "GoldMax"
+    },
+    {
+      "description": "Gomir is a Linux variant of the GoBear backdoor. Symantec identified it in a Kimsuky campaign against South Korean organizations.",
+      "meta": {
+        "date": "May 2024",
+        "operating-system": [
+          "Linux"
+        ],
+        "refs": [
+          "https://www.security.com/threat-intelligence/springtail-kimsuky-backdoor-espionage",
+          "https://attack.mitre.org/software/S1198/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/elf.gomir"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "3128c86d-bd0d-445c-850f-96abf68fbfc3",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "6fb012ce-c822-471c-9c15-4c7ecfb55528",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "bcaaad6f-0597-4b89-b69b-84a6be2b7bc3",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "5eba31bd-091f-4566-85c3-860d5743ba02",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "variant-of"
+        }
+      ],
+      "uuid": "c2f1ba64-fa94-4d36-b05a-9b1603697dbf",
+      "value": "Gomir"
+    },
+    {
+      "description": "Gopuram is a Windows backdoor observed at cryptocurrency companies. Kaspersky identified it on a subset of systems affected by the 3CX supply chain compromise in 2023.",
+      "meta": {
+        "date": "2020",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://securelist.com/gopuram-backdoor-deployed-through-3cx-supply-chain-attack/109344/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.gopuram",
+          "https://attack.mitre.org/campaigns/C0057/"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "6dc4e71e-7372-4287-bdee-04da17a0d275",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "4fd53ccc-c6b1-4e3c-abe8-a456d46d789e",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        }
+      ],
+      "uuid": "9fbd62ac-aef3-468a-913c-fd63accfc863",
+      "value": "Gopuram"
+    },
+    {
+      "description": "HAMMERTOSS is a Windows backdoor used by APT29 in 2015. Researchers also track it as HammerDuke and NetDuke.",
+      "meta": {
+        "date": "2015",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://attack.mitre.org/software/S0037/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.tdiscoverer"
+        ],
+        "synonyms": [
+          "HammerDuke",
+          "NetDuke",
+          "tDiscoverer"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "2daa14d6-cbf3-4308-bb8e-213c324a08e4",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "bbbf4786-1aba-40ac-8ad7-c9d8c66197a8",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "b2056ff0-00b9-482e-b11c-c771daa5f28a",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        }
+      ],
+      "uuid": "777b4dfc-968a-4120-ad66-20afeb8e4085",
+      "value": "HAMMERTOSS"
+    },
+    {
+      "description": "Havex is a modular Windows backdoor used by Dragonfly in attacks on energy companies. Some modules collected information about industrial control systems.",
+      "meta": {
+        "date": "2013",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://attack.mitre.org/software/S0093/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.havex_rat"
+        ],
+        "synonyms": [
+          "Backdoor.Oldrea",
+          "Havex RAT"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "083bb47b-02c8-4423-81a2-f9ef58572974",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "c04fc02e-f35a-44b6-a9b0-732bf2fc551a",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "d7183f66-59ec-4803-be20-237b442259fc",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "64d6559c-6d5c-4585-bbf9-c17868f763ee",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        }
+      ],
+      "uuid": "b5d9af01-eea1-4d33-8bdc-d63e997a9a6b",
+      "value": "Havex"
+    },
+    {
+      "description": "Helminth is an OilRig backdoor for Windows. Researchers documented both a script-based variant and a standalone executable.",
+      "meta": {
+        "date": "2016",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://unit42.paloaltonetworks.com/unit42-oilrig-malware-campaign-updates-toolset-and-expands-targets/",
+          "https://attack.mitre.org/software/S0170/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.helminth"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "eff1a885-6f90-42a1-901f-eef6e7a1905e",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "19d89300-ff97-4281-ac42-76542e744092",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "42be2a84-5a5c-4c6d-9864-3f09d75bb0ba",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        }
+      ],
+      "uuid": "03182887-e8dc-402a-90f3-3bf76bee72c4",
+      "value": "Helminth"
+    },
+    {
+      "description": "HOPLIGHT is a Windows backdoor linked to North Korean activity. ATT&CK documents its use by Lazarus Group and APT38.",
+      "meta": {
+        "date": "April 2019",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://attack.mitre.org/software/S0376/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.hoplight"
+        ],
+        "synonyms": [
+          "HANGMAN"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "454fe82d-6fd2-4ac6-91ab-28a33fe01369",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "3e489132-8687-46b3-b9a7-74ba8fafaddf",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "68391641-859f-4a9a-9a1e-3e5cf71ec376",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "00f67a77-86a4-4adf-be26-1a54fc713340",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        }
+      ],
+      "uuid": "10c7ae03-dfaa-40e5-9978-5cfee20907ee",
+      "value": "HOPLIGHT"
+    },
+    {
+      "description": "HyperBro is an in-memory Windows backdoor used by APT27. Kaspersky documented it in an intrusion at a national data center in Central Asia.",
+      "meta": {
+        "date": "2018",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://securelist.com/luckymouse-hits-national-data-center/86083/",
+          "https://attack.mitre.org/software/S0398/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.hyperbro"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "5e814485-012d-423d-b769-026bfed0f451",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "b7f1abd3-870b-42ca-9bd1-5931126c68d5",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "e1bfe1d9-190c-4cf4-aec8-a8f2c41c7d8b",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "834e0acd-d92a-4e38-bb14-dc4159d7cb32",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        }
+      ],
+      "uuid": "6561ff6b-0c9f-4753-822d-528ca78fef0d",
+      "value": "HyperBro"
+    },
+    {
+      "description": "HyperStack is a Windows backdoor used by Turla. Researchers identified similarities between HyperStack and the Carbon framework.",
+      "meta": {
+        "date": "2018",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://attack.mitre.org/software/S0537/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.turla_silentmoon"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "2cf7dec3-66fc-423f-b2c7-58f1de243b4e",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "ddee7f00-66e0-4d89-bd51-4b0df516a248",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "fa80877c-f509-4daf-8b62-20aba1635f68",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "ca0e71de-df64-4f1b-b069-e5b0ce67fdeb",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        }
+      ],
+      "uuid": "0ae67ae9-f0fb-4a9b-a93d-52ba04a46e15",
+      "value": "HyperStack"
+    },
+    {
+      "description": "J-magic is a variant of cd00r that targeted Juniper routers. Researchers observed it in a campaign that began in mid-2023.",
+      "meta": {
+        "date": "2023",
+        "operating-system": [
+          "Junos OS"
+        ],
+        "refs": [
+          "https://blog.lumen.com/the-j-magic-show-magic-packets-and-where-to-find-them/",
+          "https://attack.mitre.org/software/S1203/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/elf.j_magic",
+          "https://attack.mitre.org/campaigns/C0050/"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "2ade64da-5114-42e4-9d56-335379cca561",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "7398222a-c9a5-4f59-8799-1f8fce3604c8",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "58c4fd17-88f5-433a-8242-e9cac31f3c45",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "5abb20f0-cc57-4292-99ed-38595e270ad1",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "variant-of"
+        }
+      ],
+      "uuid": "2bdcd729-cbce-4d43-98a6-19c2ff9488f3",
+      "value": "J-magic"
+    },
+    {
+      "description": "Kapeka is a Windows backdoor used in Eastern Europe and linked to Sandworm. Researchers identified technical similarities with the Windows version of Exaramel.",
+      "meta": {
+        "date": "2022",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://attack.mitre.org/software/S1190/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.kapeka"
+        ],
+        "synonyms": [
+          "KnuckleTouch"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "a43e55c9-0b7c-42c0-81de-b7a42d724db9",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "f1a916da-ae8f-4a09-94cf-b93b6443d421",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "f512de42-f76b-40d2-9923-59e7dbdfec35",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "88650881-9a12-4484-84a6-0d07e384ded6",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "1da748a5-875d-4212-9222-b4c23ab861be",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        }
+      ],
+      "uuid": "d9eb8ebb-c78c-4c4a-9421-0f81068a81dd",
+      "value": "Kapeka"
+    },
+    {
+      "description": "Kazuar is a .NET backdoor used in espionage campaigns associated with Turla. Unit 42 documented the family in 2017.",
+      "meta": {
+        "date": "May 2017",
+        "operating-system": [
+          "Windows",
+          "macOS"
+        ],
+        "refs": [
+          "https://unit42.paloaltonetworks.com/unit42-kazuar-multiplatform-espionage-backdoor-api-access/",
+          "https://attack.mitre.org/software/S0265/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.kazuar"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "536be338-e2ef-4a6b-afb6-8d5568b91eb2",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "bab92070-3589-4b7e-bf05-4f54bfefc2ca",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "a5399473-859b-4c64-999b-a3b4070cd513",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "fa80877c-f509-4daf-8b62-20aba1635f68",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        }
+      ],
+      "uuid": "6f6e93bd-5294-44f4-9f05-19801fdeb83e",
+      "value": "Kazuar"
+    },
+    {
+      "description": "KEYPLUG is a modular C++ backdoor with Windows and Linux variants. APT41 used it in a campaign against US state government networks.",
+      "meta": {
+        "date": "June 2021",
+        "operating-system": [
+          "Windows",
+          "Linux"
+        ],
+        "refs": [
+          "https://cloud.google.com/blog/topics/threat-intelligence/apt41-us-state-governments",
+          "https://attack.mitre.org/software/S1051/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/elf.keyplug",
+          "https://attack.mitre.org/campaigns/C0017/"
+        ],
+        "synonyms": [
+          "KEYPLUG.LINUX",
+          "ELFSHELF"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "6c575670-d14c-4c7f-9b9d-fd1b363e255d",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "2c4bfc14-3ea4-4ced-806a-fcac30b2a9d7",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "9c124874-042d-48cd-b72b-ccdc51ecbbd6",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "ba6dfa37-f401-4140-88b0-8938f2895e61",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        }
+      ],
+      "uuid": "f0c94e22-6f31-439f-8974-1ac3532743df",
+      "value": "KEYPLUG"
+    },
+    {
+      "description": "Kobalos is a backdoor for Linux, FreeBSD and Solaris systems. ESET identified it on high-performance computers and university servers.",
+      "meta": {
+        "date": "February 2021",
+        "operating-system": [
+          "Linux",
+          "FreeBSD",
+          "Solaris"
+        ],
+        "refs": [
+          "https://www.welivesecurity.com/2021/02/02/kobalos-complex-linux-threat-high-performance-computing-infrastructure/",
+          "https://attack.mitre.org/software/S0641/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/elf.kobalos"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "9abdda30-08e0-4ab1-9cf0-d447654c6de9",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "201d54ae-7fb0-4522-888c-758fa9019737",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        }
+      ],
+      "uuid": "d152b7cd-2868-4fac-8b90-9870efc2bc8d",
+      "value": "Kobalos"
+    },
+    {
+      "description": "Kwampirs is a Windows backdoor used by Orangeworm against healthcare and other organizations. Researchers found it on systems running software for medical imaging equipment.",
+      "meta": {
+        "date": "April 2018",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://www.security.com/threat-intelligence/orangeworm-targets-healthcare-us-europe-asia",
+          "https://attack.mitre.org/software/S0236/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.kwampirs"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "c2417bab-3189-4d4d-9d60-96de2cdaf0ab",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "2fc93875-eebb-41ff-a66e-84471c6cd5a3",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "d1e548b8-4793-11e8-8dea-6beff82cac0a",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "35d71626-4794-11e8-b74d-bbcbe48fee3c",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "51a88f8f-3bc9-44f2-81dc-9d306aa92245",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        }
+      ],
+      "uuid": "c69564ff-78ad-4027-b6fb-44f994bfaa4f",
+      "value": "Kwampirs"
+    },
+    {
+      "description": "LightNeuron is a backdoor for Microsoft Exchange servers. Turla used it against organizations involved in diplomacy and foreign affairs.",
+      "meta": {
+        "date": "2014",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://attack.mitre.org/software/S0395/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.lightneuron"
+        ],
+        "synonyms": [
+          "NETTRANS",
+          "XTRANS"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "6ba1d7ae-d60b-43e6-9f08-a8b787e9d9cb",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "96b0b8fa-79b6-4519-a794-f6f325f96fd7",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "fa80877c-f509-4daf-8b62-20aba1635f68",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        }
+      ],
+      "uuid": "ec860c01-6bd7-4293-8222-f40e74a29787",
+      "value": "LightNeuron"
+    },
+    {
+      "description": "LiteDuke is a Windows backdoor used by APT29 in 2014 and 2015. Researchers found it on systems also infected with MiniDuke.",
+      "meta": {
+        "date": "2014",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://www.welivesecurity.com/2019/10/17/operation-ghost-dukes-never-left/",
+          "https://attack.mitre.org/software/S0513/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.liteduke"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "95e2cbae-d82c-4f7b-b63c-16462015d35d",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "ae7352bd-86e9-455d-bdc3-0567886a8392",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "b2056ff0-00b9-482e-b11c-c771daa5f28a",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "8966ebc1-22ee-4459-bd70-0911796cf229",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        }
+      ],
+      "uuid": "60b2741b-4c8a-4367-bc25-38062c7a7d82",
+      "value": "LiteDuke"
+    },
+    {
+      "description": "LITTLELAMB.WOOLTEA is a backdoor used by UNC5325 during the Cutting Edge campaign. It helped maintain access to compromised Ivanti appliances.",
+      "meta": {
+        "date": "February 2024",
+        "refs": [
+          "https://cloud.google.com/blog/topics/threat-intelligence/investigating-ivanti-exploitation-persistence",
+          "https://attack.mitre.org/software/S1121/",
+          "https://attack.mitre.org/campaigns/C0029/"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "19256855-65e9-48f2-8b74-9f3d0a994428",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "ffb28c09-16a6-483a-817a-89c89751c9d4",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "4fdd2487-26c1-494e-8702-ec5abe9aa1d9",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "a32c7b2d-4f36-4e03-b1ca-787fdef017b1",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        }
+      ],
+      "uuid": "4b24317a-8e13-43b4-8c29-0a5816c777e2",
+      "value": "LITTLELAMB.WOOLTEA"
+    },
+    {
+      "description": "LODEINFO is a Windows backdoor associated with MirrorFace. Targets in Japan have included media, diplomatic and government organizations.",
+      "meta": {
+        "date": "2020",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://attack.mitre.org/software/S9020/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.lodeinfo"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "7908f855-5b5b-4d6a-acbc-af6b45ec27ad",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "9429e1b3-31fb-4e52-ad78-e3d377f10fcb",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "e992d874-604b-4a09-9c6c-0319d5be652a",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        }
+      ],
+      "uuid": "053293fd-e43b-4a7f-9a1b-6d79426b60f1",
+      "value": "LODEINFO"
+    },
+    {
+      "description": "LunarMail is a Turla backdoor for Windows workstations. It was deployed alongside the server-focused LunarWeb backdoor at a European foreign ministry.",
+      "meta": {
+        "date": "2020",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://www.welivesecurity.com/en/eset-research/moon-backdoors-lunar-landing-diplomatic-missions/",
+          "https://attack.mitre.org/software/S1142/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.lunarmail"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "a5789a26-2b7b-4b2d-a25f-31182468d4bb",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "2b489032-f4c5-4fe2-a4ac-d8223fff48b8",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "fa80877c-f509-4daf-8b62-20aba1635f68",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "fa0565ab-b79c-4fbb-a1c4-cdcb211d75b0",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "6490afef-d88e-4e2b-b9d9-a472508ca59d",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "delivered-by"
+        }
+      ],
+      "uuid": "6c1e31de-3444-42e4-a070-5a97d0a6c06f",
+      "value": "LunarMail"
+    },
+    {
+      "description": "LunarWeb is a Turla backdoor for Windows servers. ESET documented its use alongside LunarMail at a European foreign ministry.",
+      "meta": {
+        "date": "2020",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://www.welivesecurity.com/en/eset-research/moon-backdoors-lunar-landing-diplomatic-missions/",
+          "https://attack.mitre.org/software/S1141/"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "e1284931-3f85-4262-a641-9ae8bb0576a0",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "fa80877c-f509-4daf-8b62-20aba1635f68",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "6c1e31de-3444-42e4-a070-5a97d0a6c06f",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "6490afef-d88e-4e2b-b9d9-a472508ca59d",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "delivered-by"
+        }
+      ],
+      "uuid": "fa0565ab-b79c-4fbb-a1c4-cdcb211d75b0",
+      "value": "LunarWeb"
+    },
+    {
+      "description": "Mango is a successor to the Solar backdoor. OilRig used it against Israeli organizations in the Juicy Mix campaign.",
+      "meta": {
+        "date": "2022",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://www.welivesecurity.com/en/eset-research/oilrigs-outer-space-juicy-mix-same-ol-rig-new-drill-pipes/",
+          "https://attack.mitre.org/software/S1169/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.mango",
+          "https://attack.mitre.org/campaigns/C0044/"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "c5ec3344-e156-4b41-accb-274362e5dae8",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "e3be5820-5cf9-4455-9b46-c88e7fbebd85",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "42be2a84-5a5c-4c6d-9864-3f09d75bb0ba",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "7ab2f1a1-26af-4204-ad84-d640fde391da",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "82900f9f-3663-4411-9fb9-680862444071",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "preceded-by"
+        }
+      ],
+      "uuid": "59cb58ff-33c6-4558-82d1-53d99b474ee4",
+      "value": "Mango"
+    },
+    {
+      "description": "MiniBike is a C++ backdoor used by UNC1549, also known as NIMBUS MANTICORE, for espionage and data theft.",
+      "meta": {
+        "date": "2022",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://cloud.google.com/blog/topics/threat-intelligence/analysis-of-unc1549-ttps-targeting-aerospace-defense",
+          "https://attack.mitre.org/software/S9059/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.minibike"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "1cf09c8f-32e1-404c-bb1e-4ac9ee7c5191",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "6ac94abf-1fc0-459d-8ffd-81cdd12b7a31",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "a2a7d49f-f517-4eeb-9ec8-b9b74e3fe756",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        }
+      ],
+      "uuid": "6882e826-10bf-4588-bfd1-910dabe5239b",
+      "value": "MiniBike"
+    },
+    {
+      "description": "MiniBus is an updated version of the MiniBike backdoor. Researchers linked it to UNC1549 and traced its use to August 2023.",
+      "meta": {
+        "date": "August 2023",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://cloud.google.com/blog/topics/threat-intelligence/analysis-of-unc1549-ttps-targeting-aerospace-defense",
+          "https://attack.mitre.org/software/S9060/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.minibus"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "8b325e28-6ea1-4094-929b-966d5db4ee4c",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "eac92334-6af5-4d19-80b6-80abe5580afb",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "a2a7d49f-f517-4eeb-9ec8-b9b74e3fe756",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "6882e826-10bf-4588-bfd1-910dabe5239b",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "preceded-by"
+        }
+      ],
+      "uuid": "2824a75b-704a-44d4-9ee4-4d85b25bc9e7",
+      "value": "MiniBus"
+    },
+    {
+      "description": "MiniDuke is a family of Windows backdoors and downloaders used by APT29. ESET documented its continued use during Operation Ghost.",
+      "meta": {
+        "date": "2010",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://www.welivesecurity.com/2019/10/17/operation-ghost-dukes-never-left/",
+          "https://attack.mitre.org/software/S0051/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.miniduke",
+          "https://attack.mitre.org/campaigns/C0023/"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "5e7ef1dc-7fb6-4913-ac75-e06113b59e0c",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "3d164ab8-58a5-433c-bbc9-b81a869ac8c8",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "b2056ff0-00b9-482e-b11c-c771daa5f28a",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "7854c1a0-f06c-4876-98a4-4bbd34751b05",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "60b2741b-4c8a-4367-bc25-38062c7a7d82",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        }
+      ],
+      "uuid": "8966ebc1-22ee-4459-bd70-0911796cf229",
+      "value": "MiniDuke"
+    },
+    {
+      "description": "MOPSLED is a modular backdoor associated with APT41 and UNC3886. Mandiant documented a Linux variant in its investigation of UNC3886.",
+      "meta": {
+        "date": "June 2024",
+        "operating-system": [
+          "Linux"
+        ],
+        "refs": [
+          "https://cloud.google.com/blog/topics/threat-intelligence/uncovering-unc3886-espionage-operations",
+          "https://attack.mitre.org/software/S1221/"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "bfcb4a75-b6f0-489b-b506-836bfba3d70e",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "8c08dbe7-3ed0-4d7d-b315-22d8774a5bd9",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "9c124874-042d-48cd-b72b-ccdc51ecbbd6",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        }
+      ],
+      "uuid": "da977aaa-e243-49a5-ba99-14d8e426766e",
+      "value": "MOPSLED"
+    },
+    {
+      "description": "NICECURL is a VBScript backdoor associated with APT42. Mandiant documented its use alongside TAMECAT in reporting on the group’s espionage operations.",
+      "meta": {
+        "date": "2024",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://cloud.google.com/blog/topics/threat-intelligence/untangling-iran-apt42-operations",
+          "https://attack.mitre.org/software/S1192/"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "0659f55c-3b68-4e5d-8071-12ded6684731",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "35f887ad-6709-4d0b-8e9c-6b3fa09c783f",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "571f8598-c4b5-4745-8615-304e2e676d6c",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        }
+      ],
+      "uuid": "1ce4c038-e6d3-4954-8fc9-38b62345d3c3",
+      "value": "NICECURL"
+    },
+    {
+      "description": "PipeMon is a modular Windows backdoor that the Winnti Group used against video game developers in South Korea and Taiwan.",
+      "meta": {
+        "date": "February 2020",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://www.welivesecurity.com/2020/05/21/no-game-over-winnti-group/",
+          "https://attack.mitre.org/software/S0501/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.pipemon"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "8393dac0-0583-456a-9372-fd81691bca20",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "34c0b51a-7139-44ab-b09a-cef646e66ba0",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "c5947e1c-1cbc-434c-94b8-27c7e3be0fff",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        }
+      ],
+      "uuid": "8acb75e2-791c-4029-85ee-3ee245a2f8c0",
+      "value": "PipeMon"
+    },
+    {
+      "description": "PITSTOP is a backdoor used on Ivanti Connect Secure VPN appliances during the Cutting Edge campaign.",
+      "meta": {
+        "date": "February 2024",
+        "refs": [
+          "https://cloud.google.com/blog/topics/threat-intelligence/investigating-ivanti-exploitation-persistence",
+          "https://attack.mitre.org/software/S1123/",
+          "https://attack.mitre.org/campaigns/C0029/"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "d79b1800-3b5d-4a4f-8863-8251eca793e2",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "ffb28c09-16a6-483a-817a-89c89751c9d4",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "4fdd2487-26c1-494e-8702-ec5abe9aa1d9",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "4b24317a-8e13-43b4-8c29-0a5816c777e2",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        }
+      ],
+      "uuid": "a32c7b2d-4f36-4e03-b1ca-787fdef017b1",
+      "value": "PITSTOP"
+    },
+    {
+      "description": "PlugX is a modular Windows remote access trojan used as a backdoor by multiple espionage groups, including Mustang Panda and APT41.",
+      "meta": {
+        "date": "2008",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://unit42.paloaltonetworks.com/plugx-variants-in-usbs/",
+          "https://attack.mitre.org/software/S0013/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.plugx",
+          "https://attack.mitre.org/campaigns/C0047/"
+        ],
+        "synonyms": [
+          "Korplug",
+          "Kaba",
+          "Sogu",
+          "Thoper",
+          "TVT",
+          "DestroyRAT",
+          "TIGERPLUG"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "64fa0de0-6240-41f4-8638-f4ca7ed528fd",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "036bd099-fe80-46c2-9c4c-e5c6df8dcdee",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "f4b159ea-97e5-483b-854b-c48a78d562aa",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "78bf726c-a9e6-11e8-9e43-77249a2f7339",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "9c124874-042d-48cd-b72b-ccdc51ecbbd6",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "834e0acd-d92a-4e38-bb14-dc4159d7cb32",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "d144c83e-2302-4947-9e24-856fbf7949ae",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "276671b5-5425-48db-ad65-c8c2564a969b",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "663f8ef9-4c50-499a-b765-f377d23c1070",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        }
+      ],
+      "uuid": "254bdb1b-f03e-4636-896b-27a5c1fc9fa0",
+      "value": "PlugX"
+    },
+    {
+      "description": "POSHSPY is a secondary backdoor used by APT29 on Windows systems. Researchers assessed that it provided backup access to previously compromised systems.",
+      "meta": {
+        "date": "2015",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://attack.mitre.org/software/S0150/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/ps1.poshspy"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "5e595477-2e78-4ce7-ae42-e0b059b17808",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "4df1b257-c242-46b0-b120-591430066b6f",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "b2056ff0-00b9-482e-b11c-c771daa5f28a",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        }
+      ],
+      "uuid": "1ed9e839-4c2e-49d5-b138-7f658f61d89b",
+      "value": "POSHSPY"
+    },
+    {
+      "description": "PowerDuke is a Windows backdoor associated with APT29 email campaigns in 2016. Researchers observed it in attacks involving Word and Excel documents.",
+      "meta": {
+        "date": "2016",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://attack.mitre.org/software/S0139/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.powerduke"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "00c3bfcb-99bd-4767-8c03-b08f585f5c8a",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "c79f5876-e3b9-417a-8eaf-8f1b01a0fecd",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "b2056ff0-00b9-482e-b11c-c771daa5f28a",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        }
+      ],
+      "uuid": "4acbe776-dd3b-4faf-9d81-4c5b5d48a1f3",
+      "value": "PowerDuke"
+    },
+    {
+      "description": "PowerExchange is a PowerShell backdoor used by OilRig against government organizations in the Middle East.",
+      "meta": {
+        "date": "2023",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://attack.mitre.org/software/S1173/"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "2c9d23e7-bfd6-4e23-a512-aee3bc1474f4",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "42be2a84-5a5c-4c6d-9864-3f09d75bb0ba",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        }
+      ],
+      "uuid": "ac14aae2-23af-454f-9492-5c3427a0c31f",
+      "value": "PowerExchange"
+    },
+    {
+      "description": "POWERSTATS is a PowerShell backdoor used by MuddyWater in campaigns against organizations in the Middle East.",
+      "meta": {
+        "date": "2017",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://unit42.paloaltonetworks.com/unit42-muddying-the-water-targeted-attacks-in-the-middle-east/",
+          "https://attack.mitre.org/software/S0223/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/ps1.powerstats"
+        ],
+        "synonyms": [
+          "Powermud"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "e8545794-b98c-492b-a5b3-4b5a02682e37",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "b81d91b5-23a4-4f86-aea9-3f212169fce9",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "a29af069-03c3-4534-b78b-7d1a77ea085b",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        }
+      ],
+      "uuid": "d8cb5e23-da21-46d6-8fb3-77da0efff686",
+      "value": "POWERSTATS"
+    },
+    {
+      "description": "QUIETCANARY is a .NET backdoor used for data collection and theft. Researchers observed it in a 2022 campaign that also used KOPILUWAK.",
+      "meta": {
+        "date": "September 2022",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://cloud.google.com/blog/topics/threat-intelligence/turla-galaxy-opportunity",
+          "https://attack.mitre.org/software/S1076/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.quietcanary",
+          "https://attack.mitre.org/campaigns/C0026/"
+        ],
+        "synonyms": [
+          "Tunnus",
+          "Kapushka"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "93289ecf-4d15-4d6b-a9c3-4ab27e145ef4",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "2577fb8d-1511-49f7-9b62-7816137190c8",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "fa80877c-f509-4daf-8b62-20aba1635f68",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "c89fa3ff-4773-4daf-8aec-d8f43f10116e",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "09fcc02f-f9d4-43fa-8609-5e5e186b7103",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "520d2484-8c99-11ee-b9d1-0242ac120002",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        }
+      ],
+      "uuid": "66764bb9-9792-49a6-8afa-9b68dfd40bd8",
+      "value": "QUIETCANARY"
+    },
+    {
+      "description": "QUIETEXIT is a backdoor based on Dropbear SSH. APT29 used it on network appliances in espionage operations.",
+      "meta": {
+        "date": "2021",
+        "refs": [
+          "https://attack.mitre.org/software/S1084/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/elf.quietexit"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "4816d361-f82b-4a18-aa05-b215e7cf9200",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "6a5ab9ca-944c-4187-bdef-308516745d18",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "b2056ff0-00b9-482e-b11c-c771daa5f28a",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        }
+      ],
+      "uuid": "abff1a1a-afa2-40c4-9407-c59552c73350",
+      "value": "QUIETEXIT"
+    },
+    {
+      "description": "RDAT is a Windows backdoor associated with OilRig. Investigators first identified it in attacks on telecommunications companies in 2017.",
+      "meta": {
+        "date": "2017",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://attack.mitre.org/software/S0495/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.rdat"
+        ],
+        "synonyms": [
+          "GREYSTUFF"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "4b346d12-7f91-48d2-8f06-b26ffa0d825b",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "69798a1e-1caf-4bc8-b4af-6508d8a26717",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "d357a6ff-00e5-4fcc-8b9e-4a9d98a736e7",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "42be2a84-5a5c-4c6d-9864-3f09d75bb0ba",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        }
+      ],
+      "uuid": "cd990358-7da6-4d92-99ff-c384bbb3bbf5",
+      "value": "RDAT"
+    },
+    {
+      "description": "RGDoor is a C++ backdoor for Microsoft Internet Information Services. OilRig used it on web servers at government organizations in the Middle East.",
+      "meta": {
+        "date": "2018",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://unit42.paloaltonetworks.com/unit42-oilrig-uses-rgdoor-iis-backdoor-targets-middle-east/",
+          "https://attack.mitre.org/software/S0258/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.rgdoor"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "b9eec47e-98f4-4b3c-b574-3fa8a87ebe05",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "daddd1dc-c415-4970-89ee-526ee8de2ec1",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "42be2a84-5a5c-4c6d-9864-3f09d75bb0ba",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        }
+      ],
+      "uuid": "6ff9ef54-3a3c-4bc4-b1d8-bb3360ee50ce",
+      "value": "RGDoor"
+    },
+    {
+      "description": "RIFLESPINE is a cross-platform backdoor used by UNC3886. Mandiant documented its use of Google Drive to exchange files.",
+      "meta": {
+        "date": "June 2024",
+        "operating-system": [
+          "Linux"
+        ],
+        "refs": [
+          "https://cloud.google.com/blog/topics/threat-intelligence/uncovering-unc3886-espionage-operations",
+          "https://attack.mitre.org/software/S1222/"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "d0270367-37fc-471e-9206-483582c5f47d",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "8c08dbe7-3ed0-4d7d-b315-22d8774a5bd9",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        }
+      ],
+      "uuid": "a521d208-8d9f-42c1-b16d-d642eab186f8",
+      "value": "RIFLESPINE"
+    },
+    {
+      "description": "RotaJakiro is a modular backdoor for 64-bit Linux systems. ATT&CK associates the family with APT32.",
+      "meta": {
+        "date": "2018",
+        "operating-system": [
+          "Linux"
+        ],
+        "refs": [
+          "https://attack.mitre.org/software/S1078/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/elf.rotajakiro"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "08e844a8-371f-4fe3-9d1f-e056e64a7fde",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "66fb7b48-60f2-44fc-9cbe-f70e776d058b",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "aa29ae56-e54b-47a2-ad16-d3ab0242d5d7",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        }
+      ],
+      "uuid": "7d6c4983-c281-402a-9afd-26e333e7cbdc",
+      "value": "RotaJakiro"
+    },
+    {
+      "description": "Sardonic is a modular Windows backdoor used by FIN8. Researchers identified it in a 2021 attack on a US financial institution.",
+      "meta": {
+        "date": "August 2021",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://symantec-enterprise-blogs.security.com/blogs/threat-intelligence/syssphinx-fin8-backdoor",
+          "https://attack.mitre.org/software/S1085/"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "0c52f5bc-557d-4083-bd27-66d7cdb794bb",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "a78ae9fe-71cd-4563-9213-7b6260bd9a73",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        }
+      ],
+      "uuid": "247e37b2-5a99-442f-ad7e-ea0f97a24951",
+      "value": "Sardonic"
+    },
+    {
+      "description": "SDBbot is a Windows backdoor that TA505 used in campaigns starting in 2019. It includes separate installer and loader components.",
+      "meta": {
+        "date": "2019",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://attack.mitre.org/software/S0461/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.sdbbot"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "92b03a94-7147-4952-9d5a-b4d24da7487c",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "48bbf0b7-d8c3-4ddb-8498-cf8e72b210d8",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "03c80674-35f8-4fe0-be2b-226ed0fcd69f",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "9d36db93-7d60-4da6-a611-1a32e02a054f",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        }
+      ],
+      "uuid": "eafb42c8-f20c-431e-91b2-57986230ac75",
+      "value": "SDBbot"
+    },
+    {
+      "description": "APT29 used SeaDuke as a secondary Windows backdoor on systems already compromised with CozyCar.",
+      "meta": {
+        "date": "2014",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://attack.mitre.org/software/S0053/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.seadaddy"
+        ],
+        "synonyms": [
+          "SeaDaddy",
+          "SeaDesk"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "67e6d66b-1b82-4699-b47a-e2efb6268d14",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "1d07212e-6292-40a4-a5e9-30aef83b6207",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "3449215f-2650-48bb-a4fb-6549654cbccc",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "b2056ff0-00b9-482e-b11c-c771daa5f28a",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "9640b956-c5ed-4fc5-914e-43b7ca2e591d",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        }
+      ],
+      "uuid": "b7c6d321-0af7-46b3-857f-f0e7e1bf3ab9",
+      "value": "SeaDuke"
+    },
+    {
+      "description": "ShadowPad is a modular Windows backdoor identified in a supply chain compromise of NetSarang software. Researchers have since documented its use by several espionage groups.",
+      "meta": {
+        "date": "July 2017",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://securelist.com/shadowpad-in-corporate-networks/81432/",
+          "https://attack.mitre.org/software/S0596/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.shadowpad",
+          "https://attack.mitre.org/campaigns/C0043/",
+          "https://attack.mitre.org/campaigns/C0047/"
+        ],
+        "synonyms": [
+          "POISONPLUG.SHADOW",
+          "XShellGhost"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "ec9e00dd-0313-4d5b-8105-c20aa47abffc",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "e089e945-a523-4d11-a135-396f9b6c1dc7",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "2448a4e1-46e3-4c42-9fd1-f51f8ede58c1",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "9c124874-042d-48cd-b72b-ccdc51ecbbd6",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "78bf726c-a9e6-11e8-9e43-77249a2f7339",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "986fcc3f-5f36-4975-bf5f-c42524466bbd",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "0ab7c8de-fc23-4793-99aa-7ee336199e26",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "39150b30-61af-4d9c-9682-1595e145f3c1",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "4b7f9839-4822-4c19-8a1f-70bb61ba97e1",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "276671b5-5425-48db-ad65-c8c2564a969b",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        }
+      ],
+      "uuid": "1d3b3d7c-b497-47c6-a171-9c667e3cccc1",
+      "value": "ShadowPad"
+    },
+    {
+      "description": "SideTwist is a Windows backdoor written in C. OilRig has used it since at least 2021.",
+      "meta": {
+        "date": "2021",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://attack.mitre.org/software/S0610/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.sidetwist"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "df4cd566-ff2f-4d08-976d-8c86e95782de",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "3275503c-1f0a-4f6c-b13b-ec4ca2b29786",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "42be2a84-5a5c-4c6d-9864-3f09d75bb0ba",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        }
+      ],
+      "uuid": "5cf0f6db-b7ed-4624-bbfa-b0a69c9a0098",
+      "value": "SideTwist"
+    },
+    {
+      "description": "Small Sieve is a Python backdoor that MuddyWater used on Windows systems. Researchers also track it as GRAMDOOR.",
+      "meta": {
+        "date": "January 2022",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://attack.mitre.org/software/S1035/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.gramdoor"
+        ],
+        "synonyms": [
+          "GRAMDOOR"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "ff41b9b6-4c1d-407b-a7e2-835109c8dbc5",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "0dfa69cc-cc70-4944-af42-7e1f923e6b6b",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "a29af069-03c3-4534-b78b-7d1a77ea085b",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        }
+      ],
+      "uuid": "fa7553fe-da53-4809-9868-68bedceba756",
+      "value": "Small Sieve"
+    },
+    {
+      "description": "Solar is a .NET backdoor that OilRig used in the Outer Space campaign. It is the predecessor of Mango.",
+      "meta": {
+        "date": "2021",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://www.welivesecurity.com/en/eset-research/oilrigs-outer-space-juicy-mix-same-ol-rig-new-drill-pipes/",
+          "https://attack.mitre.org/software/S1166/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.solar",
+          "https://attack.mitre.org/campaigns/C0042/"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "b921a2fa-09fe-46b8-bd3c-8118781bf1f8",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "1a11c0a9-8ab8-4e98-a7e6-e575eba33c93",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "42be2a84-5a5c-4c6d-9864-3f09d75bb0ba",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "a1f5df89-ec82-45ef-b229-4ca6a407dc4f",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        }
+      ],
+      "uuid": "82900f9f-3663-4411-9fb9-680862444071",
+      "value": "Solar"
+    },
+    {
+      "description": "SPAWNCHIMERA combines capabilities from several members of the SPAWN malware family, including SPAWNSNAIL, SPAWNANT and SPAWNMOLE. Investigators linked it to UNC5221 activity on Ivanti appliances.",
+      "meta": {
+        "date": "April 2024",
+        "operating-system": [
+          "Linux"
+        ],
+        "refs": [
+          "https://blogs.jpcert.or.jp/en/2025/02/spawnchimera.html",
+          "https://cloud.google.com/blog/topics/threat-intelligence/china-nexus-exploiting-critical-ivanti-vulnerability",
+          "https://attack.mitre.org/software/S9024/"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "d1974f35-0e06-478e-bc74-7530545d814b",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "f288f686-b5b3-4c86-9960-5f8fb18709a3",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "de390f3e-c0d1-4c70-b121-a7a98f7326aa",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "e6cf28a6-94a9-4aab-b919-ad2f6a7e3b87",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "6c89c51f-1b97-4966-abc1-9cf526bb2892",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        }
+      ],
+      "uuid": "be24c912-7528-473f-8543-28231683c68a",
+      "value": "SPAWNCHIMERA"
+    },
+    {
+      "description": "STARWHALE is a Windows script backdoor associated with MuddyWater. Researchers also identified a Go version with similar capabilities.",
+      "meta": {
+        "date": "2022",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://attack.mitre.org/software/S1037/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/vbs.starwhale"
+        ],
+        "synonyms": [
+          "CANOPY",
+          "SloughRAT"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "e355fc84-6f3c-4888-8e0a-d7fa9c378532",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "27c70673-d40e-46a2-8f47-13cc5738ff36",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "a29af069-03c3-4534-b78b-7d1a77ea085b",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        }
+      ],
+      "uuid": "05619917-5f51-4271-a4f4-e22b73a6825b",
+      "value": "STARWHALE"
+    },
+    {
+      "description": "SysUpdate is a C++ backdoor used by APT27. Researchers have identified versions for both Windows and Linux.",
+      "meta": {
+        "date": "2020",
+        "operating-system": [
+          "Windows",
+          "Linux"
+        ],
+        "refs": [
+          "https://www.trendmicro.com/en_us/research/21/d/iron-tiger-apt-updates-toolkit-with-evolved-sysupdate-malware-va.html",
+          "https://attack.mitre.org/software/S0663/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.hyperssl",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/elf.hyperssl"
+        ],
+        "synonyms": [
+          "HyperSSL",
+          "Soldier",
+          "FOCUSFJORD"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "c009560a-f097-45a3-8f9f-78ec1440a783",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "84f43641-77bc-4dcb-a104-150e8574da22",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "263aaef5-9758-49f1-aff1-9a509f545bb3",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "834e0acd-d92a-4e38-bb14-dc4159d7cb32",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        }
+      ],
+      "uuid": "f8891984-eaa5-484a-9bf1-b011300e6b75",
+      "value": "SysUpdate"
+    },
+    {
+      "description": "TAMECAT is a PowerShell backdoor used by APT42 in targeted email campaigns. Mandiant documented it in an investigation of the group’s espionage operations.",
+      "meta": {
+        "date": "2024",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://cloud.google.com/blog/topics/threat-intelligence/untangling-iran-apt42-operations",
+          "https://attack.mitre.org/software/S1193/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/vbs.tamecat"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "12fdf05a-4bd1-4f45-9cde-d3af35f82db1",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "2540aebc-63b7-41b7-ac28-593cd15a4d9b",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "35f887ad-6709-4d0b-8e9c-6b3fa09c783f",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "1ce4c038-e6d3-4954-8fc9-38b62345d3c3",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        }
+      ],
+      "uuid": "571f8598-c4b5-4745-8615-304e2e676d6c",
+      "value": "TAMECAT"
+    },
+    {
+      "description": "THINCRUST is a Python backdoor that UNC3886 deployed on FortiAnalyzer and FortiManager appliances.",
+      "meta": {
+        "date": "2022",
+        "refs": [
+          "https://cloud.google.com/blog/topics/threat-intelligence/fortinet-malware-ecosystem",
+          "https://attack.mitre.org/software/S1223/"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "351b63d3-7b2c-4ede-b3fe-ff291527b397",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "8c08dbe7-3ed0-4d7d-b315-22d8774a5bd9",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "95ee6361-8433-4ff8-b6c9-1ed929d7221e",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        }
+      ],
+      "uuid": "3c4160b4-1b33-4670-9b31-e1a4ad8a03db",
+      "value": "THINCRUST"
+    },
+    {
+      "description": "ThreatNeedle is a backdoor in the Manuscrypt family. Lazarus Group used it in attacks against cryptocurrency, defense and mobile gaming organizations.",
+      "meta": {
+        "date": "2019",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://attack.mitre.org/software/S0665/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.dratzarus"
+        ],
+        "synonyms": [
+          "DRATzarus",
+          "ThreatNeedleTea"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "16040b1c-ed28-4850-9d8f-bb8b81c42092",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "1ff3afab-8b3f-4b9c-90c7-61062d2dfe0b",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "68391641-859f-4a9a-9a1e-3e5cf71ec376",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        }
+      ],
+      "uuid": "e7099a08-17c5-4f66-ba03-66c98f793bdd",
+      "value": "ThreatNeedle"
+    },
+    {
+      "description": "TinyTurla is a Windows backdoor used by Turla against targets in the United States, Germany and Afghanistan.",
+      "meta": {
+        "date": "2020",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://attack.mitre.org/software/S0668/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.tiny_turla"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "2a7c1bb7-cd12-456e-810d-ab3bf8457bab",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "e1fa6d45-4ac9-4ace-98a9-e21947f0e497",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "fa80877c-f509-4daf-8b62-20aba1635f68",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "d4f79102-859c-4881-8719-3e622bb97515",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        }
+      ],
+      "uuid": "9e9c12be-919f-4fd2-bd8d-6e9d403510f9",
+      "value": "TinyTurla"
+    },
+    {
+      "description": "Cisco Talos identified TinyTurla-NG in a Turla campaign against a Polish non-governmental organization. It serves a similar purpose to the earlier TinyTurla backdoor.",
+      "meta": {
+        "date": "December 2023",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://blog.talosintelligence.com/tinyturla-next-generation/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.tinyturla_ng"
+        ],
+        "synonyms": [
+          "TinyTurla Next Generation",
+          "TTNG"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "1b560d5a-1335-4a28-b50f-1d0a7bbbbf80",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "fa80877c-f509-4daf-8b62-20aba1635f68",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "9e9c12be-919f-4fd2-bd8d-6e9d403510f9",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        }
+      ],
+      "uuid": "d4f79102-859c-4881-8719-3e622bb97515",
+      "value": "TinyTurla-NG"
+    },
+    {
+      "description": "Turian is a Windows and Linux backdoor used by BackdoorDiplomacy. Targets included foreign ministries, telecommunications companies and charities across several continents.",
+      "meta": {
+        "date": "2021",
+        "operating-system": [
+          "Windows",
+          "Linux"
+        ],
+        "refs": [
+          "https://www.welivesecurity.com/2021/06/10/backdoordiplomacy-upgrading-quarian-turian/",
+          "https://attack.mitre.org/software/S0647/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.turian"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "350f12cf-fd3b-4dad-b323-14b943090df4",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "69585b58-ec98-4a70-b61d-288d5a7ca7c3",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "6472be4d-c186-4c86-b3b7-7dc1b4d3a3d8",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        }
+      ],
+      "uuid": "e150b917-6e75-4259-ba2a-8209fc8fd052",
+      "value": "Turian"
+    },
+    {
+      "description": "VIRTUALPIE is a Python backdoor found on VMware ESXi servers compromised by UNC3886.",
+      "meta": {
+        "date": "2022",
+        "operating-system": [
+          "ESXi"
+        ],
+        "refs": [
+          "https://cloud.google.com/blog/topics/threat-intelligence/uncovering-unc3886-espionage-operations",
+          "https://attack.mitre.org/software/S1218/"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "7cc63f0f-f24f-4cda-9e9f-61bde1d52297",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "8c08dbe7-3ed0-4d7d-b315-22d8774a5bd9",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        }
+      ],
+      "uuid": "72a9193e-febd-4ed5-91da-4c3367e068b1",
+      "value": "VIRTUALPIE"
+    },
+    {
+      "description": "VIRTUALPITA is a backdoor with versions for VMware ESXi and Linux-based vCenter appliances. Researchers documented its use by UNC3886.",
+      "meta": {
+        "date": "2022",
+        "operating-system": [
+          "ESXi",
+          "Linux"
+        ],
+        "refs": [
+          "https://cloud.google.com/blog/topics/threat-intelligence/uncovering-unc3886-espionage-operations",
+          "https://attack.mitre.org/software/S1217/"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "df0b59fe-0193-49ea-84e1-9207139c716c",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "8c08dbe7-3ed0-4d7d-b315-22d8774a5bd9",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        }
+      ],
+      "uuid": "800835e2-9278-4899-a9c6-04bf3a26ccba",
+      "value": "VIRTUALPITA"
+    },
+    {
+      "description": "Volgmer is a Windows backdoor linked to Lazarus Group. Its targets have included government, finance, automotive and media organizations.",
+      "meta": {
+        "date": "2013",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://attack.mitre.org/software/S0180/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.volgmer"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "495b6cdb-7b5a-4fbc-8d33-e7ef68806d08",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "bbfd4fb4-3e5a-43bf-b4bb-eaf5ef4fb25f",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "0a52e73b-d7e9-45ae-9bda-46568f753931",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "68391641-859f-4a9a-9a1e-3e5cf71ec376",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        }
+      ],
+      "uuid": "f3808c2a-cef3-4b35-add8-1a36d059376b",
+      "value": "Volgmer"
+    },
+    {
+      "description": "WellMail is a Go backdoor documented alongside WellMess in APT29 attacks on organizations researching COVID-19 vaccines. The UK NCSC analyzed a Linux sample.",
+      "meta": {
+        "date": "July 2020",
+        "operating-system": [
+          "Linux"
+        ],
+        "refs": [
+          "https://www.ncsc.gov.uk/files/Advisory-APT29-targets-COVID-19-vaccine-development-V1-1.pdf",
+          "https://attack.mitre.org/software/S0515/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/elf.wellmail"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "959f3b19-2dc8-48d5-8942-c66813a5101a",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "93ffafbd-a8af-4164-b3ab-9b21e6d09232",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "59266c02-e3c8-47a6-b00c-bbb50c8975e9",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "b2056ff0-00b9-482e-b11c-c771daa5f28a",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "e0e79fab-0f1d-4fc2-b424-208cb019a9cd",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        }
+      ],
+      "uuid": "75038cd0-8cca-406f-8f12-6c2fd7cfa648",
+      "value": "WellMail"
+    },
+    {
+      "description": "WhiskerSpy is a Windows backdoor that Earth Kitsune distributed through a compromised website in late 2022.",
+      "meta": {
+        "date": "2022",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://www.trendmicro.com/en_us/research/23/b/earth-kitsune-delivers-new-whiskerspy-backdoor.html",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.whiskerspy"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "821b2c61-31b0-41f5-b604-e58678bf287b",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "a9f29636-26e4-42f0-95d1-7a49dd6f0a79",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        }
+      ],
+      "uuid": "715dad71-f834-4217-8f69-0f8e19188c70",
+      "value": "WhiskerSpy"
+    },
+    {
+      "description": "ZxShell, also known as Sensocode, is a Windows remote administration tool used as a backdoor by several espionage groups, including APT41 and APT27.",
+      "meta": {
+        "date": "2004",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://attack.mitre.org/software/S0412/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.zxshell"
+        ],
+        "synonyms": [
+          "Sensocode"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "cfc75b0d-e579-40ae-ad07-a1ce00d49a6c",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "23920e3b-246a-4172-bf9b-5e9f90510a15",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "5b9dc67e-bae4-44f3-b58d-6d842a744104",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "9c124874-042d-48cd-b72b-ccdc51ecbbd6",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "834e0acd-d92a-4e38-bb14-dc4159d7cb32",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "a0cb9370-e39b-44d5-9f50-ef78e412b973",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        }
+      ],
+      "uuid": "3fa7e215-dc33-48d4-a88a-20eb2aba4a56",
+      "value": "ZxShell"
     }
   ],
-  "version": 21
+  "version": 22
 }
