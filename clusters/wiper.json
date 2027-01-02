@@ -27,37 +27,106 @@
       "value": "KnotWipe"
     },
     {
-      "description": "ZeroLot is a destructive wiper family reported to zero-fill files and free space to complicate forensic and recovery efforts.",
+      "description": "Sandworm used ZeroLot against Ukrainian organizations, including energy companies. It overwrites and deletes files and destroys disk partition information on Windows systems.",
       "meta": {
+        "first-seen": "2024-12",
         "operating-system": [
-          "Windows",
-          "Linux"
+          "Windows"
+        ],
+        "refs": [
+          "https://web-assets.esetstatic.com/blog/en/papers/threat-reports/eset-apt-activity-report-q4-2024-q1-2025.pdf",
+          "https://web-assets.esetstatic.com/blog/en/papers/threat-reports/eset-apt-activity-report-q2-2025-q3-2025.pdf"
+        ],
+        "type": [
+          "Wiper"
+        ],
+        "wiping-technique": [
+          "File overwrite",
+          "File deletion",
+          "Disk partition table destruction"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "f512de42-f76b-40d2-9923-59e7dbdfec35",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "d45a3d09-b3cf-48f4-9f0f-f521ee5cb05c",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "0af0ca99-357d-4ba1-805f-674fdfb7bef9",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "551365e5-eead-4d07-be55-d4f63055d3b2",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        }
+      ],
+      "uuid": "d2952962-eb0c-4ccd-87b5-713f86dc5b7d",
+      "value": "ZeroLot"
+    },
+    {
+      "description": "DoubleZero is a Windows wiper used against Ukrainian organizations. Microsoft tracks it as FiberLake.",
+      "meta": {
+        "first-seen": "2022-03",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://www.microsoft.com/en-us/msrc/blog/2022/02/analysis-resources-cyber-threat-activity-ukraine/",
+          "https://www.splunk.com/en_us/blog/security/threat-update-doublezero-destructor.html",
+          "https://www.welivesecurity.com/2023/02/24/year-wiper-attacks-ukraine/",
+          "https://www.welivesecurity.com/en/eset-research/dynowiper-update-technical-analysis-attribution/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.doublezero"
+        ],
+        "synonyms": [
+          "FiberLake"
         ],
         "type": [
           "Wiper"
         ],
         "wiping-technique": [
           "Zero-fill overwrite",
-          "Free-space wiping"
+          "Registry hive deletion"
         ]
       },
-      "uuid": "d2952962-eb0c-4ccd-87b5-713f86dc5b7d",
-      "value": "ZeroLot"
-    },
-    {
-      "description": "DoubleZero is a destructive wiper family reported to conduct multi-pass overwrites and force system instability prior to reboot.",
-      "meta": {
-        "operating-system": [
-          "Windows"
-        ],
-        "type": [
-          "Wiper"
-        ],
-        "wiping-technique": [
-          "Multi-pass overwrite",
-          "Service and recovery disablement"
-        ]
-      },
+      "related": [
+        {
+          "dest-uuid": "7b4234ff-a7c2-4991-b4bf-6e13c57103cd",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "f512de42-f76b-40d2-9923-59e7dbdfec35",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "d45a3d09-b3cf-48f4-9f0f-f521ee5cb05c",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        }
+      ],
       "uuid": "b70567b3-b56b-4679-b95d-5b4b81067847",
       "value": "DoubleZero"
     },
@@ -80,43 +149,81 @@
       "value": "CoreKill"
     },
     {
-      "description": "Occultus is a destructive wiper family reported to stage delayed execution before erasing endpoint and server file stores.",
+      "description": "Occultus is the internal name of a NikoWiper variant that ESET identified in a Windows installer submitted from Ukraine. It uses Microsoft Sysinternals SDelete to erase files.",
       "meta": {
         "operating-system": [
-          "Linux",
           "Windows"
+        ],
+        "refs": [
+          "https://web-assets.esetstatic.com/blog/en/papers/threat-reports/eset-apt-activity-report-q4-2025-q1-2026.pdf",
+          "https://attack.mitre.org/software/S0195/"
         ],
         "type": [
           "Wiper"
         ],
         "wiping-technique": [
-          "Timed wipe trigger",
-          "Directory tree traversal and overwrite"
+          "Secure file deletion"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "d8d19e33-94fd-4aa3-b94a-08ee801a2153",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "d45a3d09-b3cf-48f4-9f0f-f521ee5cb05c",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "aeb09a53-9cc3-4f1f-ba66-138555fb566a",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "variant-of"
+        }
+      ],
       "uuid": "0542863e-4e46-4283-9d4f-c6d285c0312a",
       "value": "Occultus"
     },
     {
-      "description": "NaughtyWipe is a destructive wiper family reported to destroy user files and sabotage recovery options on compromised hosts.",
+      "description": "CERT-UA named the dropper used against a Ukrainian pharmacy chain NaughtyWipe. Its embedded Windows wiper overwrites files on mounted drives with zeros.",
       "meta": {
+        "first-seen": "2026-02",
         "operating-system": [
           "Windows"
+        ],
+        "refs": [
+          "https://web-assets.esetstatic.com/blog/en/papers/threat-reports/eset-apt-activity-report-q4-2025-q1-2026.pdf"
         ],
         "type": [
           "Wiper"
         ],
         "wiping-technique": [
-          "Selective extension-based wiping",
-          "Recovery partition tampering"
+          "Zero-fill overwrite"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "d45a3d09-b3cf-48f4-9f0f-f521ee5cb05c",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        }
+      ],
       "uuid": "1bd0388c-b821-4718-894c-62e6f6b6b5e1",
       "value": "NaughtyWipe"
     },
     {
-      "description": "Lotus Wiper is destructive malware targeting Windows systems and designed to overwrite files and remove recovery options.",
+      "description": "Kaspersky identified Lotus Wiper in samples uploaded in December 2025 that targeted the energy and utilities sector in Venezuela. It disables recovery options, overwrites drives and deletes files.",
       "meta": {
+        "first-seen": "2025-12",
         "operating-system": [
           "Windows"
         ],
@@ -127,57 +234,192 @@
           "Wiper"
         ],
         "wiping-technique": [
-          "File overwrite",
-          "Shadow copy deletion"
+          "Disk overwrite",
+          "File deletion",
+          "System recovery sabotage"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "fb640c43-aa6b-431e-a961-a279010424ac",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "d45a3d09-b3cf-48f4-9f0f-f521ee5cb05c",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "f5d8eed6-48a9-4cdf-a3d7-d1ffa99c3d2a",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        }
+      ],
       "uuid": "9feece1d-5340-4148-9a12-a049f4b3af0b",
       "value": "Lotus Wiper"
     },
     {
-      "description": "Shamoon (Disttrack) is a destructive wiper used in major attacks against energy sector organizations.",
+      "description": "Shamoon, also known as DistTrack, is a Windows wiper first used against the Saudi energy sector in 2012. Later attacks paired it with the Filerase wiper.",
       "meta": {
         "first-seen": "2012-08",
         "operating-system": [
           "Windows"
         ],
         "refs": [
-          "https://www.crowdstrike.com/en-us/blog/the-anatomy-of-wiper-malware-part-1/"
+          "https://www.crowdstrike.com/en-us/blog/the-anatomy-of-wiper-malware-part-1/",
+          "https://symantec-blogs.broadcom.com/blogs/threat-intelligence/shamoon-destructive-threat-re-emerges-new-sting-its-tail",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.disttrack",
+          "https://attack.mitre.org/software/S0140/"
+        ],
+        "synonyms": [
+          "DistTrack"
         ],
         "type": [
           "Wiper"
         ],
         "wiping-technique": [
-          "File overwrite with random data",
+          "File overwrite",
           "Master boot record overwrite"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "25d03501-1fe0-4d5e-bc75-c00fbdaa83df",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "776b1849-8d5b-4762-8ba1-cbbaddb4ce3a",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "8901ac23-6b50-410c-b0dd-d8174a86f9b3",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "092622dd-7673-487b-af2e-03529809c910",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "3ffbdc1f-d2bf-41ab-91a2-c7b857e98079",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "d45a3d09-b3cf-48f4-9f0f-f521ee5cb05c",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "0af0ca99-357d-4ba1-805f-674fdfb7bef9",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "b80d107d-fa0d-4b60-9684-b0433e8bdba0",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "120977dc-434a-4e72-8fe7-04e21c4cc0bb",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        }
+      ],
       "uuid": "51a88f8f-3bc9-44f2-81dc-9d306aa92245",
       "value": "Shamoon"
     },
     {
-      "description": "Destover is a destructive wiper associated with the 2014 Sony Pictures intrusion.",
+      "description": "Destover is the Windows wiper used in the 2014 Sony Pictures intrusion. It uses the RawDisk driver to overwrite disk data and the master boot record.",
       "meta": {
         "first-seen": "2014-11",
         "operating-system": [
           "Windows"
         ],
         "refs": [
-          "https://www.crowdstrike.com/en-us/blog/the-anatomy-of-wiper-malware-part-1/"
+          "https://www.crowdstrike.com/en-us/blog/the-anatomy-of-wiper-malware-part-1/",
+          "https://securelist.com/destover/67985/",
+          "https://attack.mitre.org/groups/G0032/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.sierras"
         ],
         "type": [
           "Wiper"
         ],
         "wiping-technique": [
-          "File overwrite with random data",
-          "Network share wiping"
+          "Disk overwrite",
+          "Master boot record overwrite"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "da92c927-9b31-48aa-854a-8ed49a29565b",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "68391641-859f-4a9a-9a1e-3e5cf71ec376",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "3ffbdc1f-d2bf-41ab-91a2-c7b857e98079",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "fb640c43-aa6b-431e-a961-a279010424ac",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "0af0ca99-357d-4ba1-805f-674fdfb7bef9",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        }
+      ],
       "uuid": "69d4508b-c853-4e2e-b3a0-dd63b482e0b4",
       "value": "Destover"
     },
     {
-      "description": "KillDisk is a wiper family used to corrupt files and render systems inoperable.",
+      "description": "KillDisk first appeared as a destructive component of BlackEnergy in attacks against Ukraine. Later versions operated independently and included variants for Linux.",
       "meta": {
         "first-seen": "2015-12",
         "operating-system": [
@@ -185,7 +427,19 @@
           "Linux"
         ],
         "refs": [
-          "https://www.crowdstrike.com/en-us/blog/the-anatomy-of-wiper-malware-part-1/"
+          "https://www.crowdstrike.com/en-us/blog/the-anatomy-of-wiper-malware-part-1/",
+          "https://www.welivesecurity.com/2016/12/13/rise-telebots-analyzing-disruptive-killdisk-attacks/",
+          "https://attack.mitre.org/groups/G0082/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.killdisk",
+          "https://attack.mitre.org/software/S0607/",
+          "https://attack.mitre.org/campaigns/C0028/"
+        ],
+        "synonyms": [
+          "Win32/KillDisk.NBI",
+          "Win32/KillDisk.NBH",
+          "Win32/KillDisk.NBD",
+          "Win32/KillDisk.NBC",
+          "Win32/KillDisk.NBB"
         ],
         "type": [
           "Wiper"
@@ -195,81 +449,307 @@
           "Master boot record overwrite"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "e81f3e3f-966c-4c99-8d4b-fc0a1d3bb027",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "aef0fdd4-38b6-11e8-afdd-3b6145112467",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "e221eb77-1502-4129-af1d-fe1ad55e7ec6",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "46421788-b6e1-4256-b351-f8beffd1afba",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "f512de42-f76b-40d2-9923-59e7dbdfec35",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "d45a3d09-b3cf-48f4-9f0f-f521ee5cb05c",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "0af0ca99-357d-4ba1-805f-674fdfb7bef9",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "b80d107d-fa0d-4b60-9684-b0433e8bdba0",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "493832d9-cea6-4b63-abe7-9a65a6473675",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "54cc1d4f-5c53-4f0e-9ef5-11b4998e82e4",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "00f67a77-86a4-4adf-be26-1a54fc713340",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        }
+      ],
       "uuid": "4a3642f3-2980-49b3-a3c4-873e3c8a6ede",
       "value": "KillDisk"
     },
     {
-      "description": "SQLShred is a wiper targeting SQL database files and related storage.",
+      "description": "SQLShred, also known as DEADWOOD, overwrites files and damages disk structures. Researchers first observed it in Saudi Arabia in 2019. Agrius later used it in destructive attacks.",
       "meta": {
-        "first-seen": "2021-11",
+        "first-seen": "2019",
         "operating-system": [
           "Windows"
         ],
         "refs": [
-          "https://www.crowdstrike.com/en-us/blog/the-anatomy-of-wiper-malware-part-1/"
+          "https://www.crowdstrike.com/en-us/blog/the-anatomy-of-wiper-malware-part-1/",
+          "https://www.sentinelone.com/labs/from-wiper-to-ransomware-the-evolution-of-agrius/",
+          "https://www.crowdstrike.com/en-us/blog/the-anatomy-of-wiper-malware-part-3/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.deadwood",
+          "https://attack.mitre.org/software/S1134/"
         ],
-        "type": [
-          "Wiper"
-        ],
-        "wiping-technique": [
-          "Database file overwrite",
-          "Targeted data destruction"
-        ]
-      },
-      "uuid": "e44753ba-8475-40a3-ad66-fc0540656e52",
-      "value": "SQLShred"
-    },
-    {
-      "description": "StoneDrill is a destructive wiper with anti-analysis functionality and file destruction routines.",
-      "meta": {
-        "first-seen": "2016-03",
-        "operating-system": [
-          "Windows"
-        ],
-        "refs": [
-          "https://www.crowdstrike.com/en-us/blog/the-anatomy-of-wiper-malware-part-1/"
-        ],
-        "type": [
-          "Wiper"
-        ],
-        "wiping-technique": [
-          "File overwrite with random data",
-          "Process termination prior to wipe"
-        ]
-      },
-      "uuid": "eefe68c4-cb5d-4710-9b6e-763d919f6896",
-      "value": "StoneDrill"
-    },
-    {
-      "description": "IsaacWiper is a destructive malware family used in operations against organizations in Ukraine.",
-      "meta": {
-        "first-seen": "2022-02",
-        "operating-system": [
-          "Windows"
-        ],
-        "refs": [
-          "https://www.crowdstrike.com/en-us/blog/the-anatomy-of-wiper-malware-part-1/"
+        "synonyms": [
+          "DEADWOOD",
+          "DETBOSIT"
         ],
         "type": [
           "Wiper"
         ],
         "wiping-technique": [
           "File overwrite",
-          "Partition and directory destruction"
+          "Disk overwrite",
+          "Disk partition table destruction"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "b3ce3d4d-f115-4bd0-8d30-2b63e060b286",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "f2e6af17-3828-4f10-88e7-343591618ddb",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "0876c327-c82a-45f7-82fa-267c312ceb05",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "d45a3d09-b3cf-48f4-9f0f-f521ee5cb05c",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "fb640c43-aa6b-431e-a961-a279010424ac",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "0af0ca99-357d-4ba1-805f-674fdfb7bef9",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "4f69ec6d-cb6b-42af-b8e2-920a2aa4be10",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        }
+      ],
+      "uuid": "e44753ba-8475-40a3-ad66-fc0540656e52",
+      "value": "SQLShred"
+    },
+    {
+      "description": "StoneDrill is a Windows wiper associated with APT33 campaigns against organizations in the Middle East and Europe.",
+      "meta": {
+        "first-seen": "2016-03",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://www.crowdstrike.com/en-us/blog/the-anatomy-of-wiper-malware-part-1/",
+          "https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2018/03/07180722/Report_Shamoon_StoneDrill_final.pdf",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.stonedrill",
+          "https://attack.mitre.org/software/S0380/"
+        ],
+        "synonyms": [
+          "DROPSHOT"
+        ],
+        "type": [
+          "Wiper"
+        ],
+        "wiping-technique": [
+          "File overwrite",
+          "Disk overwrite",
+          "Master boot record overwrite"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "0c5bc5c8-5136-413a-bc5a-e13333271f49",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "8dbadf80-468c-4a62-b817-4e4d8b606887",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "4f69ec6d-cb6b-42af-b8e2-920a2aa4be10",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "d45a3d09-b3cf-48f4-9f0f-f521ee5cb05c",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "fb640c43-aa6b-431e-a961-a279010424ac",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "0af0ca99-357d-4ba1-805f-674fdfb7bef9",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        }
+      ],
+      "uuid": "eefe68c4-cb5d-4710-9b6e-763d919f6896",
+      "value": "StoneDrill"
+    },
+    {
+      "description": "ESET detected IsaacWiper on February 24, 2022 in a Ukrainian government network. The wiper damages both disks and individual files.",
+      "meta": {
+        "first-seen": "2022-02",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://www.crowdstrike.com/en-us/blog/the-anatomy-of-wiper-malware-part-1/",
+          "https://www.welivesecurity.com/2022/03/01/isaacwiper-hermeticwizard-wiper-worm-targeting-ukraine/",
+          "https://www.microsoft.com/en-us/msrc/blog/2022/02/analysis-resources-cyber-threat-activity-ukraine/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.isaacwiper"
+        ],
+        "synonyms": [
+          "LASAINRAW"
+        ],
+        "type": [
+          "Wiper"
+        ],
+        "wiping-technique": [
+          "Disk overwrite",
+          "File overwrite"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "6fb2d1bb-f8a4-4f73-9ea7-a4a9aae4f609",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "d45a3d09-b3cf-48f4-9f0f-f521ee5cb05c",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "fb640c43-aa6b-431e-a961-a279010424ac",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        }
+      ],
       "uuid": "7c897162-0c1f-436b-99fd-514b43ef7458",
       "value": "IsaacWiper"
     },
     {
-      "description": "Olympic Wiper is malware used during the 2018 Winter Olympics to disrupt systems and operations.",
+      "description": "Sandworm used Olympic Destroyer to disrupt IT services during the opening ceremony of the 2018 Winter Olympics in Pyeongchang, South Korea.",
       "meta": {
         "first-seen": "2018-02",
         "operating-system": [
           "Windows"
         ],
         "refs": [
-          "https://www.crowdstrike.com/en-us/blog/the-anatomy-of-wiper-malware-part-1/"
+          "https://www.crowdstrike.com/en-us/blog/the-anatomy-of-wiper-malware-part-1/",
+          "https://www.justice.gov/opa/pr/six-russian-gru-officers-charged-connection-worldwide-deployment-destructive-malware-and",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.olympic_destroyer",
+          "https://attack.mitre.org/software/S0365/"
+        ],
+        "synonyms": [
+          "Olympic Destroyer",
+          "SOURGRAPE"
         ],
         "type": [
           "Wiper"
@@ -279,6 +759,50 @@
           "System recovery sabotage"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "f3ba8a50-0105-4aa9-90b2-01df15f50b28",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "76d5c7a2-73c3-11e8-bd92-db4d715af093",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "3249e92a-870b-426d-8790-ba311c1abfb4",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "f512de42-f76b-40d2-9923-59e7dbdfec35",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "d45a3d09-b3cf-48f4-9f0f-f521ee5cb05c",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "f5d8eed6-48a9-4cdf-a3d7-d1ffa99c3d2a",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        }
+      ],
       "uuid": "22a79437-54af-4f5d-9d4c-3b088c6f1f49",
       "value": "Olympic Wiper"
     },
@@ -300,18 +824,35 @@
           "Full-disk overwrite"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "d45a3d09-b3cf-48f4-9f0f-f521ee5cb05c",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "fb640c43-aa6b-431e-a961-a279010424ac",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        }
+      ],
       "uuid": "5260d12a-50c3-4c45-a1de-db3047b2b5bb",
       "value": "Wiper (2011-2012)"
     },
     {
-      "description": "Narilam is destructive malware known to corrupt databases and business application data.",
+      "description": "Narilam corrupts business databases used in Iran. Kaspersky identified variants active as early as 2008.",
       "meta": {
-        "first-seen": "2012-11",
+        "first-seen": "2008",
         "operating-system": [
           "Windows"
         ],
         "refs": [
-          "https://securelist.com/destructive-malware-five-wipers-in-the-spotlight/58194/"
+          "https://securelist.com/destructive-malware-five-wipers-in-the-spotlight/58194/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.narilam"
         ],
         "type": [
           "Wiper"
@@ -321,11 +862,27 @@
           "Targeted data destruction"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "f5a262c7-59ed-42d1-884d-f8d29acf353f",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "d45a3d09-b3cf-48f4-9f0f-f521ee5cb05c",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        }
+      ],
       "uuid": "b347923a-38db-4b97-beba-dbe01840ab53",
       "value": "Narilam"
     },
     {
-      "description": "Groovemonitor (Maya) is a destructive malware family associated with disk and file damage routines.",
+      "description": "Groovemonitor, also called Maya, deletes files from selected drives on predetermined dates. Iran’s Maher CERT reported it in 2012.",
       "meta": {
         "first-seen": "2012-08",
         "operating-system": [
@@ -334,14 +891,26 @@
         "refs": [
           "https://securelist.com/destructive-malware-five-wipers-in-the-spotlight/58194/"
         ],
+        "synonyms": [
+          "Groovemonitor",
+          "Maya"
+        ],
         "type": [
           "Wiper"
         ],
         "wiping-technique": [
-          "File overwrite",
-          "Disk corruption"
+          "Scheduled file deletion"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "d45a3d09-b3cf-48f4-9f0f-f521ee5cb05c",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        }
+      ],
       "uuid": "1e5d55a9-77bc-4aa4-800c-30a4d2cf1516",
       "value": "Groovemonitor / Maya"
     },
@@ -353,7 +922,12 @@
           "Windows"
         ],
         "refs": [
-          "https://securelist.com/destructive-malware-five-wipers-in-the-spotlight/58194/"
+          "https://securelist.com/destructive-malware-five-wipers-in-the-spotlight/58194/",
+          "https://attack.mitre.org/groups/G0032/",
+          "https://attack.mitre.org/software/S0041/"
+        ],
+        "synonyms": [
+          "Dark Seoul"
         ],
         "type": [
           "Wiper"
@@ -363,18 +937,60 @@
           "File destruction"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "a19c49aa-36fe-4c05-b817-23e1c7a7d085",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "68391641-859f-4a9a-9a1e-3e5cf71ec376",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "0af0ca99-357d-4ba1-805f-674fdfb7bef9",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "d45a3d09-b3cf-48f4-9f0f-f521ee5cb05c",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        }
+      ],
       "uuid": "a72fb508-9af7-4922-aef2-dacfc702f738",
       "value": "DarkSeoul"
     },
     {
-      "description": "NotPetya is pseudo-ransomware that functions as a destructive wiper by irreversibly damaging file system structures.",
+      "description": "NotPetya is destructive malware disguised as ransomware. Sandworm deployed it in Ukraine in June 2017, and it spread to organizations worldwide.",
       "meta": {
         "first-seen": "2017-06",
         "operating-system": [
           "Windows"
         ],
         "refs": [
-          "https://en.wikipedia.org/wiki/Wiper_(malware)"
+          "https://en.wikipedia.org/wiki/Wiper_(malware)",
+          "https://securelist.com/expetrpetyanotpetya-is-a-wiper-not-ransomware/78902/",
+          "https://www.welivesecurity.com/2017/06/30/telebots-back-supply-chain-attacks-against-ukraine/",
+          "https://blog.talosintelligence.com/worldwide-ransomware-variant/",
+          "https://www.microsoft.com/en-us/security/blog/2017/06/27/new-ransomware-old-techniques-petya-adds-worm-capabilities/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.eternal_petya",
+          "https://attack.mitre.org/software/S0368/"
+        ],
+        "synonyms": [
+          "ExPetr",
+          "Diskcoder.C",
+          "Nyetya",
+          "Not Petya"
         ],
         "type": [
           "Wiper"
@@ -384,6 +1000,50 @@
           "Master file table encryption/corruption"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "6f736038-4f74-435b-8904-6870ee0e23ba",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "00c31914-bc0e-11e8-8241-3ff3b5e4671d",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "5719af9d-6b16-46f9-9b28-fb019541ddbb",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "f512de42-f76b-40d2-9923-59e7dbdfec35",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "0af0ca99-357d-4ba1-805f-674fdfb7bef9",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "b80d107d-fa0d-4b60-9684-b0433e8bdba0",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        }
+      ],
       "uuid": "d59f3b52-f4e8-4842-9a58-f46c271c47ad",
       "value": "NotPetya"
     },
@@ -395,7 +1055,14 @@
           "Windows"
         ],
         "refs": [
-          "https://en.wikipedia.org/wiki/Wiper_(malware)"
+          "https://en.wikipedia.org/wiki/Wiper_(malware)",
+          "https://www.microsoft.com/en-us/security/blog/2022/01/15/destructive-malware-targeting-ukrainian-organizations/",
+          "https://www.microsoft.com/en-us/security/blog/2023/06/14/cadet-blizzard-emerges-as-a-novel-and-distinct-russian-threat-actor/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.whispergate",
+          "https://attack.mitre.org/software/S0689/"
+        ],
+        "synonyms": [
+          "PAYWIPE"
         ],
         "type": [
           "Wiper"
@@ -405,60 +1072,267 @@
           "File overwrite"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "6001ed9f-9108-4481-9980-dc6e5c1908a0",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "49fee0b0-390e-4bde-97f8-97ed46bd19b7",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "a5f64c1a-c829-4855-903d-e0ff2098b2d7",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "d45a3d09-b3cf-48f4-9f0f-f521ee5cb05c",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "fb640c43-aa6b-431e-a961-a279010424ac",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "0af0ca99-357d-4ba1-805f-674fdfb7bef9",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "feb5fa26-bad4-46da-921d-986d2fd81a40",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        }
+      ],
       "uuid": "8f3248c9-6472-473c-81f2-784842774b65",
       "value": "WhisperGate"
     },
     {
-      "description": "HermeticWiper is destructive malware deployed against Ukrainian organizations in early 2022.",
+      "description": "HermeticWiper is a Windows wiper deployed against Ukrainian organizations in February 2022. Microsoft tracks it as FoxBlade. Some attacks used the HermeticWizard worm to spread the wiper.",
       "meta": {
         "first-seen": "2022-02",
         "operating-system": [
           "Windows"
         ],
         "refs": [
-          "https://en.wikipedia.org/wiki/Wiper_(malware)"
+          "https://en.wikipedia.org/wiki/Wiper_(malware)",
+          "https://www.welivesecurity.com/2022/03/01/isaacwiper-hermeticwizard-wiper-worm-targeting-ukraine/",
+          "https://blog.talosintelligence.com/pathwiper-targets-ukraine/",
+          "https://www.welivesecurity.com/en/eset-research/dynowiper-update-technical-analysis-attribution/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.partyticket",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.hermeticwiper",
+          "https://attack.mitre.org/software/S0697/"
+        ],
+        "synonyms": [
+          "DriveSlayer",
+          "KillDisk.NCV",
+          "NEARMISS"
         ],
         "type": [
           "Wiper"
         ],
         "wiping-technique": [
           "Partition corruption",
-          "File destruction"
+          "File destruction",
+          "System recovery sabotage"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "db6c1ec5-3961-47ce-9cd1-e650388a15fd",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "a0ab8a96-40c9-4483-8a54-3fafa6d6007a",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "f512de42-f76b-40d2-9923-59e7dbdfec35",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "d45a3d09-b3cf-48f4-9f0f-f521ee5cb05c",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "fb640c43-aa6b-431e-a961-a279010424ac",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "0af0ca99-357d-4ba1-805f-674fdfb7bef9",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "f5d8eed6-48a9-4cdf-a3d7-d1ffa99c3d2a",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "ff7ed9c1-dca3-4e62-9da6-72c5d388b8fa",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "delivered-by"
+        },
+        {
+          "dest-uuid": "697d905a-5353-43ed-97e0-15f7d2763b69",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "5032c38c-2899-4333-b676-93c29b8dff31",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        }
+      ],
       "uuid": "7dfb2aec-f034-4dd7-a1f8-5d9c200a7cd3",
       "value": "HermeticWiper"
     },
     {
-      "description": "CaddyWiper is a destructive malware family targeting Windows systems in Ukraine.",
+      "description": "Sandworm deployed CaddyWiper against Ukrainian organizations, including a bank and an electric utility. It destroys files and drive partition information. The sample analyzed by Cisco Talos stops on domain controllers.",
       "meta": {
         "first-seen": "2022-03",
         "operating-system": [
           "Windows"
         ],
         "refs": [
-          "https://en.wikipedia.org/wiki/Wiper_(malware)"
+          "https://en.wikipedia.org/wiki/Wiper_(malware)",
+          "https://blog.talosintelligence.com/2022/03/threat-advisory-caddywiper.html",
+          "https://www.welivesecurity.com/2022/04/12/industroyer2-industroyer-reloaded/",
+          "https://www.welivesecurity.com/2023/02/24/year-wiper-attacks-ukraine/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.arguepatch",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.caddywiper",
+          "https://attack.mitre.org/software/S0693/",
+          "https://attack.mitre.org/campaigns/C0034/"
+        ],
+        "synonyms": [
+          "KillDisk.NCX"
         ],
         "type": [
           "Wiper"
         ],
         "wiping-technique": [
-          "User file destruction",
-          "Domain controller disruption"
+          "Zero-fill overwrite",
+          "Disk partition table destruction"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "c6053700-5f3b-48cc-8176-191393522fc3",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "b30d999d-64e0-4e35-9856-884e4b83d611",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "df8eb785-70f8-4300-b444-277ba849083d",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "f512de42-f76b-40d2-9923-59e7dbdfec35",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "d45a3d09-b3cf-48f4-9f0f-f521ee5cb05c",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "0af0ca99-357d-4ba1-805f-674fdfb7bef9",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "e9b4bec3-ad18-49cc-b6af-c0ffcc283153",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "delivered-by"
+        },
+        {
+          "dest-uuid": "6a0d0ea9-b2c4-43fe-a552-ac41a3009dc5",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        }
+      ],
       "uuid": "2d2bdb9b-d53a-4052-a8ca-2dd3dfb6dae6",
       "value": "CaddyWiper"
     },
     {
-      "description": "AcidRain is a Linux wiper targeting embedded and modem devices, notably in satellite communications incidents.",
+      "description": "AcidRain is a Linux wiper for MIPS-based modems and routers. It disrupted Viasat’s KA-SAT satellite network in February 2022.",
       "meta": {
         "first-seen": "2022-02",
         "operating-system": [
           "Linux"
         ],
         "refs": [
-          "https://en.wikipedia.org/wiki/Wiper_(malware)"
+          "https://en.wikipedia.org/wiki/Wiper_(malware)",
+          "https://www.sentinelone.com/labs/acidrain-a-modem-wiper-rains-down-on-europe/",
+          "https://attack.mitre.org/groups/G0034/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/elf.acidrain",
+          "https://attack.mitre.org/software/S1125/"
         ],
         "type": [
           "Wiper"
@@ -468,30 +1342,2043 @@
           "Recursive deletion of files"
         ]
       },
+      "related": [
+        {
+          "dest-uuid": "6108aa3d-ea6e-47fd-9344-d333b07f5a56",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "04cecafd-cb5f-4daf-aa1f-73899116c4a2",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "f512de42-f76b-40d2-9923-59e7dbdfec35",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "d45a3d09-b3cf-48f4-9f0f-f521ee5cb05c",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "fb640c43-aa6b-431e-a961-a279010424ac",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        }
+      ],
       "uuid": "987f228b-ce61-4049-9203-cf70f717a888",
       "value": "AcidRain"
     },
     {
-      "description": "FoxBlade is Microsoft naming for a destructive malware strain used in operations linked to Ukraine-targeting attacks.",
+      "description": "FoxBlade is Microsoft’s name for HermeticWiper, a Windows wiper used against Ukrainian organizations in February 2022.",
       "meta": {
         "first-seen": "2022-02",
         "operating-system": [
           "Windows"
         ],
         "refs": [
-          "https://en.wikipedia.org/wiki/Wiper_(malware)"
+          "https://en.wikipedia.org/wiki/Wiper_(malware)",
+          "https://www.welivesecurity.com/2022/03/01/isaacwiper-hermeticwizard-wiper-worm-targeting-ukraine/",
+          "https://blog.talosintelligence.com/pathwiper-targets-ukraine/",
+          "https://www.welivesecurity.com/en/eset-research/dynowiper-update-technical-analysis-attribution/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.partyticket",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.hermeticwiper",
+          "https://attack.mitre.org/software/S0697/"
+        ],
+        "type": [
+          "Wiper"
+        ],
+        "wiping-technique": [
+          "Partition corruption",
+          "File destruction",
+          "System recovery sabotage"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "db6c1ec5-3961-47ce-9cd1-e650388a15fd",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "a0ab8a96-40c9-4483-8a54-3fafa6d6007a",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "f512de42-f76b-40d2-9923-59e7dbdfec35",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "d45a3d09-b3cf-48f4-9f0f-f521ee5cb05c",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "fb640c43-aa6b-431e-a961-a279010424ac",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "0af0ca99-357d-4ba1-805f-674fdfb7bef9",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "f5d8eed6-48a9-4cdf-a3d7-d1ffa99c3d2a",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "ff7ed9c1-dca3-4e62-9da6-72c5d388b8fa",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "delivered-by"
+        },
+        {
+          "dest-uuid": "697d905a-5353-43ed-97e0-15f7d2763b69",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "7dfb2aec-f034-4dd7-a1f8-5d9c200a7cd3",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        }
+      ],
+      "uuid": "5032c38c-2899-4333-b676-93c29b8dff31",
+      "value": "FoxBlade"
+    },
+    {
+      "description": "Ordinypt targeted users in Germany with fake job applications. It replaces files with meaningless data and demands a ransom for recovery.",
+      "meta": {
+        "first-seen": "2017-11",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://www.bleepingcomputer.com/news/security/ordinypt-ransomware-intentionally-destroys-files-currently-targeting-germany/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.ordinypt"
+        ],
+        "synonyms": [
+          "HSDFSDCrypt"
+        ],
+        "type": [
+          "Wiper"
+        ],
+        "wiping-technique": [
+          "File replacement",
+          "File deletion"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "7fd96553-4c78-43de-824f-82645ed4fac5",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "1d46f816-d159-4457-b98e-c34307d90655",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "d45a3d09-b3cf-48f4-9f0f-f521ee5cb05c",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "c624a4b1-b4aa-4810-b860-45545c6ecb50",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        }
+      ],
+      "uuid": "bafd746e-c73a-4431-b30d-fb265ba003bf",
+      "value": "Ordinypt"
+    },
+    {
+      "description": "Filerase deletes and overwrites files. Symantec observed it alongside Shamoon in attacks against organizations in the Middle East in December 2018.",
+      "meta": {
+        "first-seen": "2018-12",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://symantec-blogs.broadcom.com/blogs/threat-intelligence/shamoon-destructive-threat-re-emerges-new-sting-its-tail",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.filerase"
+        ],
+        "synonyms": [
+          "Trojan.Filerase"
+        ],
+        "type": [
+          "Wiper"
+        ],
+        "wiping-technique": [
+          "File deletion",
+          "File overwrite"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "e5fbb536-4994-4bd5-b151-6d5e41ed9f5b",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "d45a3d09-b3cf-48f4-9f0f-f521ee5cb05c",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "51a88f8f-3bc9-44f2-81dc-9d306aa92245",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        }
+      ],
+      "uuid": "120977dc-434a-4e72-8fe7-04e21c4cc0bb",
+      "value": "Filerase"
+    },
+    {
+      "description": "ZeroCleare uses the RawDisk driver to damage file systems and boot records. Early attacks targeted energy and industrial organizations in the Middle East. A later campaign targeted Albania.",
+      "meta": {
+        "first-seen": "2019",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://www.microsoft.com/security/blog/2022/09/08/microsoft-investigates-iranian-attacks-against-the-albanian-government",
+          "https://attack.mitre.org/groups/G0049/",
+          "https://www.crowdstrike.com/en-us/blog/the-anatomy-of-wiper-malware-part-2/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.zerocleare",
+          "https://attack.mitre.org/software/S1151/",
+          "https://attack.mitre.org/campaigns/C0038/"
+        ],
+        "synonyms": [
+          "ZEROCLEAR"
+        ],
+        "type": [
+          "Wiper"
+        ],
+        "wiping-technique": [
+          "File system corruption",
+          "Master boot record overwrite"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "a7e1429f-55bd-41ac-bf45-70c93465d113",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "40fdcaac-a733-4088-9058-7b15a415b943",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "8d8518db-0f52-4f3c-8017-01389a8522bb",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "7e21077d-2589-43a7-a5f9-490061289526",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "42be2a84-5a5c-4c6d-9864-3f09d75bb0ba",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "3ffbdc1f-d2bf-41ab-91a2-c7b857e98079",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "0af0ca99-357d-4ba1-805f-674fdfb7bef9",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        }
+      ],
+      "uuid": "f6701510-3cd8-4584-8828-f2be03700812",
+      "value": "ZeroCleare"
+    },
+    {
+      "description": "Comet is the earliest of three related Windows wipers that Check Point linked to Indra. The group used this family against private companies in Syria.",
+      "meta": {
+        "first-seen": "2019",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://research.checkpoint.com/2021/indra-hackers-behind-recent-attacks-on-iran/",
+          "https://www.crowdstrike.com/en-us/blog/the-anatomy-of-wiper-malware-part-1/",
+          "https://attack.mitre.org/software/S0688/"
+        ],
+        "type": [
+          "Wiper"
+        ],
+        "wiping-technique": [
+          "File overwrite with random data"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "e665ac2f-87b4-4c2e-bef7-78bf0a8af87b",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "d45a3d09-b3cf-48f4-9f0f-f521ee5cb05c",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "de860f45-bdc1-49d4-8544-eed1abb61020",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "9037d344-421c-4721-a230-4d96da4e0235",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        }
+      ],
+      "uuid": "8998569f-14dd-412b-ba37-5d4e9fbb6820",
+      "value": "Comet"
+    },
+    {
+      "description": "DUSTMAN is a ZeroCleare variant used in a destructive attack in the Middle East in December 2019. It uses the RawDisk driver to overwrite disk data.",
+      "meta": {
+        "first-seen": "2019-12",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://www.crowdstrike.com/en-us/blog/the-anatomy-of-wiper-malware-part-2/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.dustman"
+        ],
+        "type": [
+          "Wiper"
+        ],
+        "wiping-technique": [
+          "Disk overwrite"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "daa3d1e4-9265-4f1c-b1bd-9242ac570681",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "ff692a4c-23ff-4e86-a03b-2de8d36bc98f",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "3ffbdc1f-d2bf-41ab-91a2-c7b857e98079",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "fb640c43-aa6b-431e-a961-a279010424ac",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "f6701510-3cd8-4584-8828-f2be03700812",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "variant-of"
+        }
+      ],
+      "uuid": "adbc01e4-12d4-4fe3-b420-0542d88f2455",
+      "value": "DUSTMAN"
+    },
+    {
+      "description": "Indra used Stardust against two companies in Syria. Check Point identified it as a Windows wiper related to Comet and Meteor.",
+      "meta": {
+        "first-seen": "2020",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://research.checkpoint.com/2021/indra-hackers-behind-recent-attacks-on-iran/",
+          "https://www.crowdstrike.com/en-us/blog/the-anatomy-of-wiper-malware-part-1/"
+        ],
+        "type": [
+          "Wiper"
+        ],
+        "wiping-technique": [
+          "File overwrite with random data"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "e665ac2f-87b4-4c2e-bef7-78bf0a8af87b",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "d45a3d09-b3cf-48f4-9f0f-f521ee5cb05c",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "8998569f-14dd-412b-ba37-5d4e9fbb6820",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "9037d344-421c-4721-a230-4d96da4e0235",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        }
+      ],
+      "uuid": "de860f45-bdc1-49d4-8544-eed1abb61020",
+      "value": "Stardust"
+    },
+    {
+      "description": "ThiefQuest is a macOS file infector and information stealer that presents itself as ransomware. Its encryption can leave victims unable to recover their files.",
+      "meta": {
+        "first-seen": "2020",
+        "operating-system": [
+          "macOS"
+        ],
+        "refs": [
+          "https://malpedia.caad.fkie.fraunhofer.de/details/osx.evilquest",
+          "https://attack.mitre.org/software/S0595/"
+        ],
+        "synonyms": [
+          "EvilQuest",
+          "MacRansom.K"
+        ],
+        "type": [
+          "Wiper"
+        ],
+        "wiping-technique": [
+          "File encryption"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "d5b39223-a8cc-4d47-8030-1d7d6312d351",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "727afb95-3d0f-4451-b297-362a43909923",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "b80d107d-fa0d-4b60-9684-b0433e8bdba0",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        }
+      ],
+      "uuid": "14fe8ba9-cc4c-48b5-8621-e0b914d3abf2",
+      "value": "ThiefQuest"
+    },
+    {
+      "description": "Agrius initially used Apostle as a wiper disguised as ransomware. Later versions implemented working ransomware functionality.",
+      "meta": {
+        "first-seen": "2020",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://www.sentinelone.com/labs/from-wiper-to-ransomware-the-evolution-of-agrius/",
+          "https://www.welivesecurity.com/2022/12/07/fantasy-new-agrius-wiper-supply-chain-attack/",
+          "https://www.sentinelone.com/labs/new-version-of-apostle-ransomware-reemerges-in-targeted-attack-on-higher-education/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.apostle",
+          "https://attack.mitre.org/software/S1133/",
+          "https://unit42.paloaltonetworks.com/agonizing-serpens-targets-israeli-tech-higher-ed-sectors/"
+        ],
+        "type": [
+          "Wiper"
+        ],
+        "wiping-technique": [
+          "File overwrite",
+          "File encryption"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "cb2d3a6f-8ff5-4b08-af95-7377cfe3f7c3",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "48d96fa0-d027-45aa-a8c3-5d09f65d596d",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "0876c327-c82a-45f7-82fa-267c312ceb05",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "d45a3d09-b3cf-48f4-9f0f-f521ee5cb05c",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "fb640c43-aa6b-431e-a961-a279010424ac",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "b80d107d-fa0d-4b60-9684-b0433e8bdba0",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "a43d6b04-cb37-4e11-b32f-2c2ca1ab27fb",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        }
+      ],
+      "uuid": "9ed11425-a6f1-47d4-af9e-02c205de3a01",
+      "value": "Apostle"
+    },
+    {
+      "description": "Meteor disrupted Iranian railway and government systems in July 2021. Check Point linked it to the earlier Stardust and Comet wipers used against organizations in Syria.",
+      "meta": {
+        "first-seen": "2021-07",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://research.checkpoint.com/2021/indra-hackers-behind-recent-attacks-on-iran/",
+          "https://www.sentinelone.com/labs/meteorexpress-mysterious-wiper-paralyzes-iranian-trains-with-epic-troll/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.meteor",
+          "https://attack.mitre.org/software/S0688/"
+        ],
+        "type": [
+          "Wiper"
+        ],
+        "wiping-technique": [
+          "Zero-fill overwrite",
+          "System recovery sabotage"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "066250ee-9279-47ad-b289-e266ede11921",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "d79e7a60-5de9-448e-a074-f95d2d80f8d0",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "e665ac2f-87b4-4c2e-bef7-78bf0a8af87b",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "d45a3d09-b3cf-48f4-9f0f-f521ee5cb05c",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "f5d8eed6-48a9-4cdf-a3d7-d1ffa99c3d2a",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "8998569f-14dd-412b-ba37-5d4e9fbb6820",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "de860f45-bdc1-49d4-8544-eed1abb61020",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        }
+      ],
+      "uuid": "9037d344-421c-4721-a230-4d96da4e0235",
+      "value": "Meteor"
+    },
+    {
+      "description": "VIGILANT CLEANER is a Windows wiper disguised as a document about the Tokyo Olympics. It deletes files including Microsoft Office and Ichitaro documents.",
+      "meta": {
+        "first-seen": "2021-07",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://www.mbsd.jp/research/20210721/blog/",
+          "https://www.fortinet.com/blog/threat-research/wiper-malware-riding-tokyo-olympic-games",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.vigilant_cleaner"
+        ],
+        "synonyms": [
+          "VIGILANT CHECKER"
+        ],
+        "type": [
+          "Wiper"
+        ],
+        "wiping-technique": [
+          "File deletion"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "65711172-14f7-4e3d-9aca-7895b37b2e9a",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "d45a3d09-b3cf-48f4-9f0f-f521ee5cb05c",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        }
+      ],
+      "uuid": "6b6f6b39-7d91-4240-8fdb-75065c17367a",
+      "value": "VIGILANT CLEANER"
+    },
+    {
+      "description": "Moses Staff used DCSrv to render data inaccessible on Windows systems at Israeli organizations. It encrypts drives using code from DiskCryptor.",
+      "meta": {
+        "first-seen": "2021-09",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://research.checkpoint.com/2021/mosesstaff-targeting-israeli-companies/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.dcsrv",
+          "https://attack.mitre.org/software/S1033/"
+        ],
+        "synonyms": [
+          "DCrSrv"
+        ],
+        "type": [
+          "Wiper"
+        ],
+        "wiping-technique": [
+          "Disk encryption"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "7b2609aa-fc3f-4693-a3f1-da4cac77490c",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "5633ffd3-81ef-4f98-8f93-4896b03998f0",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "d45dd940-b38d-4b2c-9f2f-3e4a0eac841c",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "b80d107d-fa0d-4b60-9684-b0433e8bdba0",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        }
+      ],
+      "uuid": "44fc431d-db47-4e1f-8838-de9c1ae05fe4",
+      "value": "DCSrv"
+    },
+    {
+      "description": "RURansom targets systems in Russia. It encrypts files and discards the keys, leaving victims without a way to decrypt their data.",
+      "meta": {
+        "first-seen": "2022-02",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://www.trendmicro.com/en_us/research/22/c/new-ruransom-wiper-targets-russia.html",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.ruransom"
+        ],
+        "type": [
+          "Wiper"
+        ],
+        "wiping-technique": [
+          "File encryption"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "bdcfb449-e897-4c44-a429-7665cce194fe",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "b80d107d-fa0d-4b60-9684-b0433e8bdba0",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        }
+      ],
+      "uuid": "196f7501-6c9a-4f05-9311-ef1a5c62adaa",
+      "value": "RURansom"
+    },
+    {
+      "description": "DesertBlade is a Windows wiper written in Go. Microsoft observed it overwriting and deleting files on accessible drives at a Ukrainian organization.",
+      "meta": {
+        "first-seen": "2022-03",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://www.microsoft.com/en-us/msrc/blog/2022/02/analysis-resources-cyber-threat-activity-ukraine/",
+          "https://www.welivesecurity.com/2023/02/24/year-wiper-attacks-ukraine/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.desertblade"
+        ],
+        "type": [
+          "Wiper"
+        ],
+        "wiping-technique": [
+          "File overwrite",
+          "File deletion"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "9a23d11d-1a32-47c8-a35e-accb88a2a370",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "d45a3d09-b3cf-48f4-9f0f-f521ee5cb05c",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        }
+      ],
+      "uuid": "b85a7932-0360-4064-9d79-3ab13fc960d2",
+      "value": "DesertBlade"
+    },
+    {
+      "description": "Fantasy is an Agrius wiper that shares much of its code with Apostle. It destroyed files at organizations in the diamond industry in South Africa, Israel and Hong Kong.",
+      "meta": {
+        "first-seen": "2022-03",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://www.welivesecurity.com/2022/12/07/fantasy-new-agrius-wiper-supply-chain-attack/",
+          "https://unit42.paloaltonetworks.com/agonizing-serpens-targets-israeli-tech-higher-ed-sectors/"
+        ],
+        "type": [
+          "Wiper"
+        ],
+        "wiping-technique": [
+          "File overwrite",
+          "File deletion"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "0876c327-c82a-45f7-82fa-267c312ceb05",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "d45a3d09-b3cf-48f4-9f0f-f521ee5cb05c",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "9ed11425-a6f1-47d4-af9e-02c205de3a01",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "derived-from"
+        },
+        {
+          "dest-uuid": "a43d6b04-cb37-4e11-b32f-2c2ca1ab27fb",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        }
+      ],
+      "uuid": "2ab7cecb-5ef0-4186-96d3-0d74bdf6b5cb",
+      "value": "Fantasy"
+    },
+    {
+      "description": "AwfulShred is the Linux variant of a destructive shell script that Sandworm deployed during the Industroyer2 attack against a Ukrainian energy company. It erases files and overwrites attached disks.",
+      "meta": {
+        "first-seen": "2022-04",
+        "operating-system": [
+          "Linux"
+        ],
+        "refs": [
+          "https://www.welivesecurity.com/2022/04/12/industroyer2-industroyer-reloaded/"
+        ],
+        "synonyms": [
+          "Linux/KillFiles.C"
+        ],
+        "type": [
+          "Wiper"
+        ],
+        "wiping-technique": [
+          "File deletion",
+          "Disk overwrite"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "f512de42-f76b-40d2-9923-59e7dbdfec35",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "d45a3d09-b3cf-48f4-9f0f-f521ee5cb05c",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "fb640c43-aa6b-431e-a961-a279010424ac",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "6a0d0ea9-b2c4-43fe-a552-ac41a3009dc5",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "2ca43285-5e5c-471a-8d5f-a1b52d1554a1",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        }
+      ],
+      "uuid": "ef74c15d-5dd2-481a-bee3-58259d01ad09",
+      "value": "AwfulShred"
+    },
+    {
+      "description": "SoloShred is the Solaris variant of a destructive shell script that Sandworm deployed during the Industroyer2 attack against a Ukrainian energy company. It erases files and overwrites attached disks.",
+      "meta": {
+        "first-seen": "2022-04",
+        "operating-system": [
+          "Solaris"
+        ],
+        "refs": [
+          "https://www.welivesecurity.com/2022/04/12/industroyer2-industroyer-reloaded/"
+        ],
+        "synonyms": [
+          "Linux/KillFiles.B"
+        ],
+        "type": [
+          "Wiper"
+        ],
+        "wiping-technique": [
+          "File deletion",
+          "Disk overwrite"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "f512de42-f76b-40d2-9923-59e7dbdfec35",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "d45a3d09-b3cf-48f4-9f0f-f521ee5cb05c",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "fb640c43-aa6b-431e-a961-a279010424ac",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "6a0d0ea9-b2c4-43fe-a552-ac41a3009dc5",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "ef74c15d-5dd2-481a-bee3-58259d01ad09",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        }
+      ],
+      "uuid": "2ca43285-5e5c-471a-8d5f-a1b52d1554a1",
+      "value": "SoloShred"
+    },
+    {
+      "description": "Azov Wiper masquerades as ransomware. It corrupts files by overwriting alternating blocks of data, leaving sections of the original content intact.",
+      "meta": {
+        "first-seen": "2022-10",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://research.checkpoint.com/2022/pulling-the-curtains-on-azov-ransomware-not-a-skidsware-but-polymorphic-wiper/",
+          "https://www.bleepingcomputer.com/news/security/azov-ransomware-is-a-wiper-destroying-data-666-bytes-at-a-time/",
+          "https://www.fortinet.com/blog/threat-research/the-year-of-the-wiper",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.azov_wiper"
+        ],
+        "synonyms": [
+          "Azov Ransomware"
+        ],
+        "type": [
+          "Wiper"
+        ],
+        "wiping-technique": [
+          "Partial file overwrite"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "db8dee2a-938e-46af-b2e3-ef5d6e626da7",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "d45a3d09-b3cf-48f4-9f0f-f521ee5cb05c",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        }
+      ],
+      "uuid": "b333b920-922d-4bb1-812b-d7f49fa9904c",
+      "value": "Azov Wiper"
+    },
+    {
+      "description": "Sandworm used NikoWiper against a Ukrainian energy company in October 2022. It uses Microsoft Sysinternals SDelete to erase files.",
+      "meta": {
+        "first-seen": "2022-10",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://www.welivesecurity.com/2023/02/24/year-wiper-attacks-ukraine/",
+          "https://www.welivesecurity.com/en/eset-research/dynowiper-update-technical-analysis-attribution/",
+          "https://attack.mitre.org/software/S0195/"
+        ],
+        "type": [
+          "Wiper"
+        ],
+        "wiping-technique": [
+          "Secure file deletion"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "c8ae3c81-9d31-422a-a294-f93e7d8d1967",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "f512de42-f76b-40d2-9923-59e7dbdfec35",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "d8d19e33-94fd-4aa3-b94a-08ee801a2153",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "d45a3d09-b3cf-48f4-9f0f-f521ee5cb05c",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        }
+      ],
+      "uuid": "aeb09a53-9cc3-4f1f-ba66-138555fb566a",
+      "value": "NikoWiper"
+    },
+    {
+      "description": "CERT-UA reported that UAC-0118 used Somnia against organizations in Ukraine. This variant disguised destructive file encryption as ransomware.",
+      "meta": {
+        "first-seen": "2022-11",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://socprime.com/blog/somnia-malware-detection-uac-0118-aka-frwl-launches-cyber-attacks-against-organizations-in-ukraine-using-enhanced-malware-strains/",
+          "https://www.welivesecurity.com/2023/02/24/year-wiper-attacks-ukraine/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.somnia"
+        ],
+        "type": [
+          "Wiper"
+        ],
+        "wiping-technique": [
+          "File encryption"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "907ed2ce-5407-4e4d-9b1a-596d5489b008",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "d869486a-ec70-4a74-897e-31aa7b3df48d",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "b80d107d-fa0d-4b60-9684-b0433e8bdba0",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        }
+      ],
+      "uuid": "6472080e-130f-498d-9c69-1e7812a5257f",
+      "value": "Somnia"
+    },
+    {
+      "description": "SwiftSlicer is a Windows wiper written in Go. Sandworm used it to overwrite files with random data at a Ukrainian organization.",
+      "meta": {
+        "first-seen": "2023-01",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://www.welivesecurity.com/2023/01/27/swiftslicer-new-destructive-wiper-malware-ukraine/",
+          "https://www.welivesecurity.com/en/eset-research/dynowiper-update-technical-analysis-attribution/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.swiftslicer"
+        ],
+        "synonyms": [
+          "JaguarBlade"
+        ],
+        "type": [
+          "Wiper"
+        ],
+        "wiping-technique": [
+          "File overwrite with random data",
+          "Shadow copy deletion"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "dba43d45-053f-4225-b813-ff7727b2b7d2",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "f512de42-f76b-40d2-9923-59e7dbdfec35",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "d45a3d09-b3cf-48f4-9f0f-f521ee5cb05c",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "f5d8eed6-48a9-4cdf-a3d7-d1ffa99c3d2a",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        }
+      ],
+      "uuid": "36393d4f-dd86-4bf6-9354-cafef7e45420",
+      "value": "SwiftSlicer"
+    },
+    {
+      "description": "RoarBat is a Windows batch script used by Sandworm against Ukrainian government and media organizations. It uses WinRAR to archive files and delete the originals.",
+      "meta": {
+        "first-seen": "2023-04",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://web-assets.esetstatic.com/blog/en/papers/threat-reports/eset-apt-activity-report-q2-2023-q3-2023.pdf"
+        ],
+        "type": [
+          "Wiper"
+        ],
+        "wiping-technique": [
+          "File deletion"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "f512de42-f76b-40d2-9923-59e7dbdfec35",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "d45a3d09-b3cf-48f4-9f0f-f521ee5cb05c",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        }
+      ],
+      "uuid": "0b678a75-fc43-4daf-962c-88960dac0f8a",
+      "value": "RoarBat"
+    },
+    {
+      "description": "SharpNikoWiper is a C# variant of NikoWiper that ESET detected in Ukraine in August 2023. It uses Microsoft Sysinternals SDelete to erase files.",
+      "meta": {
+        "first-seen": "2023-08",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://web-assets.esetstatic.com/blog/en/papers/threat-reports/eset-apt-activity-report-q2-2023-q3-2023.pdf",
+          "https://attack.mitre.org/software/S0195/"
+        ],
+        "type": [
+          "Wiper"
+        ],
+        "wiping-technique": [
+          "Secure file deletion"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "f512de42-f76b-40d2-9923-59e7dbdfec35",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "d8d19e33-94fd-4aa3-b94a-08ee801a2153",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "d45a3d09-b3cf-48f4-9f0f-f521ee5cb05c",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "aeb09a53-9cc3-4f1f-ba66-138555fb566a",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "variant-of"
+        }
+      ],
+      "uuid": "5d8ac085-ee33-46cb-8ad3-5dce2f58d34a",
+      "value": "SharpNikoWiper"
+    },
+    {
+      "description": "Agrius used MultiLayer Wiper in attacks against Israeli organizations. It corrupts local files, deletes files on network drives and damages the boot sector.",
+      "meta": {
+        "first-seen": "2023-10",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://unit42.paloaltonetworks.com/agonizing-serpens-targets-israeli-tech-higher-ed-sectors/",
+          "https://attack.mitre.org/software/S1135/"
+        ],
+        "type": [
+          "Wiper"
+        ],
+        "wiping-technique": [
+          "File overwrite",
+          "File deletion",
+          "Boot sector overwrite"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "663d7dee-5a47-459e-a5ef-e850a94a8ee5",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "0876c327-c82a-45f7-82fa-267c312ceb05",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "d45a3d09-b3cf-48f4-9f0f-f521ee5cb05c",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "0af0ca99-357d-4ba1-805f-674fdfb7bef9",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "f5d8eed6-48a9-4cdf-a3d7-d1ffa99c3d2a",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "9ed11425-a6f1-47d4-af9e-02c205de3a01",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "2ab7cecb-5ef0-4186-96d3-0d74bdf6b5cb",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        }
+      ],
+      "uuid": "a43d6b04-cb37-4e11-b32f-2c2ca1ab27fb",
+      "value": "MultiLayer Wiper"
+    },
+    {
+      "description": "PartialWasher is a Windows wiper that can damage individual files or entire drives. Unit 42 observed Agrius attempting to deploy it during attacks in Israel.",
+      "meta": {
+        "first-seen": "2023-10",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://unit42.paloaltonetworks.com/agonizing-serpens-targets-israeli-tech-higher-ed-sectors/"
+        ],
+        "synonyms": [
+          "PW"
         ],
         "type": [
           "Wiper"
         ],
         "wiping-technique": [
           "File destruction",
-          "System sabotage"
+          "Disk overwrite"
         ]
       },
-      "uuid": "5032c38c-2899-4333-b676-93c29b8dff31",
-      "value": "FoxBlade"
+      "related": [
+        {
+          "dest-uuid": "0876c327-c82a-45f7-82fa-267c312ceb05",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "d45a3d09-b3cf-48f4-9f0f-f521ee5cb05c",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "fb640c43-aa6b-431e-a961-a279010424ac",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        }
+      ],
+      "uuid": "7fe60a5f-f107-49c2-82a5-4c7a2052d92d",
+      "value": "PartialWasher"
+    },
+    {
+      "description": "Agrius attempted to deploy BFG Agonizer alongside other wipers in Israel. It overwrites the boot sector, preventing affected systems from starting.",
+      "meta": {
+        "first-seen": "2023-10",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://unit42.paloaltonetworks.com/agonizing-serpens-targets-israeli-tech-higher-ed-sectors/",
+          "https://attack.mitre.org/software/S1136/"
+        ],
+        "type": [
+          "Wiper"
+        ],
+        "wiping-technique": [
+          "Boot sector overwrite"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "d6aefbbf-fbef-485a-973e-b5403d8f8b18",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "0876c327-c82a-45f7-82fa-267c312ceb05",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "0af0ca99-357d-4ba1-805f-674fdfb7bef9",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "f5d8eed6-48a9-4cdf-a3d7-d1ffa99c3d2a",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        }
+      ],
+      "uuid": "f41f3bbd-36bc-405f-a4bc-85240d481325",
+      "value": "BFG Agonizer"
+    },
+    {
+      "description": "Void Manticore used BiBi against Israeli organizations. Researchers first identified a Linux version and subsequently a Windows version. Both overwrite files and rename them.",
+      "meta": {
+        "first-seen": "2023-10",
+        "operating-system": [
+          "Linux",
+          "Windows"
+        ],
+        "refs": [
+          "https://research.checkpoint.com/2024/bad-karma-no-justice-void-manticore-destructive-activities-in-israel/",
+          "https://thehackernews.com/2023/11/new-bibi-windows-wiper-targets-windows.html",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.bibi",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/elf.bibi_linux"
+        ],
+        "synonyms": [
+          "BiBi-Linux",
+          "BiBi-Windows"
+        ],
+        "type": [
+          "Wiper"
+        ],
+        "wiping-technique": [
+          "File overwrite"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "50078ec9-7acd-4f8f-af97-aa5e8b005d6d",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "53ac2695-35ba-4ab2-a5cd-48ca533f1b72",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "d45a3d09-b3cf-48f4-9f0f-f521ee5cb05c",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "efec7bb0-4ec7-4c97-a8a9-28e0fea19852",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        }
+      ],
+      "uuid": "e4b83f4f-ae4e-4c8f-93c8-8e35127cf536",
+      "value": "BiBi"
+    },
+    {
+      "description": "Hatef is a Windows wiper that overwrites and deletes files. Intezer documented its use in a December 2023 campaign targeting Israeli infrastructure.",
+      "meta": {
+        "first-seen": "2023-12",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://intezer.com/blog/research/stealth-wiper-israeli-infrastructure/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.hatef"
+        ],
+        "type": [
+          "Wiper"
+        ],
+        "wiping-technique": [
+          "File overwrite with random data",
+          "File deletion"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "2af38f0c-b1fb-4241-8ae8-f06ea7729ff1",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "7b14f285-86e9-47da-be1a-16ce566c428b",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "d45a3d09-b3cf-48f4-9f0f-f521ee5cb05c",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        }
+      ],
+      "uuid": "ba1bd63f-31b4-4f2a-bcd3-9a1275a1dc14",
+      "value": "Hatef"
+    },
+    {
+      "description": "WIRTE used SameCoin against Israeli targets in February and October 2024. The Windows and Android versions both overwrite selected files.",
+      "meta": {
+        "first-seen": "2024-02",
+        "operating-system": [
+          "Windows",
+          "Android"
+        ],
+        "refs": [
+          "https://research.checkpoint.com/2024/hamas-affiliated-threat-actor-expands-to-disruptive-activity/",
+          "https://attack.mitre.org/software/S9030/"
+        ],
+        "type": [
+          "Wiper"
+        ],
+        "wiping-technique": [
+          "File overwrite"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "4e164a21-3fbe-4aaa-be69-2513fdba90f7",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "ec6bcaa9-4cb3-4397-a735-c806bc986c81",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "d45a3d09-b3cf-48f4-9f0f-f521ee5cb05c",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "9ef14445-6f35-4ed0-a042-5024f13a9242",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        }
+      ],
+      "uuid": "13e83be6-cfcf-4ad4-910d-aa4cb3e64760",
+      "value": "SameCoin"
+    },
+    {
+      "description": "AcidPour is an AcidRain variant for x86 Linux systems. It targets a wider range of storage devices than the earlier MIPS version, including flash storage and virtual block devices.",
+      "meta": {
+        "first-seen": "2024-03",
+        "operating-system": [
+          "Linux"
+        ],
+        "refs": [
+          "https://www.sentinelone.com/labs/acidpour-new-embedded-wiper-variant-of-acidrain-appears-in-ukraine/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/elf.acidpour",
+          "https://attack.mitre.org/software/S1167/"
+        ],
+        "type": [
+          "Wiper"
+        ],
+        "wiping-technique": [
+          "File destruction",
+          "Disk overwrite"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "11981e96-be46-4ce9-8085-af7224591951",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "4b1b3a36-bbd6-462c-9c03-7fd4fb5e0dfa",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "f512de42-f76b-40d2-9923-59e7dbdfec35",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "d45a3d09-b3cf-48f4-9f0f-f521ee5cb05c",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "fb640c43-aa6b-431e-a961-a279010424ac",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "987f228b-ce61-4049-9203-cf70f717a888",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "variant-of"
+        }
+      ],
+      "uuid": "033f506e-8575-494b-af26-a4e7ff71cf0c",
+      "value": "AcidPour"
+    },
+    {
+      "description": "OctoberSeventh is a Windows wiper distributed to Israeli organizations in phishing emails impersonating ESET in October 2024. It overwrites files on affected systems.",
+      "meta": {
+        "first-seen": "2024-10",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://www.emanueledelucia.net/hey-eset-wait-for-the-leak-dissecting-the-octoberseventh-wiper-targeting-eset-customers-in-israel/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.october_seventh"
+        ],
+        "synonyms": [
+          "ESET Wiper"
+        ],
+        "type": [
+          "Wiper"
+        ],
+        "wiping-technique": [
+          "File overwrite"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "ec963aa1-bbcb-4e3a-9f75-44622387dbe8",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "d45a3d09-b3cf-48f4-9f0f-f521ee5cb05c",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        }
+      ],
+      "uuid": "54d8c947-e7a4-4ced-bda4-08c1081016d3",
+      "value": "OctoberSeventh"
+    },
+    {
+      "description": "ESET observed Sandworm deploying Sting and ZeroLot together against a Ukrainian university in April 2025. Sting ran on Windows systems.",
+      "meta": {
+        "first-seen": "2025-04",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://web-assets.esetstatic.com/blog/en/papers/threat-reports/eset-apt-activity-report-q2-2025-q3-2025.pdf"
+        ],
+        "type": [
+          "Wiper"
+        ],
+        "wiping-technique": [
+          "Data destruction"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "f512de42-f76b-40d2-9923-59e7dbdfec35",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "d45a3d09-b3cf-48f4-9f0f-f521ee5cb05c",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "d2952962-eb0c-4ccd-87b5-713f86dc5b7d",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        }
+      ],
+      "uuid": "551365e5-eead-4d07-be55-d4f63055d3b2",
+      "value": "Sting"
+    },
+    {
+      "description": "Cisco Talos identified PathWiper in an attack on Ukrainian critical infrastructure. It damages the master boot record and file system metadata on Windows systems.",
+      "meta": {
+        "first-seen": "2025-06",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://blog.talosintelligence.com/pathwiper-targets-ukraine/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.pathwiper"
+        ],
+        "type": [
+          "Wiper"
+        ],
+        "wiping-technique": [
+          "Master boot record overwrite",
+          "File system corruption"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "0eea5b33-7ca4-4906-a672-8a53d9d0d877",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "0af0ca99-357d-4ba1-805f-674fdfb7bef9",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "7dfb2aec-f034-4dd7-a1f8-5d9c200a7cd3",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        }
+      ],
+      "uuid": "ddc173a0-8d9e-4f13-8631-083e5077239b",
+      "value": "PathWiper"
+    },
+    {
+      "description": "Sandworm deployed ZOV against a Ukrainian financial institution in November 2025. It overwrites files on fixed drives before restarting the computer.",
+      "meta": {
+        "first-seen": "2025-11",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://www.welivesecurity.com/en/eset-research/dynowiper-update-technical-analysis-attribution/"
+        ],
+        "type": [
+          "Wiper"
+        ],
+        "wiping-technique": [
+          "File overwrite"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "f512de42-f76b-40d2-9923-59e7dbdfec35",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "d45a3d09-b3cf-48f4-9f0f-f521ee5cb05c",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "2b2d75b3-2708-4688-9470-fc8abc2771bb",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        }
+      ],
+      "uuid": "9a1d0939-3642-48bc-a94f-eeeaa8011ca5",
+      "value": "ZOV"
+    },
+    {
+      "description": "DynoWiper overwrites files on Windows systems. Researchers observed it during the December 2025 attacks on the Polish energy sector. ESET attributed it to Sandworm with medium confidence.",
+      "meta": {
+        "first-seen": "2025-12",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://cert.pl/uploads/docs/CERT_Polska_Energy_Sector_Incident_Report_2025.pdf",
+          "https://www.welivesecurity.com/en/eset-research/dynowiper-update-technical-analysis-attribution/",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/win.dynowiper",
+          "https://attack.mitre.org/software/S9038/",
+          "https://attack.mitre.org/campaigns/C0063/"
+        ],
+        "type": [
+          "Wiper"
+        ],
+        "wiping-technique": [
+          "File overwrite with random data"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "77b7046b-6312-4972-a5bc-108add1f9265",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "34057cb6-0a56-48a3-92e5-3af1357808da",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "a6aba167-5ada-4812-9da1-912c0e73335d",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "d45a3d09-b3cf-48f4-9f0f-f521ee5cb05c",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        },
+        {
+          "dest-uuid": "f512de42-f76b-40d2-9923-59e7dbdfec35",
+          "tags": [
+            "estimative-language:likelihood-probability=\"roughly-even-chance\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "9a1d0939-3642-48bc-a94f-eeeaa8011ca5",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        }
+      ],
+      "uuid": "2b2d75b3-2708-4688-9470-fc8abc2771bb",
+      "value": "DynoWiper"
+    },
+    {
+      "description": "Attackers used LazyWiper against a Polish manufacturing company during the December 2025 attacks in Poland. It overwrites files selected by extension with random data.",
+      "meta": {
+        "first-seen": "2025-12",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://cert.pl/uploads/docs/CERT_Polska_Energy_Sector_Incident_Report_2025.pdf",
+          "https://malpedia.caad.fkie.fraunhofer.de/details/ps1.lazywiper",
+          "https://attack.mitre.org/software/S9039/",
+          "https://attack.mitre.org/campaigns/C0063/"
+        ],
+        "type": [
+          "Wiper"
+        ],
+        "wiping-technique": [
+          "File overwrite with random data"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "bbb9c774-487d-4fb4-acac-92582f3e9acb",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "e4160979-b9bc-4f58-acbe-1d921ebbc122",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "similar"
+        },
+        {
+          "dest-uuid": "a6aba167-5ada-4812-9da1-912c0e73335d",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "related-to"
+        },
+        {
+          "dest-uuid": "d45a3d09-b3cf-48f4-9f0f-f521ee5cb05c",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        }
+      ],
+      "uuid": "edefccd6-bd3d-4e9d-9c64-1a7a79548a04",
+      "value": "LazyWiper"
+    },
+    {
+      "description": "Sandworm used ZeroRays against Ukrainian government, heating and insurance organizations in February 2026. CERT-UA tracks this Rust wiper as ZEROSETH.",
+      "meta": {
+        "first-seen": "2026-02",
+        "operating-system": [
+          "Windows"
+        ],
+        "refs": [
+          "https://web-assets.esetstatic.com/blog/en/papers/threat-reports/eset-apt-activity-report-q4-2025-q1-2026.pdf"
+        ],
+        "synonyms": [
+          "ZEROSETH"
+        ],
+        "type": [
+          "Wiper"
+        ],
+        "wiping-technique": [
+          "Zero-fill overwrite"
+        ]
+      },
+      "related": [
+        {
+          "dest-uuid": "f512de42-f76b-40d2-9923-59e7dbdfec35",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "used-by"
+        },
+        {
+          "dest-uuid": "d45a3d09-b3cf-48f4-9f0f-f521ee5cb05c",
+          "tags": [
+            "estimative-language:likelihood-probability=\"likely\""
+          ],
+          "type": "uses"
+        }
+      ],
+      "uuid": "6613be50-9b08-4700-9a7a-de0bece13e81",
+      "value": "ZeroRays"
     }
   ],
-  "version": 2
+  "version": 3
 }
