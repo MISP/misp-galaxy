@@ -148,7 +148,7 @@ Category: *tool* - source: *MISP Project* - total: *173* elements
 
 [Branded Vulnerability](https://www.misp-galaxy.org/branded_vulnerability) - List of known vulnerabilities and attacks with a branding
 
-Category: *vulnerability* - source: *Open Sources* - total: *14* elements
+Category: *vulnerability* - source: *Open Sources* - total: *636* elements
 
 [[HTML](https://www.misp-galaxy.org/branded_vulnerability)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/branded_vulnerability.json)]
 
