@@ -108,7 +108,7 @@ Category: *guidelines* - source: *Open Sources* - total: *71* elements
 
 [Backdoor](https://www.misp-galaxy.org/backdoor) - A list of backdoor malware.
 
-Category: *tool* - source: *Open Sources* - total: *30* elements
+Category: *tool* - source: *Open Sources* - total: *117* elements
 
 [[HTML](https://www.misp-galaxy.org/backdoor)] - [[JSON](https://github.com/MISP/misp-galaxy/blob/main/clusters/backdoor.json)]
 
